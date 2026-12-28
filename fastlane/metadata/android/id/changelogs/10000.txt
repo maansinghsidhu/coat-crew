@@ -1,0 +1,1 @@
+Peningkatan kinerja dan perbaikan bug dengan estimasi penawaran cat offline.

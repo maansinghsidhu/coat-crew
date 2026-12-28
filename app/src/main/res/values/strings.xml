@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CoatCrew</string>
+    <string name="app_tagline">Studio Paint Bid &amp; Takeoff</string>
+    <string name="widget_name">CoatCrew Active Bid</string>
+    <string name="widget_description">Shows active painting bid gallons, crew hours, and quote total.</string>
+
+    <string name="shortcut_new_interior_short">New Room</string>
+    <string name="shortcut_new_interior_long">Add Interior Room</string>
+    <string name="shortcut_new_exterior_short">New Exterior</string>
+    <string name="shortcut_new_exterior_long">Add Exterior Facade</string>
+    <string name="shortcut_crew_timer_short">Crew Timer</string>
+    <string name="shortcut_crew_timer_long">Open Crew Job Timer</string>
+
+    <string name="action_add_surface">Add Surface</string>
+    <string name="action_add_interior">Interior Room</string>
+    <string name="action_add_exterior">Exterior Facade</string>
+    <string name="action_remove_surface">Remove Surface</string>
+    <string name="action_bid_sheet">Bid Sheet</string>
+    <string name="action_saved_bids">Saved Bids</string>
+    <string name="action_settings">Settings</string>
+    <string name="action_upgrade_pro">Upgrade to Pro</string>
+    <string name="action_pro_active">Pro Active</string>
+    <string name="action_ai_assess">AI Photo Assess</string>
+    <string name="action_export_csv">Export Tint CSV</string>
+    <string name="action_share_quote">Share Text Quote</string>
+    <string name="action_export_pdf">Client PDF Proposal</string>
+    <string name="action_save_bid">Save Bid</string>
+    <string name="action_new_bid">New Bid</string>
+    <string name="action_close">Close</string>
+    <string name="action_retry">Retry</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_confirm">Confirm</string>
+    <string name="action_delete">Delete</string>
+
+    <string name="mode_interior">Interior Room</string>
+    <string name="mode_exterior">Exterior Facade</string>
+
+    <string name="zone_wall_north">North Wall</string>
+    <string name="zone_wall_east">East Wall</string>
+    <string name="zone_wall_south">South Wall</string>
+    <string name="zone_wall_west">West Wall</string>
+    <string name="zone_ceiling">Ceiling</string>
+    <string name="zone_doors">Doors</string>
+    <string name="zone_windows">Windows</string>
+    <string name="zone_baseboard">Baseboard</string>
+    <string name="zone_siding">Siding Field</string>
+    <string name="zone_fascia">Fascia &amp; Trim</string>
+    <string name="canvas_tap_hint">Tap any wall, ceiling, door, or trim zone to cycle coats</string>
+    <string name="canvas_coats_short" formatted="false">%1$dC</string>
+
+    <string name="label_project_name">Project Name</string>
+    <string name="label_client_name">Client Name</string>
+    <string name="label_surface_name">Surface / Room Name</string>
+    <string name="label_length_ft">Length (ft)</string>
+    <string name="label_width_ft">Width (ft)</string>
+    <string name="label_height_ft">Height (ft)</string>
+    <string name="label_gable_ft">Gable Peak (ft)</string>
+    <string name="label_doors">Doors</string>
+    <string name="label_windows">Windows</string>
+    <string name="label_substrate">Substrate &amp; Porosity</string>
+    <string name="label_application">Application Method</string>
+    <string name="label_prep_tier">Prep Tier</string>
+    <string name="label_sheen">Finish Sheen</string>
+    <string name="label_primer_coat">Include Primer Coat</string>
+    <string name="label_sku_preset">Paint Product Preset</string>
+
+    <string name="substrate_drywall_primed">Primed Drywall (1.00x)</string>
+    <string name="substrate_drywall_raw">Raw Drywall (1.22x)</string>
+    <string name="substrate_textured_plaster">Textured Plaster (1.18x)</string>
+    <string name="substrate_raw_wood">Raw Wood (1.28x)</string>
+    <string name="substrate_clapboard">Clapboard Siding (1.15x)</string>
+    <string name="substrate_stucco">Stucco (1.40x)</string>
+    <string name="substrate_brick">Brick &amp; Mortar (1.48x)</string>
+
+    <string name="app_method_brush_roll" formatted="false">Brush &amp; Roll (+5%)</string>
+    <string name="app_method_airless_spray" formatted="false">Airless Spray (+18%)</string>
+
+    <string name="prep_light_sand">Light Sand</string>
+    <string name="prep_scrape_caulk">Scrape &amp; Caulk</string>
+    <string name="prep_full_prime">Full Prime &amp; Skim</string>
+
+    <string name="sheen_flat">Flat</string>
+    <string name="sheen_matte">Matte</string>
+    <string name="sheen_eggshell">Eggshell</string>
+    <string name="sheen_satin">Satin</string>
+    <string name="sheen_semi_gloss">Semi-Gloss</string>
+
+    <string name="metric_primer_gal">Primer Gal</string>
+    <string name="metric_finish_gal">Finish Gal</string>
+    <string name="metric_crew_hours">Crew Hrs</string>
+    <string name="metric_bid_total">Client Bid</string>
+    <string name="metric_net_sqft">Net Area</string>
+    <string name="metric_pails_format">%1$d×5gal + %2$d×1gal</string>
+    <string name="metric_gal_format">%.1f gal</string>
+    <string name="metric_hours_format">%.1f hr</string>
+    <string name="metric_sqft_format">%.0f sq ft</string>
+
+    <string name="dock_title">Live Bid Dock</string>
+    <string name="dock_tap_expand">Tap for Bid Sheet, PDF &amp; CSV</string>
+
+    <string name="bid_sheet_title">Bid Breakdown &amp; Margin Sheet</string>
+    <string name="bid_pricing_section">Crew Rate &amp; Margin Controls</string>
+    <string name="bid_hourly_rate">Hourly Rate ($/hr)</string>
+    <string name="bid_overhead_pct" formatted="false">Overhead (%)</string>
+    <string name="bid_margin_pct" formatted="false">Gross Margin (%)</string>
+    <string name="bid_material_cost">Materials</string>
+    <string name="bid_labor_cost">Crew Labor</string>
+    <string name="bid_overhead_cost">Overhead</string>
+    <string name="bid_profit_amount">Net Profit</string>
+    <string name="bid_sheen_schedule">Room-by-Room Sheen Schedule</string>
+
+    <string name="timer_title">Crew Job Timer &amp; Calibrator</string>
+    <string name="timer_phase_prep">Prep Phase</string>
+    <string name="timer_phase_spray">Coat &amp; Spray Phase</string>
+    <string name="timer_start">Start Timer</string>
+    <string name="timer_pause">Pause Timer</string>
+    <string name="timer_switch_phase">Switch Phase</string>
+    <string name="timer_apply_calibration">Apply Rate to Bid</string>
+    <string name="timer_calibrated_rate">Calibrated Rate: %.0f sq ft/hr</string>
+    <string name="timer_notification_channel">Crew Job Timer</string>
+    <string name="timer_notification_channel_desc">Lockscreen job-timer controls for Prep and Spray calibration.</string>
+
+    <string name="ai_title">AI Room &amp; Siding Prep Assessor</string>
+    <string name="ai_subtitle">Pick a room or exterior photo to detect trim density, vaulted ceilings, and prep severity.</string>
+    <string name="ai_pick_photo">Pick Room / Facade Photo</string>
+    <string name="ai_analyze_sample">Run Demo Facade Analysis</string>
+    <string name="ai_apply_to_surface">Apply AI Takeoff to Surface</string>
+    <string name="ai_analyzing">Analyzing surface prep &amp; openings…</string>
+
+    <string name="paywall_title">CoatCrew Pro Studio</string>
+    <string name="paywall_subtitle">Unlock AI photo takeoff, branded client PDF proposals, multi-device cloud sync, and custom paint SKUs.</string>
+    <string name="paywall_plan_monthly">Monthly Pro — $4.99/mo</string>
+    <string name="paywall_plan_yearly">Annual Pro — $34.99/yr (Best Value)</string>
+    <string name="paywall_plan_lifetime">Lifetime Unlock — $59.99</string>
+    <string name="paywall_restore">Restore Purchases</string>
+    <string name="paywall_pro_badge">PRO</string>
+
+    <string name="settings_title">Settings, Cloud Sync &amp; Diagnostics</string>
+    <string name="settings_dynamic_color">Material You Dynamic Color</string>
+    <string name="settings_pro_preview">Debug/Test Pro Preview</string>
+    <string name="settings_pro_preview_desc">Test Pro PDF proposals, AI takeoff, and SKU presets offline before Play Billing.</string>
+    <string name="settings_cloud_sync">Multi-Device Cloud Sync</string>
+    <string name="settings_sign_in_google">Sign In with Google</string>
+    <string name="settings_sign_out">Sign Out</string>
+    <string name="settings_sync_now">Sync Bids Now</string>
+    <string name="settings_signed_in_as">Signed in as %1$s</string>
+    <string name="settings_offline_mode">Local Offline Mode (No Login Required)</string>
+
+    <string name="saved_bids_title">Saved Bids &amp; Margin Analytics</string>
+    <string name="saved_bids_empty">No saved bids yet. Save your active takeoff to track job margins.</string>
+    <string name="confirm_delete_title">Delete Saved Bid?</string>
+    <string name="confirm_delete_body">Delete \"%1$s\" permanently from local storage?</string>
+
+    <string name="msg_bid_saved">Bid saved locally</string>
+    <string name="msg_csv_ready">Tint-list CSV ready to share</string>
+    <string name="msg_pdf_ready">Client PDF proposal generated</string>
+    <string name="msg_sync_complete">Cloud sync complete</string>
+    <string name="msg_sync_local_fallback">Offline preview: stored locally</string>
+    <string name="msg_billing_pending">Purchase pending confirmation in Google Play</string>
+    <string name="msg_billing_unavailable">Google Play Billing unavailable on this device</string>
+</resources>

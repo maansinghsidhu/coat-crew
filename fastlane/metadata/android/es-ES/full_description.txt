@@ -1,0 +1,14 @@
+CoatCrew es la aplicación de metrados y presupuestos de pintura sin conexión diseñada para contratistas de pintura residencial y comercial. Olvídate de adivinar pedidos de material con calculadoras genéricas. Crea metrados exactos, programas de imprimación, horas de mano de obra y cotizaciones limpias para tus clientes directamente en la obra.
+
+CARACTERÍSTICAS PRINCIPALES (100% SIN CONEXIÓN, SIN ANUNCIOS, SIN INICIO DE SESIÓN):
+• Carrusel y Panel de Oferta en Vivo: Desliza entre estancias interiores y fachadas exteriores con galones de imprimación, de acabado, horas y total de oferta actualizados en el panel inferior.
+• Lienzo Interactivo de Paredes y Capas: Toca paredes, techos, puertas, marcos y rodapiés individuales para alternar 0-3 capas e imprimación con medidores de cubos de 1 y 5 galones.
+• Porosidad de Sustrato y Física de Capas: Modela paneles con imprimación, paneles en crudo, yeso texturizado, madera cruda, revestimiento, estuco y ladrillo con tasas separadas para 1ª capa frente a 2ª/3ª capa.
+• Desperdicio de Brocha/Rodillo (+5%) frente a Pistola Airless (+18%): Ajusta automáticamente pedidos de pintura y enmascaramiento según tu cuadrilla.
+• Cronógrafo de Cuadrilla y Widget: Inicia o pausa temporizadores de preparación y aplicación desde tus notificaciones para calibrar rendimientos reales en pies cuadrados por hora, con widget de pantalla de inicio.
+• CSV de Tintes y Cotizaciones por Texto: Exporta listas de tintes y comparte resúmenes sin conexión.
+
+COATCREW PRO (ACTUALIZACIÓN OPCIONAL):
+• Evaluador IA de Preparación por Foto (Gemini 2.5 Flash): Selecciona fotos de estancias o exteriores para detectar techos abovedados, densidad de molduras y nivel de preparación.
+• Propuestas PDF Profesionales para Clientes: Genera presupuestos limpios listos para el cliente con esquemas de brillo por estancia y términos de garantía.
+• Sincronización Cloud y SKUs Personalizados: Sincroniza ofertas entre dispositivos y desbloquea ajustes previos de marcas líderes.

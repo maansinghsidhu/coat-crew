@@ -1,0 +1,14 @@
+CoatCrew est l'application de métré et de devis de peinture hors ligne conçue pour les entrepreneurs en peinture résidentielle et commerciale. Arrêtez de deviner les commandes de matériaux avec des calculatrices génériques. Créez des métrés précis, des programmes d'apprêt, des heures de main-d'œuvre et des devis clients nets directement sur le chantier.
+
+FONCTIONNALITÉS ESSENTIELLES (100% HORS LIGNE, ZÉRO PUB, ZÉRO CONNEXION) :
+• Carrousel de Pièces et Panneau en Direct : Faites glisser entre pièces et façades avec gallons d'apprêt, de finition, heures et total ancrés dans le panneau inférieur.
+• Canevas Interactif de Murs et Couches : Touchez murs, plafonds, portes et plinthes pour alterner 0 à 3 couches et l'apprêt avec des jauges de seaux de 1 et 5 gallons.
+• Porosité du Substrat et Physique des Couches : Modèle cloison sèche apprêtée ou brute, enduit, bois brut, bardage, stuc et brique avec des taux séparés 1ère couche vs 2e/3e couche.
+• Gaspillage Pinceau/Rouleau (+5%) vs Pulvérisateur Airless (+18%) : Ajuste automatiquement les commandes de peinture et le masquage.
+• Chrono de Chantier et Widget : Démarrez/mettez en pause les minuteurs de préparation et de pulvérisation pour calibrer les taux réels en pi²/h, avec widget d'écran d'accueil.
+• CSV de Teintes et Devis Textuels : Exportez des listes de teintes et partagez des résumés hors ligne.
+
+COATCREW PRO (MISE À NIVEAU OPTIONNELLE) :
+• Évaluateur de Préparation IA par Photo (Gemini 2.5 Flash) : Sélectionnez des photos pour détecter plafonds voûtés, densité de moulures et sévérité de préparation.
+• Propositions PDF Professionnelles pour Clients : Générez des devis prêts pour les clients avec calendriers de brillance par pièce.
+• Synchronisation Cloud et SKUs Personnalisés : Synchronisez les devis entre appareils et débloquez des préréglages de grandes marques.

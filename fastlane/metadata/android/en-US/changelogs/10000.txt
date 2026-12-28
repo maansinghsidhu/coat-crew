@@ -1,0 +1,6 @@
+v1.0.0 Initial Release:
+• Bespoke Room-Deck Swipe Carousel & live Bid Dock
+• Interactive Wall-Unfold & Coat Layer Canvas with 1-gal/5-gal bucket gauges
+• Interior & exterior substrate porosity, 1st vs 2nd coat spread rates, and spray waste physics
+• Prep vs Spray Crew Job Timer & Jetpack Glance Bid Widget
+• Pro PDF proposals, AI Photo Prep Assessor, and optional Google cloud sync

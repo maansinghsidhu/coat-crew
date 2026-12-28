@@ -1,0 +1,14 @@
+CoatCrew adalah aplikasi estimator cat offline-first dan pembangun penawaran pengecatan rumah yang dirancang untuk kontraktor pengecatan residensial dan komersial. Berhenti menebak pesanan bahan dengan kalkulator tarif tunggal generik. Buat estimasi cat yang akurat, jadwal primer, jam kerja tenaga kerja kru, dan kuotasi klien yang rapi langsung di meja Anda.
+
+FITUR GRATIS UTAMA (100% OFFLINE, TANPA IKLAN, TANPA MASUK):
+• Karoseri Geser Dek-Ruangan & Dock Penawaran: Geser antara ruangan interior dan fasad eksterior dengan galon primer langsung, galon cat akhir, jam kru, dan total penawaran yang berlabuh di dock bawah.
+• Kanvas Bentangan Dinding & Lapisan Cat Interaktif: Ketuk dinding, plafon, pintu, trim jendela, dan papan lantai individual untuk beralih antara 0–3 lapisan dan primer dengan indikator isi galon 1-gal dan 5-gal langsung.
+• Porositas Substrat & Fisika Multi-Lapisan: Memodelkan Drywall Ber-primer, Drywall Mentah, Plester Bertekstur, Kayu Mentah, Siding Papan, Stuko, dan Bata dengan tingkat sebaran lapisan ke-1 (350–400 kaki²/gal) vs lapisan ke-2/3 (400–450 kaki²/gal) yang terpisah.
+• Limbah Kuas/Rol (+5%) vs Semprot Tanpa Udara (+18%): Secara otomatis menyesuaikan pesanan cat dan tenaga kerja penutupan untuk kru semprot vs rol.
+• Timer Pekerjaan Kru & Widget Penawaran Glance: Mulai/jeda timer Persiapan vs Semprot dari laci notifikasi Anda untuk mengkalibrasi tingkat kaki²/jam nyata, ditambah widget penawaran layar beranda.
+• CSV Daftar Warna Instan & Kuotasi Teks: Ekspor lembar warna toko cat dan bagikan ringkasan ruangan secara offline.
+
+COATCREW PRO (PENINGKATAN OPSIONAL):
+• Penilai Persiapan Foto AI (Gemini 2.5 Flash): Pilih foto ruangan atau eksterior melalui Pemilih Foto untuk mendeteksi plafon berkubah, kepadatan trim, dan tingkat keparahan persiapan.
+• Proposal PDF Klien Bermerek: Hasilkan proposal pengecatan siap klien yang rapi dengan jadwal kilap per ruangan dan ketentuan garansi.
+• Sinkronisasi Awan Multi-Perangkat & SKU Cat Kustom: Sinkronkan penawaran antar perangkat dan buka preset tingkat sebaran Sherwin-Williams & Benjamin Moore.

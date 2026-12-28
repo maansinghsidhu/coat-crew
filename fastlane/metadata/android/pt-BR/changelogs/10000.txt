@@ -1,0 +1,1 @@
+Primeiro lançamento do CoatCrew em português do Brasil com dimensionamento offline, cronômetro de equipe e IA.

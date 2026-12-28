@@ -1,0 +1,14 @@
+CoatCrew è l'app di stima e computo metrico offline pensata per imbianchini e imprese di verniciatura residenziale e commerciale. Basta tirare a indovinare gli ordini di materiale con calcolatori generici. Crea computi metrici precisi, programmi di primer, ore di manodopera e preventivi puliti direttamente sul campo.
+
+FUNZIONALITÀ GRATUITE ESSENZIALI (100% OFFLINE, ZERO ANNUNCI, ZERO ACCESSO):
+• Carosello stanze e Dock preventivo: Scorri tra stanze interne e facciate esterne con litri di primer, litri di finitura, ore squadra e totale preventivo sempre visibili in basso.
+• Canvas interattivo pareti e mani di pittura: Tocca pareti, soffitti, porte e battiscopa per alternare 0–3 mani e primer con indicatori di riempimento secchi da 1 e 5 galloni.
+• Porosità del substrato e fisica multistrato: Modella cartongesso primerizzato e grezzo, intonaco strutturato, legno grezzo, rivestimenti, stucco e mattoni con tassi di resa differenziati.
+• Pennello/rullo (+5%) vs Spruzzo airless (+18%): Regola automaticamente ordini di vernice e mascheratura per squadre a spruzzo o rullo.
+• Timer lavoro squadra e Widget Glance: Avvia/pausa i timer di preparazione e spruzzo dalle notifiche per calibrare le rese reali, più widget di preventivo in home screen.
+• CSV colori istantaneo e preventivi di testo: Esporta schede colore e condividi riassunti offline.
+
+COATCREW PRO (AGGIORNAMENTO FACOLTATIVO):
+• Valutatore foto IA (Gemini 2.5 Flash): Seleziona foto di stanze o esterni per rilevare soffitti alti, densità dei profili e livello di preparazione.
+• Proposte PDF cliente brandizzate: Genera proposte professionali con schemi di finitura stanza per stanza e termini di garanzia.
+• Sincronizzazione cloud e SKU personalizzate: Sincronizza i preventivi tra dispositivi e sblocca preset di resa Sherwin-Williams e Benjamin Moore.

@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CoatCrew</string>
+    <string name="app_tagline">تقدير وحساب عروض أسعار دهانات الاستوديو</string>
+    <string name="widget_name">عرض CoatCrew النشط</string>
+    <string name="widget_description">يعرض جالونات عرض الدهان النشطة، ساعات طاقم العمل، وإجمالي عرض الأسعار.</string>
+
+    <string name="shortcut_new_interior_short">غرفة جديدة</string>
+    <string name="shortcut_new_interior_long">إضافة غرفة داخلية</string>
+    <string name="shortcut_new_exterior_short">واجهة جديدة</string>
+    <string name="shortcut_new_exterior_long">إضافة واجهة خارجية</string>
+    <string name="shortcut_crew_timer_short">مؤقت الطاقم</string>
+    <string name="shortcut_crew_timer_long">فتح مؤقت مهمة الطاقم</string>
+
+    <string name="action_add_surface">إضافة سطح</string>
+    <string name="action_add_interior">غرفة داخلية</string>
+    <string name="action_add_exterior">واجهة خارجية</string>
+    <string name="action_remove_surface">إزالة السطح</string>
+    <string name="action_bid_sheet">ورقة العرض</string>
+    <string name="action_saved_bids">العروض المحفوظة</string>
+    <string name="action_settings">الإعدادات</string>
+    <string name="action_upgrade_pro">الترقية إلى الإصدار المحترف</string>
+    <string name="action_pro_active">النسخة المحترفة نشطة</string>
+    <string name="action_ai_assess">تقييم الصور بالذكاء الاصطناعي</string>
+    <string name="action_export_csv">تصدير CSV للألوان</string>
+    <string name="action_share_quote">مشاركة نص عرض الأسعار</string>
+    <string name="action_export_pdf">عرض أسعار PDF للعميل</string>
+    <string name="action_save_bid">حفظ العرض</string>
+    <string name="action_new_bid">عرض جديد</string>
+    <string name="action_close">إغلاق</string>
+    <string name="action_retry">إعادة المحاولة</string>
+    <string name="action_cancel">إلغاء</string>
+    <string name="action_confirm">تأكيد</string>
+    <string name="action_delete">حذف</string>
+
+    <string name="mode_interior">غرفة داخلية</string>
+    <string name="mode_exterior">واجهة خارجية</string>
+
+    <string name="zone_wall_north">الجدار الشمالي</string>
+    <string name="zone_wall_east">الجدار الشرقي</string>
+    <string name="zone_wall_south">الجدار الجنوبي</string>
+    <string name="zone_wall_west">الجدار الغربي</string>
+    <string name="zone_ceiling">السقف</string>
+    <string name="zone_doors">الأبواب</string>
+    <string name="zone_windows">النوافذ</string>
+    <string name="zone_baseboard">الوزرة (النعل)</string>
+    <string name="zone_siding">كسوة الجدران الخارجية</string>
+    <string name="zone_fascia">الحواف والتشطيبات</string>
+    <string name="canvas_tap_hint">اضغط على أي جدار أو سقف أو باب أو منطقة تشطيب لتغيير عدد الطبقات</string>
+    <string name="canvas_coats_short" formatted="false">%1$dط</string>
+
+    <string name="label_project_name">اسم المشروع</string>
+    <string name="label_client_name">اسم العميل</string>
+    <string name="label_surface_name">اسم السطح / الغرفة</string>
+    <string name="label_length_ft">الطول (قدم)</string>
+    <string name="label_width_ft">العرض (قدم)</string>
+    <string name="label_height_ft">الارتفاع (قدم)</string>
+    <string name="label_gable_ft">ذروة الجملون (قدم)</string>
+    <string name="label_doors">الأبواب</string>
+    <string name="label_windows">النوافذ</string>
+    <string name="label_substrate">نوع السطح والمسامية</string>
+    <string name="label_application">طريقة التطبيق</string>
+    <string name="label_prep_tier">مستوى التحضير</string>
+    <string name="label_sheen">درجة اللمعان</string>
+    <string name="label_primer_coat">تضمين طبقة الأساس (الأسطوانة)</string>
+    <string name="label_sku_preset">إعدادات منتج الدهان المسبقة</string>
+
+    <string name="substrate_drywall_primed">دراي وال أساسي (1.00x)</string>
+    <string name="substrate_drywall_raw">دراي وال خام (1.22x)</string>
+    <string name="substrate_textured_plaster">مخلوط لياسة محبب (1.18x)</string>
+    <string name="substrate_raw_wood">خشب خام (1.28x)</string>
+    <string name="substrate_clapboard">ألواح خشبية متراكبة (1.15x)</string>
+    <string name="substrate_stucco">استوكو / لياسة خارجية (1.40x)</string>
+    <string name="substrate_brick">طوب ومونة (1.48x)</string>
+
+    <string name="app_method_brush_roll" formatted="false">فرشاة ورول (+5%)</string>
+    <string name="app_method_airless_spray" formatted="false">رش بدون هوائي (+18%)</string>
+
+    <string name="prep_light_sand">صنفرة خفيفة</string>
+    <string name="prep_scrape_caulk">كشط ومعجون</string>
+    <string name="prep_full_prime">طبقة أساس وسحب كامل</string>
+
+    <string name="sheen_flat">مطفي تماماً</string>
+    <string name="sheen_matte">مطفي</string>
+    <string name="sheen_eggshell">قشر البيض</string>
+    <string name="sheen_satin">ساتان</string>
+    <string name="sheen_semi_gloss">نصف لامع</string>
+
+    <string name="metric_primer_gal">جالون الأساس</string>
+    <string name="metric_finish_gal">جالون التشطيب</string>
+    <string name="metric_crew_hours">ساعات الطاقم</string>
+    <string name="metric_bid_total">عرض العميل</string>
+    <string name="metric_net_sqft">المساحة الصافية</string>
+    <string name="metric_pails_format">%1$d×5gal + %2$d×1gal</string>
+    <string name="metric_gal_format">%.1f gal</string>
+    <string name="metric_hours_format">%.1f hr</string>
+    <string name="metric_sqft_format">%.0f sq ft</string>
+
+    <string name="dock_title">لوحة العرض المباشر</string>
+    <string name="dock_tap_expand">انقر لعرض تفاصيل العرض، PDF و CSV</string>
+
+    <string name="bid_sheet_title">تفاصيل العرض ورقة الهامش</string>
+    <string name="bid_pricing_section">أجور الطاقم وتحكم الهامش</string>
+    <string name="bid_hourly_rate">الأجر بالساعة ($/hr)</string>
+    <string name="bid_overhead_pct" formatted="false">المصاريف العامة (%)</string>
+    <string name="bid_margin_pct" formatted="false">هامش الربح الإجمالي (%)</string>
+    <string name="bid_material_cost">المواد</string>
+    <string name="bid_labor_cost">عمالة الطاقم</string>
+    <string name="bid_overhead_cost">المصاريف العامة</string>
+    <string name="bid_profit_amount">صافي الربح</string>
+    <string name="bid_sheen_schedule">جدول اللمعان غرفة بغرفة</string>
+
+    <string name="timer_title">مؤقت ومحدد أداء الطاقم</string>
+    <string name="timer_phase_prep">مرحلة التجهيز</string>
+    <string name="timer_phase_spray">مرحلة الطلاء والرش</string>
+    <string name="timer_start">بدء المؤقت</string>
+    <string name="timer_pause">إيقاف مؤقت</string>
+    <string name="timer_switch_phase">تبديل المرحلة</string>
+    <string name="timer_apply_calibration">تطبيق المعدل على العرض</string>
+    <string name="timer_calibrated_rate">المعدل المعاير: %.0f sq ft/hr</string>
+    <string name="timer_notification_channel">مؤقت مهمة الطاقم</string>
+    <string name="timer_notification_channel_desc">أدوات التحكم في مؤقت المهمة على شاشة القفل لمعايرة التحضير والرش.</string>
+
+    <string name="ai_title">مدقق تحضير الغرف والواجهات بالذكاء الاصطناعي</string>
+    <string name="ai_subtitle">اختر صورة غرفة أو واجهة خارجية لاكتشاف كثافة التشطيبات، الأسقف المرتفعة، وشدة أعمال التحضير.</string>
+    <string name="ai_pick_photo">اختر صورة الغرفة / الواجهة</string>
+    <string name="ai_analyze_sample">تشغيل تحليل الواجهة التجريبي</string>
+    <string name="ai_apply_to_surface">تطبيق حسابات الذكاء الاصطناعي على السطح</string>
+    <string name="ai_analyzing">جاري تحليل تحضير الأسطح والفتحات…</string>
+
+    <string name="paywall_title">استوديو CoatCrew المحترف</string>
+    <string name="paywall_subtitle">افتح حسابات الصور بالذكاء الاصطناعي، مقترحات PDF الاحترافية للعملاء، المزامنة السحابية متعددة الأجهزة، ومنتجات الدهان المخصصة.</string>
+    <string name="paywall_plan_monthly">الباقة الشهرية — $4.99/mo</string>
+    <string name="paywall_plan_yearly">الباقة السنوية — $34.99/yr (القيمة الأفضل)</string>
+    <string name="paywall_plan_lifetime">فتح دائم — $59.99</string>
+    <string name="paywall_restore">استعادة المشتريات</string>
+    <string name="paywall_pro_badge">PRO</string>
+
+    <string name="settings_title">الإعدادات، المزامنة السحابية والتشخيص</string>
+    <string name="settings_dynamic_color">الألوان الديناميكية Material You</string>
+    <string name="settings_pro_preview">وضع المعاينة التجريبي للمحترفين</string>
+    <string name="settings_pro_preview_desc">اختبر عروض PDF الاحترافية، حسابات الذكاء الاصطناعي، وإعدادات المنتجات بدون إنترنت قبل تفعيل فوترة جوجل.</string>
+    <string name="settings_cloud_sync">المزامنة السحابية عبر الأجهزة</string>
+    <string name="settings_sign_in_google">تسجيل الدخول باستخدام جوجل</string>
+    <string name="settings_sign_out">تسجيل الخروج</string>
+    <string name="settings_sync_now">مزامنة العروض الآن</string>
+    <string name="settings_signed_in_as">مسجل الدخول باسم %1$s</string>
+    <string name="settings_offline_mode">الوضع المحلي بدون إنترنت (لا يلزم تسجيل دخول)</string>
+
+    <string name="saved_bids_title">العروض المحفوظة وتحليلات الهامش</string>
+    <string name="saved_bids_empty">لا توجد عروض محفوظة بعد. احفظ حساباتك النشطة لتتبع هوامش الربح.</string>
+    <string name="confirm_delete_title">حذف العرض المحفوظ؟</string>
+    <string name="confirm_delete_body">هل تريد حذف \"%1$s\" نهائياً من التخزين المحلي؟</string>
+
+    <string name="msg_bid_saved">تم حفظ العرض محلياً</string>
+    <string name="msg_csv_ready">ملف CSV للألوان جاهز للمشاركة</string>
+    <string name="msg_pdf_ready">تم إنشاء عرض أسعار PDF للعميل</string>
+    <string name="msg_sync_complete">تمت المزامنة السحابية بنجاح</string>
+    <string name="msg_sync_local_fallback">معاينة بدون إنترنت: محفوظة محلياً</string>
+    <string name="msg_billing_pending">عملية الشراء بانتظار التأكيد في متجر جوجل</string>
+    <string name="msg_billing_unavailable">فوترة جوجل غير متوفرة على هذا الجهاز</string>
+</resources>

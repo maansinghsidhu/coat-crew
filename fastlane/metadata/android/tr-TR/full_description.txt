@@ -1,0 +1,14 @@
+CoatCrew, konut ve ticari boya yüklenicileri için tasarlanmış çevrimdışı öncelikli boya tahmin uygulaması ve ev boyama teklifi oluşturucusudur. Genel tek oranlı hesap makineleriyle malzeme siparişlerini tahmin etmeyi bırakın. Doğrudan mutfak masasında doğru boya metrajları, astar programları, ekip işçilik saatleri ve temiz müşteri teklifleri oluşturun.
+
+TEMEL ÜCRETSİZ ÖZELLİKLER (%100 ÇEVRİMDIŞI, REKLAMSIZ, GİRİŞ ZORUNLULUĞU YOK):
+• Oda Güvertesi Kaydırma Karuseli ve Teklif Paneli: Alt panelde sabitlenen canlı astar galonları, bitiş galonları, ekip saatleri ve teklif toplamı ile iç odalar ve dış cepheler arasında gezinin.
+• Etkileşimli Duvar Açılımı ve Katman Tuvali: Canlı 1 galonluk ve 5 galonluk kova dolum göstergeleriyle 0–3 kat ve astarı değiştirmek için duvarları, tavanları, kapıları ve pervazları dokunun.
+• Alt Katman Gözenekliliği ve Çok Katmanlı Fizik: Astar çekilmiş alçıpan, ham alçıpan, dokulu sıva, ham ahşap, cephe kaplaması, stuko ve tuğlayı ayrı 1. kat ile 2./3. kat yayılma oranlarıyla modeller.
+• Fırça/Rulo (%+5) ve Havasız Sprey (%+18): Sprey veya rulo ekipleri için boya siparişlerini ve maskeleme işçiliğini otomatik olarak ayarlar.
+• Ekip İş Zamanlayıcısı ve Glance Widget: Gerçek sq ft/saat üretim oranlarını kalibre etmek için bildirim perdenizden Hazırlık ve Sprey zamanlayıcılarını başlatın/duraklatın, ayrıca ana ekran teklif widget'ı.
+• Anında Renk Listesi CSV ve Metin Teklifleri: Boya mağazası renk sayfalarını dışa aktarın ve oda özetlerini çevrimdışı paylaşın.
+
+COATCREW PRO (İSTEĞE BAĞLI YÜKSELTME):
+• Yapay Zeka Fotoğraf Hazırlık Değerlendiricisi (Gemini 2.5 Flash): Yüksek tavanları, pervaz yoğunluğunu ve hazırlık derecesini tespit etmek için oda veya dış cephe fotoğrafları seçin.
+• Markalı Müşteri PDF Teklifleri: Oda oda parlaklık programları ve garanti koşulları içeren temiz, müşteriye hazır boyama teklifleri oluşturun.
+• Çoklu Cihaz Bulut Senkronizasyonu ve Özel Boya SKU'ları: Teklifleri cihazlar arasında senkronize edin ve Sherwin-Williams ile Benjamin Moore yayılma oranı ön ayarlarını açın.

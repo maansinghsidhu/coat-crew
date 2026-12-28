@@ -1,0 +1,14 @@
+CoatCrew ist die Offline-First-App für Maleraufmaße und Angebotskalkulation, entwickelt für private und gewerbliche Malerbetriebe. Schluss mit dem Schätzen von Materialbestellungen über simple Pauschalrechner. Erstelle präzise Farbaufmaße, Grundierungspläne, Arbeitsstunden und saubere Kundenangebote direkt vor Ort.
+
+KOSTENLOSE HAUPTFUNKTIONEN (100 % OFFLINE, KEINE WERBUNG, KEIN LOGIN):
+• Raumkarten-Karussell & Angebotsdock: Wische zwischen Innenräumen und Fassaden mit Live-Daten für Grundierung, Deckfarbe, Arbeitsstunden und Gesamtsumme im unteren Dock.
+• Interaktive Wandoberfläche & Schichten-Canvas: Tippe auf Wände, Decken, Türen, Fenster und Fußleisten, um 0–3 Schichten und Grundierung mit Live-Eimerfüllstand (1 &amp; 5 Gal) zu steuern.
+• Untergrundporosität & Mehrschicht-Physik: Berücksichtigt grundierten Trockenbau, rohen Trockenbau, Putz, rohes Holz, Schalung, Stucco und Ziegel mit separaten Verbrauchswerten für 1. Schicht vs. Folgeschichten.
+• Pinsel/Roller (+5%) vs. Airless-Spray (+18%): Passt Material und Abdeckaufwand automatisch an die Arbeitsweise der Crew an.
+• Crew-Job-Timer & Glance-Widget: Starte/pausiere Prep- und Sprüh-Timer direkt aus der Benachrichtigungsleiste zur Kalibrierung realer Quadratmeterleistungen, plus Startbildschirm-Widget.
+• Sofortige CSV-Farbliste & Textangebote: Exportiere Farblisten für den Fachhandel und teile Raumzusammenfassungen offline.
+
+COATCREW PRO (OPTIONALES UPGRADE):
+• KI-Foto-Vorbereitungsprüfer (Gemini 2.5 Flash): Wähle Raum- oder Fassadenfotos aus, um Deckenhöhen, Zierleisten und den Aufwand zu bestimmen.
+• Maßgeschneiderte Kunden-PDF-Angebote: Erstelle professionelle Angebote mit Glanzgrad-Übersicht und Garantiebedingungen.
+• Geräteübergreifender Cloud-Sync & Farb-SKUs: Synchronisiere Angebote und schalte Profi-Farbspezifikationen frei.

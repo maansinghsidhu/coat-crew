@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CoatCrew</string>
+    <string name="app_tagline">专业涂料用量计算与报价工作室</string>
+    <string name="widget_name">CoatCrew 当前报价</string>
+    <string name="widget_description">显示当前涂装项目的油漆加仑数、施工工时及总报价。</string>
+
+    <string name="shortcut_new_interior_short">新建房间</string>
+    <string name="shortcut_new_interior_long">添加室内房间</string>
+    <string name="shortcut_new_exterior_short">新建外墙</string>
+    <string name="shortcut_new_exterior_long">添加外墙立面</string>
+    <string name="shortcut_crew_timer_short">施工计时器</string>
+    <string name="shortcut_crew_timer_long">打开施工班组计时器</string>
+
+    <string name="action_add_surface">添加表面</string>
+    <string name="action_add_interior">室内房间</string>
+    <string name="action_add_exterior">外墙立面</string>
+    <string name="action_remove_surface">移除表面</string>
+    <string name="action_bid_sheet">报价详单</string>
+    <string name="action_saved_bids">已存报价</string>
+    <string name="action_settings">设置</string>
+    <string name="action_upgrade_pro">升级至 Pro 版</string>
+    <string name="action_pro_active">Pro 版已激活</string>
+    <string name="action_ai_assess">AI 照片勘测</string>
+    <string name="action_export_csv">导出调色 CSV</string>
+    <string name="action_share_quote">分享报价文本</string>
+    <string name="action_export_pdf">客户 PDF 方案书</string>
+    <string name="action_save_bid">保存报价</string>
+    <string name="action_new_bid">新建报价</string>
+    <string name="action_close">关闭</string>
+    <string name="action_retry">重试</string>
+    <string name="action_cancel">取消</string>
+    <string name="action_confirm">确认</string>
+    <string name="action_delete">删除</string>
+
+    <string name="mode_interior">室内房间</string>
+    <string name="mode_exterior">外墙立面</string>
+
+    <string name="zone_wall_north">北墙</string>
+    <string name="zone_wall_east">东墙</string>
+    <string name="zone_wall_south">南墙</string>
+    <string name="zone_wall_west">西墙</string>
+    <string name="zone_ceiling">天花板</string>
+    <string name="zone_doors">门</string>
+    <string name="zone_windows">窗户</string>
+    <string name="zone_baseboard">踢脚线</string>
+    <string name="zone_siding">挂板墙面</string>
+    <string name="zone_fascia">檐板与饰条</string>
+    <string name="canvas_tap_hint">点击任意墙面、天花板、门或饰条以切换涂刷遍数</string>
+    <string name="canvas_coats_short" formatted="false">%1$d遍</string>
+
+    <string name="label_project_name">项目名称</string>
+    <string name="label_client_name">客户姓名</string>
+    <string name="label_surface_name">表面 / 房间名称</string>
+    <string name="label_length_ft">长度 (英尺)</string>
+    <string name="label_width_ft">宽度 (英尺)</string>
+    <string name="label_height_ft">高度 (英尺)</string>
+    <string name="label_gable_ft">山墙峰高 (英尺)</string>
+    <string name="label_doors">门数</string>
+    <string name="label_windows">窗户数</string>
+    <string name="label_substrate">基层与多孔性</string>
+    <string name="label_application">施工工艺</string>
+    <string name="label_prep_tier">基层处理等级</string>
+    <string name="label_sheen">漆面光泽</string>
+    <string name="label_primer_coat">包含底漆涂层</string>
+    <string name="label_sku_preset">油漆产品预设</string>
+
+    <string name="substrate_drywall_primed">已做底漆石膏板 (1.00x)</string>
+    <string name="substrate_drywall_raw">毛坯石膏板 (1.22x)</string>
+    <string name="substrate_textured_plaster">纹理抹灰层 (1.18x)</string>
+    <string name="substrate_raw_wood">原木基层 (1.28x)</string>
+    <string name="substrate_clapboard">叠层挂板 (1.15x)</string>
+    <string name="substrate_stucco"> stucco 抹灰 (1.40x)</string>
+    <string name="substrate_brick">砖石砂浆面 (1.48x)</string>
+
+    <string name="app_method_brush_roll" formatted="false">刷涂与滚涂 (+5%)</string>
+    <string name="app_method_airless_spray" formatted="false">无气喷涂 (+18%)</string>
+
+    <string name="prep_light_sand">轻度打磨</string>
+    <string name="prep_scrape_caulk">铲除与填缝</string>
+    <string name="prep_full_prime">全面底漆与找平</string>
+
+    <string name="sheen_flat">平光</string>
+    <string name="sheen_matte">哑光</string>
+    <string name="sheen_eggshell">蛋壳光</string>
+    <string name="sheen_satin">丝光</string>
+    <string name="sheen_semi_gloss">半光</string>
+
+    <string name="metric_primer_gal">底漆加仑</string>
+    <string name="metric_finish_gal">面漆加仑</string>
+    <string name="metric_crew_hours">人工工时</string>
+    <string name="metric_bid_total">客户报价</string>
+    <string name="metric_net_sqft">净涂刷面积</string>
+    <string name="metric_pails_format">%1$d×5gal + %2$d×1gal</string>
+    <string name="metric_gal_format">%.1f 加仑</string>
+    <string name="metric_hours_format">%.1f 小时</string>
+    <string name="metric_sqft_format">%.0f 平方英尺</string>
+
+    <string name="dock_title">实时报价面板</string>
+    <string name="dock_tap_expand">点击查看报价单、PDF及CSV</string>
+
+    <string name="bid_sheet_title">报价明细与利润率表</string>
+    <string name="bid_pricing_section">人工单价与利润率控制</string>
+    <string name="bid_hourly_rate">小时工费 ($/hr)</string>
+    <string name="bid_overhead_pct" formatted="false">间接费用 (%)</string>
+    <string name="bid_margin_pct" formatted="false">毛利率 (%)</string>
+    <string name="bid_material_cost">材料成本</string>
+    <string name="bid_labor_cost">人工成本</string>
+    <string name="bid_overhead_cost">间接费用</string>
+    <string name="bid_profit_amount">净利润</string>
+    <string name="bid_sheen_schedule">分房间光泽对照表</string>
+
+    <string name="timer_title">施工班组计时与速率校准</string>
+    <string name="timer_phase_prep">基层准备阶段</string>
+    <string name="timer_phase_spray">涂刷与喷涂阶段</string>
+    <string name="timer_start">开始计时</string>
+    <string name="timer_pause">暂停计时</string>
+    <string name="timer_switch_phase">切换阶段</string>
+    <string name="timer_apply_calibration">将速率应用至报价</string>
+    <string name="timer_calibrated_rate">校准速率: %.0f sq ft/hr</string>
+    <string name="timer_notification_channel">施工班组计时器</string>
+    <string name="timer_notification_channel_desc">用于基层准备与喷涂校准的锁屏计时控制器。</string>
+
+    <string name="ai_title">AI 房间与外墙基层评估</string>
+    <string name="ai_subtitle">选择房间或外景照片，以检测饰条密度、挑高天花板及基层处理严重程度。</string>
+    <string name="ai_pick_photo">选择房间 / 立面照片</string>
+    <string name="ai_analyze_sample">运行演示立面分析</string>
+    <string name="ai_apply_to_surface">将 AI 测算应用至表面</string>
+    <string name="ai_analyzing">正在分析表面基层与开口…</string>
+
+    <string name="paywall_title">CoatCrew Pro 专业版</string>
+    <string name="paywall_subtitle">解锁 AI 照片测算、品牌客户 PDF 方案书、多设备云同步及自定义油漆 SKU。</string>
+    <string name="paywall_plan_monthly">包月专业版 — $4.99/月</string>
+    <string name="paywall_plan_yearly">包年专业版 — $34.99/年 (超值)</string>
+    <string name="paywall_plan_lifetime">永久买断 — $59.99</string>
+    <string name="paywall_restore">恢复购买</string>
+    <string name="paywall_pro_badge">PRO</string>
+
+    <string name="settings_title">设置、云同步与诊断</string>
+    <string name="settings_dynamic_color">Material You 动态色彩</string>
+    <string name="settings_pro_preview">调试/测试 Pro 版预览</string>
+    <string name="settings_pro_preview_desc">在启用 Google Play 计费前，离线测试 Pro PDF 方案书、AI 测算和 SKU 预设。</string>
+    <string name="settings_cloud_sync">多设备云端同步</string>
+    <string name="settings_sign_in_google">使用 Google 账号登录</string>
+    <string name="settings_sign_out">退出登录</string>
+    <string name="settings_sync_now">立即同步报价</string>
+    <string name="settings_signed_in_as">已登录为 %1$s</string>
+    <string name="settings_offline_mode">本地离线模式 (无需登录)</string>
+
+    <string name="saved_bids_title">已存报价与利润分析</string>
+    <string name="saved_bids_empty">暂无保存的报价。保存当前测算以追踪施工利润率。</string>
+    <string name="confirm_delete_title">删除已存报价？</string>
+    <string name="confirm_delete_body">是否从本地存储中永久删除 \"%1$s\"？</string>
+
+    <string name="msg_bid_saved">报价已保存至本地</string>
+    <string name="msg_csv_ready">调色清单 CSV 已准备就绪</string>
+    <string name="msg_pdf_ready">已生成客户 PDF 方案书</string>
+    <string name="msg_sync_complete">云端同步完成</string>
+    <string name="msg_sync_local_fallback">离线预览：已存储至本地</string>
+    <string name="msg_billing_pending">购买正在等待 Google Play 确认</string>
+    <string name="msg_billing_unavailable">此设备不可用 Google Play 计费服务</string>
+</resources>

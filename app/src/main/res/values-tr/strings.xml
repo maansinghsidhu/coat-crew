@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CoatCrew</string>
+    <string name="app_tagline">Stüdyo Boya Teklifi ve Metraj</string>
+    <string name="widget_name">CoatCrew Aktif Teklif</string>
+    <string name="widget_description">Aktif boya galonlarını, ekip saatlerini ve toplam teklifi gösterir.</string>
+
+    <string name="shortcut_new_interior_short">Yeni Oda</string>
+    <string name="shortcut_new_interior_long">İç Mekan Odası Ekle</string>
+    <string name="shortcut_new_exterior_short">Yeni Dış Cephe</string>
+    <string name="shortcut_new_exterior_long">Dış Cephe Ekle</string>
+    <string name="shortcut_crew_timer_short">Ekip Zamanlayıcısı</string>
+    <string name="shortcut_crew_timer_long">Ekip İş Zamanlayıcısını Aç</string>
+
+    <string name="action_add_surface">Yüzey Ekle</string>
+    <string name="action_add_interior">İç Mekan Odası</string>
+    <string name="action_add_exterior">Dış Cephe</string>
+    <string name="action_remove_surface">Yüzeyi Kaldır</string>
+    <string name="action_bid_sheet">Teklif Sayfası</string>
+    <string name="action_saved_bids">Kaydedilen Teklifler</string>
+    <string name="action_settings">Ayarlar</string>
+    <string name="action_upgrade_pro">Pro\'ya Yükselt</string>
+    <string name="action_pro_active">Pro Aktif</string>
+    <string name="action_ai_assess">Yapay Zeka Fotoğraf Analizi</string>
+    <string name="action_export_csv">Renk CSV\'si Dışa Aktar</string>
+    <string name="action_share_quote">Metin Teklifini Paylaş</string>
+    <string name="action_export_pdf">Müşteri PDF Teklifi</string>
+    <string name="action_save_bid">Teklifi Kaydet</string>
+    <string name="action_new_bid">Yeni Teklif</string>
+    <string name="action_close">Kapat</string>
+    <string name="action_retry">Yeniden Dene</string>
+    <string name="action_cancel">İptal</string>
+    <string name="action_confirm">Onayla</string>
+    <string name="action_delete">Sil</string>
+
+    <string name="mode_interior">İç Mekan Odası</string>
+    <string name="mode_exterior">Dış Cephe</string>
+
+    <string name="zone_wall_north">Kuzey Duvarı</string>
+    <string name="zone_wall_east">Doğu Duvarı</string>
+    <string name="zone_wall_south">Güney Duvarı</string>
+    <string name="zone_wall_west">Batı Duvarı</string>
+    <string name="zone_ceiling">Tavan</string>
+    <string name="zone_doors">Kapılar</string>
+    <string name="zone_windows">Pencereler</string>
+    <string name="zone_baseboard">Süpürgelik</string>
+    <string name="zone_siding">Cephe Kaplaması</string>
+    <string name="zone_fascia">Alın Tahtası ve Pervaz</string>
+    <string name="canvas_tap_hint">Katları değiştirmek için herhangi bir duvara, tavana, kapıya veya pervaza dokunun</string>
+    <string name="canvas_coats_short" formatted="false">%1$dK</string>
+
+    <string name="label_project_name">Proje Adı</string>
+    <string name="label_client_name">Müşteri Adı</string>
+    <string name="label_surface_name">Yüzey / Oda Adı</string>
+    <string name="label_length_ft">Uzunluk (ft)</string>
+    <string name="label_width_ft">Genişlik (ft)</string>
+    <string name="label_height_ft">Yükseklik (ft)</string>
+    <string name="label_gable_ft">Üçgen Çatısı (ft)</string>
+    <string name="label_doors">Kapılar</string>
+    <string name="label_windows">Pencereler</string>
+    <string name="label_substrate">Alt Katman ve Gözeneklilik</string>
+    <string name="label_application">Uygulama Yöntemi</string>
+    <string name="label_prep_tier">Hazırlık Seviyesi</string>
+    <string name="label_sheen">Boya Parlaklığı</string>
+    <string name="label_primer_coat">Astar Katmanı Ekle</string>
+    <string name="label_sku_preset">Boya Ürünü Ön Ayarı</string>
+
+    <string name="substrate_drywall_primed">Astarı Çekilmiş Alçıpan (1.00x)</string>
+    <string name="substrate_drywall_raw">Ham Alçıpan (1.22x)</string>
+    <string name="substrate_textured_plaster">Dokulu Sıva (1.18x)</string>
+    <string name="substrate_raw_wood">Ham Ahşap (1.28x)</string>
+    <string name="substrate_clapboard">Yatay Ahşap Kaplama (1.15x)</string>
+    <string name="substrate_stucco">Stuko Sıva (1.40x)</string>
+    <string name="substrate_brick">Tuğla ve Harç (1.48x)</string>
+
+    <string name="app_method_brush_roll" formatted="false">Fırça ve Rulo (+5%)</string>
+    <string name="app_method_airless_spray" formatted="false">Havasız Sprey Püskürtme (+18%)</string>
+
+    <string name="prep_light_sand">Hafif Zımpara</string>
+    <string name="prep_scrape_caulk">Kazıma ve Macun</string>
+    <string name="prep_full_prime">Tam Astar ve Sıyırma</string>
+
+    <string name="sheen_flat">Düz Mat</string>
+    <string name="sheen_matte">Mat</string>
+    <string name="sheen_eggshell">Yumurta Kabuğu</string>
+    <string name="sheen_satin">Saten</string>
+    <string name="sheen_semi_gloss">Yarı Parlak</string>
+
+    <string name="metric_primer_gal">Astar Gal</string>
+    <string name="metric_finish_gal">Bitiş Gal</string>
+    <string name="metric_crew_hours">Ekip Saati</string>
+    <string name="metric_bid_total">Müşteri Teklifi</string>
+    <string name="metric_net_sqft">Net Alan</string>
+    <string name="metric_pails_format">%1$d×5gal + %2$d×1gal</string>
+    <string name="metric_gal_format">%.1f gal</string>
+    <string name="metric_hours_format">%.1f sa</string>
+    <string name="metric_sqft_format">%.0f sq ft</string>
+
+    <string name="dock_title">Canlı Teklif Paneli</string>
+    <string name="dock_tap_expand">Teklif Sayfası, PDF ve CSV için dokunun</string>
+
+    <string name="bid_sheet_title">Teklif Dağılımı ve Marj Tablosu</string>
+    <string name="bid_pricing_section">Ekip Ücreti ve Marj Kontrolleri</string>
+    <string name="bid_hourly_rate">Saatlik Ücret ($/sa)</string>
+    <string name="bid_overhead_pct" formatted="false">Genel Gider (%)</string>
+    <string name="bid_margin_pct" formatted="false">Brüt Marj (%)</string>
+    <string name="bid_material_cost">Malzemeler</string>
+    <string name="bid_labor_cost">Ekip İşçiliği</string>
+    <string name="bid_overhead_cost">Genel Giderler</string>
+    <string name="bid_profit_amount">Net Kar</string>
+    <string name="bid_sheen_schedule">Oda Oda Parlaklık Programı</string>
+
+    <string name="timer_title">Ekip İş Zamanlayıcısı ve Kalibratör</string>
+    <string name="timer_phase_prep">Hazırlık Aşaması</string>
+    <string name="timer_phase_spray">Kat ve Sprey Aşaması</string>
+    <string name="timer_start">Zamanlayıcıyı Başlat</string>
+    <string name="timer_pause">Zamanlayıcıyı Duraklat</string>
+    <string name="timer_switch_phase">Aşamayı Değiştir</string>
+    <string name="timer_apply_calibration">Oranı Teklife Uygula</string>
+    <string name="timer_calibrated_rate">Kalibre Edilen Oran: %.0f sq ft/sa</string>
+    <string name="timer_notification_channel">Ekip İş Zamanlayıcısı</string>
+    <string name="timer_notification_channel_desc">Hazırlık ve sprey kalibrasyonu için kilit ekranı zamanlayıcı kontrolleri.</string>
+
+    <string name="ai_title">Yapay Zeka Oda ve Cephe Hazırlık Değerlendiricisi</string>
+    <string name="ai_subtitle">Trim yoğunluğunu, yüksek tavanları ve hazırlık derecesini tespit etmek için oda veya dış cephe fotoğrafları seçin.</string>
+    <string name="ai_pick_photo">Oda / Cephe Fotoğrafı Seç</string>
+    <string name="ai_analyze_sample">Demo Cephe Analizini Çalıştır</string>
+    <string name="ai_apply_to_surface">Yapay Zeka Metrajını Yüzeye Uygula</string>
+    <string name="ai_analyzing">Yüzey hazırlığı ve açıklıklar analiz ediliyor…</string>
+
+    <string name="paywall_title">CoatCrew Pro Studio</string>
+    <string name="paywall_subtitle">Yapay zeka fotoğraf metrajını, müşteri PDF tekliflerini, bulut senkronizasyonunu ve özel boya SKU\'larını açın.</string>
+    <string name="paywall_plan_monthly">Aylık Pro — 4,99 $/ay</string>
+    <string name="paywall_plan_yearly">Yıllık Pro — 34,99 $/yıl (En İyi Değer)</string>
+    <string name="paywall_plan_lifetime">Ömür Boyu Erişim — 59,99 $</string>
+    <string name="paywall_restore">Satın Alımları Geri Yükle</string>
+    <string name="paywall_pro_badge">PRO</string>
+
+    <string name="settings_title">Ayarlar, Bulut Senkronizasyonu ve Tanılama</string>
+    <string name="settings_dynamic_color">Material You Dinamik Renk</string>
+    <string name="settings_pro_preview">Pro Önizlemesini Test Et</string>
+    <string name="settings_pro_preview_desc">Play Faturalandırması öncesi Pro PDF tekliflerini, yapay zeka metrajını ve SKU ön ayarlarını çevrimdışı test edin.</string>
+    <string name="settings_cloud_sync">Çoklu Cihaz Bulut Senkronizasyonu</string>
+    <string name="settings_sign_in_google">Google ile Giriş Yap</string>
+    <string name="settings_sign_out">Çıkış Yap</string>
+    <string name="settings_sync_now">Teklifleri Şimdi Eşitle</string>
+    <string name="settings_signed_in_as">%1$s olarak giriş yapıldı</string>
+    <string name="settings_offline_mode">Yerel Çevrimdışı Mod (Giriş Yapılması Gerekmez)</string>
+
+    <string name="saved_bids_title">Kaydedilen Teklifler ve Marj Analitiği</string>
+    <string name="saved_bids_empty">Henüz kaydedilmiş teklif yok. İş marjlarını takip etmek için aktif metrajınızı kaydedin.</string>
+    <string name="confirm_delete_title">Kaydedilen Teklif Silinsin mi?</string>
+    <string name="confirm_delete_body">\"%1$s\" yerel depolamadan kalıcı olarak silinsin mi?</string>
+
+    <string name="msg_bid_saved">Teklif yerel olarak kaydedildi</string>
+    <string name="msg_csv_ready">Renk listesi CSV\'si paylaşılmaya hazır</string>
+    <string name="msg_pdf_ready">Müşteri PDF teklifi oluşturuldu</string>
+    <string name="msg_sync_complete">Bulut senkronizasyonu tamamlandı</string>
+    <string name="msg_sync_local_fallback">Çevrimdışı önizleme: yerel olarak depolandı</string>
+    <string name="msg_billing_pending">Satın alma Google Play\'de onay bekliyor</string>
+    <string name="msg_billing_unavailable">Google Play Faturalandırması bu cihazda kullanılamıyor</string>
+</resources>

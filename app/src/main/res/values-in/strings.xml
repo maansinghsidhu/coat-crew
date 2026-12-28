@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CoatCrew</string>
+    <string name="app_tagline">Studio Penawaran &amp; Estimasi Cat</string>
+    <string name="widget_name">Penawaran Aktif CoatCrew</string>
+    <string name="widget_description">Menunjukkan galon cat penawaran aktif, jam kru, dan total kuotasi.</string>
+
+    <string name="shortcut_new_interior_short">Ruangan Baru</string>
+    <string name="shortcut_new_interior_long">Tambah Ruangan Interior</string>
+    <string name="shortcut_new_exterior_short">Eksterior Baru</string>
+    <string name="shortcut_new_exterior_long">Tambah Fasad Eksterior</string>
+    <string name="shortcut_crew_timer_short">Timer Kru</string>
+    <string name="shortcut_crew_timer_long">Buka Timer Pekerjaan Kru</string>
+
+    <string name="action_add_surface">Tambah Permukaan</string>
+    <string name="action_add_interior">Ruangan Interior</string>
+    <string name="action_add_exterior">Fasad Eksterior</string>
+    <string name="action_remove_surface">Hapus Permukaan</string>
+    <string name="action_bid_sheet">Lembar Penawaran</string>
+    <string name="action_saved_bids">Penawaran Tersimpan</string>
+    <string name="action_settings">Pengaturan</string>
+    <string name="action_upgrade_pro">Tingkatkan ke Pro</string>
+    <string name="action_pro_active">Pro Aktif</string>
+    <string name="action_ai_assess">Penilaian Foto AI</string>
+    <string name="action_export_csv">Ekspor CSV Warna</string>
+    <string name="action_share_quote">Bagikan Kuotasi Teks</string>
+    <string name="action_export_pdf">Proposal PDF Klien</string>
+    <string name="action_save_bid">Simpan Penawaran</string>
+    <string name="action_new_bid">Penawaran Baru</string>
+    <string name="action_close">Tutup</string>
+    <string name="action_retry">Coba Lagi</string>
+    <string name="action_cancel">Batal</string>
+    <string name="action_confirm">Konfirmasi</string>
+    <string name="action_delete">Hapus</string>
+
+    <string name="mode_interior">Ruangan Interior</string>
+    <string name="mode_exterior">Fasad Eksterior</string>
+
+    <string name="zone_wall_north">Dinding Utara</string>
+    <string name="zone_wall_east">Dinding Timur</string>
+    <string name="zone_wall_south">Dinding Selatan</string>
+    <string name="zone_wall_west">Dinding Barat</string>
+    <string name="zone_ceiling">Plafon</string>
+    <string name="zone_doors">Pintu</string>
+    <string name="zone_windows">Jendela</string>
+    <string name="zone_baseboard">Papan Lantai</string>
+    <string name="zone_siding">Bidang Siding</string>
+    <string name="zone_fascia">Fascia &amp; Trim</string>
+    <string name="canvas_tap_hint">Ketuk dinding, plafon, pintu, atau zona trim mana pun untuk mengubah lapisan cat</string>
+    <string name="canvas_coats_short" formatted="false">%1$dL</string>
+
+    <string name="label_project_name">Nama Proyek</string>
+    <string name="label_client_name">Nama Klien</string>
+    <string name="label_surface_name">Nama Permukaan / Ruangan</string>
+    <string name="label_length_ft">Panjang (kaki)</string>
+    <string name="label_width_ft">Lebar (kaki)</string>
+    <string name="label_height_ft">Tinggi (kaki)</string>
+    <string name="label_gable_ft">Puncak Gable (kaki)</string>
+    <string name="label_doors">Pintu</string>
+    <string name="label_windows">Jendela</string>
+    <string name="label_substrate">Substrat &amp; Porositas</string>
+    <string name="label_application">Metode Aplikasi</string>
+    <string name="label_prep_tier">Tingkat Persiapan</string>
+    <string name="label_sheen">Kilau Hasil (Sheen)</string>
+    <string name="label_primer_coat">Sertakan Lapisan Primer</string>
+    <string name="label_sku_preset">Preset Produk Cat</string>
+
+    <string name="substrate_drywall_primed">Drywall Ber-primer (1.00x)</string>
+    <string name="substrate_drywall_raw">Drywall Mentah (1.22x)</string>
+    <string name="substrate_textured_plaster">Plester Bertekstur (1.18x)</string>
+    <string name="substrate_raw_wood">Kayu Mentah (1.28x)</string>
+    <string name="substrate_clapboard">Siding Papan (1.15x)</string>
+    <string name="substrate_stucco">Stuko (1.40x)</string>
+    <string name="substrate_brick">Bata &amp; Semen (1.48x)</string>
+
+    <string name="app_method_brush_roll" formatted="false">Kuas &amp; Rol (+5%)</string>
+    <string name="app_method_airless_spray" formatted="false">Semprot Tanpa Udara (+18%)</string>
+
+    <string name="prep_light_sand">Ampelas Ringan</string>
+    <string name="prep_scrape_caulk">Kerok &amp; Dempul</string>
+    <string name="prep_full_prime">Primer &amp; Plamir Penuh</string>
+
+    <string name="sheen_flat">Datar (Flat)</string>
+    <string name="sheen_matte">Matte</string>
+    <string name="sheen_eggshell">Kulit Telur (Eggshell)</string>
+    <string name="sheen_satin">Satin</string>
+    <string name="sheen_semi_gloss">Semi-Kilap</string>
+
+    <string name="metric_primer_gal">Gal Primer</string>
+    <string name="metric_finish_gal">Gal Akhir</string>
+    <string name="metric_crew_hours">Jam Kru</string>
+    <string name="metric_bid_total">Penawaran Klien</string>
+    <string name="metric_net_sqft">Area Bersih</string>
+    <string name="metric_pails_format">%1$d×5gal + %2$d×1gal</string>
+    <string name="metric_gal_format">%.1f gal</string>
+    <string name="metric_hours_format">%.1f jam</string>
+    <string name="metric_sqft_format">%.0f kaki²</string>
+
+    <string name="dock_title">Dock Penawaran Langsung</string>
+    <string name="dock_tap_expand">Ketuk untuk Lembar Penawaran, PDF &amp; CSV</string>
+
+    <string name="bid_sheet_title">Rincian Penawaran &amp; Lembar Margin</string>
+    <string name="bid_pricing_section">Tarif Kru &amp; Kontrol Margin</string>
+    <string name="bid_hourly_rate">Tarif Per Jam ($/jam)</string>
+    <string name="bid_overhead_pct" formatted="false">Overhead (%)</string>
+    <string name="bid_margin_pct" formatted="false">Margin Kotor (%)</string>
+    <string name="bid_material_cost">Bahan</string>
+    <string name="bid_labor_cost">Tenaga Kerja Kru</string>
+    <string name="bid_overhead_cost">Overhead</string>
+    <string name="bid_profit_amount">Laba Bersih</string>
+    <string name="bid_sheen_schedule">Jadwal Kilap Per Ruangan</string>
+
+    <string name="timer_title">Timer Pekerjaan &amp; Kalibrator Kru</string>
+    <string name="timer_phase_prep">Fase Persiapan</string>
+    <string name="timer_phase_spray">Fase Lapisan &amp; Semprot</string>
+    <string name="timer_start">Mulai Timer</string>
+    <string name="timer_pause">Jeda Timer</string>
+    <string name="timer_switch_phase">Ganti Fase</string>
+    <string name="timer_apply_calibration">Terapkan Tarif ke Penawaran</string>
+    <string name="timer_calibrated_rate">Tarif Terkalibrasi: %.0f kaki²/jam</string>
+    <string name="timer_notification_channel">Timer Pekerjaan Kru</string>
+    <string name="timer_notification_channel_desc">Kontrol timer pekerjaan layar kunci untuk kalibrasi Persiapan dan Semprot.</string>
+
+    <string name="ai_title">Penilai Persiapan Ruangan &amp; Siding AI</string>
+    <string name="ai_subtitle">Pilih foto ruangan atau eksterior untuk mendeteksi kepadatan trim, plafon berkubah, dan tingkat keparahan persiapan.</string>
+    <string name="ai_pick_photo">Pilih Foto Ruangan / Fasad</string>
+    <string name="ai_analyze_sample">Jalankan Analisis Fasad Demo</string>
+    <string name="ai_apply_to_surface">Terapkan Estimasi AI ke Permukaan</string>
+    <string name="ai_analyzing">Menganalisis persiapan permukaan &amp; bukaan…</string>
+
+    <string name="paywall_title">Studio Pro CoatCrew</string>
+    <string name="paywall_subtitle">Buka estimasi foto AI, proposal PDF klien bermerek, sinkronisasi awan multi-perangkat, dan SKU cat kustom.</string>
+    <string name="paywall_plan_monthly">Pro Bulanan — $4.99/bln</string>
+    <string name="paywall_plan_yearly">Pro Tahunan — $34.99/thn (Nilai Terbaik)</string>
+    <string name="paywall_plan_lifetime">Buka Selamanya — $59.99</string>
+    <string name="paywall_restore">Pulihkan Pembelian</string>
+    <string name="paywall_pro_badge">PRO</string>
+
+    <string name="settings_title">Pengaturan, Sinkronisasi Awan &amp; Diagnostik</string>
+    <string name="settings_dynamic_color">Warna Dinamis Material You</string>
+    <string name="settings_pro_preview">Uji/Pratinjau Pro Debug</string>
+    <string name="settings_pro_preview_desc">Uji proposal PDF Pro, estimasi AI, dan preset SKU secara offline sebelum Penagihan Play.</string>
+    <string name="settings_cloud_sync">Sinkronisasi Awan Multi-Perangkat</string>
+    <string name="settings_sign_in_google">Masuk dengan Google</string>
+    <string name="settings_sign_out">Keluar</string>
+    <string name="settings_sync_now">Sinkronkan Penawaran Sekarang</string>
+    <string name="settings_signed_in_as">Masuk sebagai %1$s</string>
+    <string name="settings_offline_mode">Mode Offline Lokal (Tanpa Masuk)</string>
+
+    <string name="saved_bids_title">Penawaran Tersimpan &amp; Analisis Margin</string>
+    <string name="saved_bids_empty">Belum ada penawaran tersimpan. Simpan estimasi aktif Anda untuk melacak margin pekerjaan.</string>
+    <string name="confirm_delete_title">Hapus Penawaran Tersimpan?</string>
+    <string name="confirm_delete_body">Hapus \"%1$s\" secara permanen dari penyimpanan lokal?</string>
+
+    <string name="msg_bid_saved">Penawaran disimpan secara lokal</string>
+    <string name="msg_csv_ready">CSV daftar warna siap dibagikan</string>
+    <string name="msg_pdf_ready">Proposal PDF klien dibuat</string>
+    <string name="msg_sync_complete">Sinkronisasi awan selesai</string>
+    <string name="msg_sync_local_fallback">Pratinjau offline: disimpan secara lokal</string>
+    <string name="msg_billing_pending">Pembelian tertunda konfirmasi di Google Play</string>
+    <string name="msg_billing_unavailable">Penagihan Google Play tidak tersedia di perangkat ini</string>
+</resources>

@@ -1,0 +1,1 @@
+Première version de CoatCrew en français avec métrés hors ligne, chrono de chantier et IA.
