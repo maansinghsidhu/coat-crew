@@ -4,7 +4,9 @@ import android.app.Activity
 import android.app.Application
 import android.net.Uri
 import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
+import com.northfield.coatcrew.BuildConfig
 import com.northfield.coatcrew.CoatCrewApplication
 import com.northfield.coatcrew.R
 import com.northfield.coatcrew.data.billing.BillingState
@@ -39,6 +41,8 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import kotlinx.serialization.encodeToString
+import kotlinx.serialization.json.Json
 import java.io.File
 import java.util.UUID
 
@@ -70,7 +74,7 @@ data class CoatCrewUiState(
     val snackbarMessage: String? = null,
 ) {
     val isProActive: Boolean
-        get() = billingState.isPlayProActive || userSettings.proPreviewOverride
+        get() = billingState.isPlayProActive || (BuildConfig.DEBUG && userSettings.proPreviewOverride)
 
     val selectedSurface: PaintSurface?
         get() = activeBid.surfaces.getOrNull(selectedSurfaceIndex)
@@ -78,8 +82,10 @@ data class CoatCrewUiState(
 
 class CoatCrewViewModel @JvmOverloads constructor(
     application: Application,
+    private val savedStateHandle: SavedStateHandle = SavedStateHandle(),
 ) : AndroidViewModel(application) {
 
+    private val json = Json { ignoreUnknownKeys = true }
     private val app = application as CoatCrewApplication
     private val dao = app.database.paintBidDao()
     private val prefs = app.preferencesStore
@@ -89,9 +95,11 @@ class CoatCrewViewModel @JvmOverloads constructor(
     private val pdfGenerator = app.pdfProposalGenerator
     private val timerCoordinator = app.jobTimerCoordinator
 
-    private val activeBidFlow = MutableStateFlow(createDefaultSeedBid())
-    private val selectedSurfaceIndexFlow = MutableStateFlow(0)
-    private val activeSheetFlow = MutableStateFlow<ActiveSheet>(ActiveSheet.None)
+    private var hasUserMutatedBid = savedStateHandle.contains(KEY_ACTIVE_BID_JSON)
+
+    private val activeBidFlow = MutableStateFlow(restoreBidFromSavedState() ?: createDefaultSeedBid())
+    private val selectedSurfaceIndexFlow = MutableStateFlow(savedStateHandle[KEY_SURFACE_INDEX] ?: 0)
+    private val activeSheetFlow = MutableStateFlow(restoreSheetFromSavedState())
     private val aiLoadingFlow = MutableStateFlow(false)
     private val aiAssessmentFlow = MutableStateFlow<AiPrepAssessment?>(null)
     private val pendingDeleteBidFlow = MutableStateFlow<PaintBid?>(null)
@@ -175,11 +183,27 @@ class CoatCrewViewModel @JvmOverloads constructor(
 
     init {
         viewModelScope.launch {
+            activeBidFlow.collect { bid ->
+                savedStateHandle[KEY_ACTIVE_BID_JSON] = json.encodeToString(bid)
+            }
+        }
+        viewModelScope.launch {
+            selectedSurfaceIndexFlow.collect { idx ->
+                savedStateHandle[KEY_SURFACE_INDEX] = idx
+            }
+        }
+        viewModelScope.launch {
+            activeSheetFlow.collect { sheet ->
+                savedStateHandle[KEY_ACTIVE_SHEET] = sheet::class.simpleName ?: "None"
+            }
+        }
+        viewModelScope.launch {
+            if (hasUserMutatedBid) return@launch
             val snapshot = prefs.getSettingsSnapshot()
             val savedId = snapshot.activeBidId
             if (!savedId.isNullOrBlank()) {
                 val restored = withContext(Dispatchers.IO) { dao.getBidWithSurfaces(savedId)?.toDomain() }
-                if (restored != null && restored.surfaces.isNotEmpty()) {
+                if (!hasUserMutatedBid && restored != null && restored.surfaces.isNotEmpty()) {
                     activeBidFlow.value = restored
                 }
             }
@@ -207,6 +231,7 @@ class CoatCrewViewModel @JvmOverloads constructor(
     }
 
     fun updateBidMetadata(projectName: String, clientName: String) {
+        hasUserMutatedBid = true
         activeBidFlow.update {
             it.copy(
                 projectName = projectName,
@@ -217,6 +242,7 @@ class CoatCrewViewModel @JvmOverloads constructor(
     }
 
     fun updateBidPricing(hourlyRate: Double, overheadPct: Double, marginPct: Double) {
+        hasUserMutatedBid = true
         activeBidFlow.update {
             it.copy(
                 hourlyCrewRate = hourlyRate.coerceIn(20.0, 250.0),
@@ -228,6 +254,7 @@ class CoatCrewViewModel @JvmOverloads constructor(
     }
 
     fun addSurface(mode: SurfaceMode) {
+        hasUserMutatedBid = true
         val nextIndex = activeBidFlow.value.surfaces.size + 1
         val newSurface = if (mode == SurfaceMode.EXTERIOR) {
             PaintSurface(
@@ -284,6 +311,7 @@ class CoatCrewViewModel @JvmOverloads constructor(
     }
 
     fun updateCurrentSurface(transform: (PaintSurface) -> PaintSurface) {
+        hasUserMutatedBid = true
         val surfaces = activeBidFlow.value.surfaces
         val idx = selectedSurfaceIndexFlow.value.coerceIn(0, (surfaces.size - 1).coerceAtLeast(0))
         if (surfaces.isEmpty()) return
@@ -339,6 +367,7 @@ class CoatCrewViewModel @JvmOverloads constructor(
     }
 
     fun loadSavedBid(bid: PaintBid) {
+        hasUserMutatedBid = true
         activeBidFlow.value = bid
         selectedSurfaceIndexFlow.value = 0
         activeSheetFlow.value = ActiveSheet.None
@@ -348,6 +377,7 @@ class CoatCrewViewModel @JvmOverloads constructor(
     }
 
     fun createNewBid() {
+        hasUserMutatedBid = true
         val fresh = createDefaultSeedBid().copy(
             id = UUID.randomUUID().toString(),
             projectName = "New Paint Bid",
@@ -535,6 +565,27 @@ class CoatCrewViewModel @JvmOverloads constructor(
     fun buildPlainTextQuote(): String {
         val state = uiState.value
         return CsvTintExporter.formatPlainTextQuote(state.activeBid, state.calculation)
+    }
+
+    private fun restoreBidFromSavedState(): PaintBid? {
+        val raw = savedStateHandle.get<String>(KEY_ACTIVE_BID_JSON) ?: return null
+        return runCatching { json.decodeFromString<PaintBid>(raw) }.getOrNull()
+    }
+
+    private fun restoreSheetFromSavedState(): ActiveSheet = when (savedStateHandle.get<String>(KEY_ACTIVE_SHEET)) {
+        "BidSheet" -> ActiveSheet.BidSheet
+        "SavedBids" -> ActiveSheet.SavedBids
+        "Settings" -> ActiveSheet.Settings
+        "Paywall" -> ActiveSheet.Paywall
+        "AiAssessor" -> ActiveSheet.AiAssessor
+        "CrewTimer" -> ActiveSheet.CrewTimer
+        else -> ActiveSheet.None
+    }
+
+    companion object {
+        private const val KEY_ACTIVE_BID_JSON = "ss_active_bid_json"
+        private const val KEY_SURFACE_INDEX = "ss_surface_index"
+        private const val KEY_ACTIVE_SHEET = "ss_active_sheet"
     }
 
     private fun createDefaultSeedBid(): PaintBid = PaintBid(

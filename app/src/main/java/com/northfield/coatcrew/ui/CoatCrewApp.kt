@@ -45,6 +45,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
@@ -257,6 +258,7 @@ private fun StudioTopHeader(
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
             )
         }
         TimerMiniPill(uiState = uiState, onOpenTimer = onOpenTimer)
@@ -277,24 +279,33 @@ private fun TimerMiniPill(
 ) {
     val elapsed = uiState.timerState.totalElapsedSeconds
     val timerLabel = String.format(Locale.US, "%02d:%02d", elapsed / 60, elapsed % 60)
+    val running = uiState.timerState.isRunning
+    val pillBg = if (running) CoatGoldAccent else MaterialTheme.colorScheme.surfaceVariant
+    val pillContent = if (running) Color(0xFF1A1400) else MaterialTheme.colorScheme.onSurfaceVariant
     Surface(
         modifier = Modifier
             .heightIn(min = 48.dp)
             .clip(RoundedCornerShape(12.dp))
             .clickable(onClick = onOpenTimer)
             .testTag("btn_open_timer"),
-        color = if (uiState.timerState.isRunning) CoatGoldAccent else MaterialTheme.colorScheme.surfaceVariant,
+        color = pillBg,
+        contentColor = pillContent,
         shape = RoundedCornerShape(12.dp),
     ) {
         Row(
             modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Icon(Icons.Outlined.Timer, contentDescription = stringResource(R.string.shortcut_crew_timer_short))
+            Icon(
+                Icons.Outlined.Timer,
+                contentDescription = stringResource(R.string.shortcut_crew_timer_short),
+                tint = pillContent,
+            )
             Spacer(modifier = Modifier.width(4.dp))
             Text(
                 text = timerLabel,
                 style = CoatCrewMonoMetricStyle.copy(fontWeight = FontWeight.Bold),
+                color = pillContent,
             )
         }
     }
@@ -341,7 +352,7 @@ private fun HeaderActionIcons(
         Icon(
             imageVector = Icons.Outlined.WorkspacePremium,
             contentDescription = stringResource(R.string.action_upgrade_pro),
-            tint = if (isProActive) CoatGoldAccent else MaterialTheme.colorScheme.primary,
+            tint = if (isProActive) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.primary,
         )
     }
 }
@@ -369,7 +380,7 @@ private fun SurfaceDeckPillStrip(
                 onClick = { onSelectSurface(index) },
                 label = {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text(surface.name, maxLines = 1)
+                        Text(surface.name, maxLines = 1, overflow = TextOverflow.Ellipsis)
                         if (galBadge.isNotEmpty()) {
                             Spacer(modifier = Modifier.width(6.dp))
                             Text(galBadge, style = CoatCrewMonoMetricStyle)
@@ -391,7 +402,7 @@ private fun SurfaceDeckPillStrip(
             ) {
                 Icon(Icons.Outlined.Add, contentDescription = null)
                 Spacer(modifier = Modifier.width(4.dp))
-                Text(stringResource(R.string.action_add_interior), maxLines = 1)
+                Text(stringResource(R.string.action_add_interior), maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         }
         item {
@@ -403,7 +414,7 @@ private fun SurfaceDeckPillStrip(
             ) {
                 Icon(Icons.Outlined.Add, contentDescription = null)
                 Spacer(modifier = Modifier.width(4.dp))
-                Text(stringResource(R.string.action_add_exterior), maxLines = 1)
+                Text(stringResource(R.string.action_add_exterior), maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         }
     }

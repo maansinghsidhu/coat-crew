@@ -40,6 +40,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.northfield.coatcrew.R
 import com.northfield.coatcrew.domain.model.ApplicationMethod
@@ -150,7 +151,7 @@ private fun SurfaceHeaderRow(
                         .heightIn(min = 48.dp)
                         .testTag("btn_mode_interior"),
                 ) {
-                    Text(stringResource(R.string.mode_interior), maxLines = 1)
+                    Text(stringResource(R.string.mode_interior), maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
                 SegmentedButton(
                     selected = surface.mode == SurfaceMode.EXTERIOR,
@@ -160,7 +161,7 @@ private fun SurfaceHeaderRow(
                         .heightIn(min = 48.dp)
                         .testTag("btn_mode_exterior"),
                 ) {
-                    Text(stringResource(R.string.mode_exterior), maxLines = 1)
+                    Text(stringResource(R.string.mode_exterior), maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
             }
         }
@@ -249,6 +250,7 @@ private fun OpeningsCountRow(
             count = surface.doorCount,
             minusTag = "btn_doors_minus",
             plusTag = "btn_doors_plus",
+            countTag = "txt_doors_count",
             onMinus = { onUpdateSurface { it.copy(doorCount = (it.doorCount - 1).coerceAtLeast(0)) } },
             onPlus = { onUpdateSurface { it.copy(doorCount = (it.doorCount + 1).coerceAtMost(20)) } },
             modifier = Modifier.weight(1f),
@@ -258,6 +260,7 @@ private fun OpeningsCountRow(
             count = surface.windowCount,
             minusTag = "btn_windows_minus",
             plusTag = "btn_windows_plus",
+            countTag = "txt_windows_count",
             onMinus = { onUpdateSurface { it.copy(windowCount = (it.windowCount - 1).coerceAtLeast(0)) } },
             onPlus = { onUpdateSurface { it.copy(windowCount = (it.windowCount + 1).coerceAtMost(30)) } },
             modifier = Modifier.weight(1f),
@@ -343,7 +346,7 @@ private fun SubstrateChipsSection(
             FilterChip(
                 selected = surface.substrate == sub,
                 onClick = { onUpdateSurface { it.copy(substrate = sub) } },
-                label = { Text(substrateLabel(sub), maxLines = 1) },
+                label = { Text(substrateLabel(sub), maxLines = 1, overflow = TextOverflow.Ellipsis) },
                 modifier = Modifier
                     .heightIn(min = 48.dp)
                     .testTag("chip_substrate_${sub.name.lowercase(Locale.US)}"),
@@ -372,7 +375,7 @@ private fun ApplicationAndPrepSection(
                 .heightIn(min = 48.dp)
                 .testTag("btn_app_brush"),
         ) {
-            Text(stringResource(R.string.app_method_brush_roll), maxLines = 1)
+            Text(stringResource(R.string.app_method_brush_roll), maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
         SegmentedButton(
             selected = surface.applicationMethod == ApplicationMethod.AIRLESS_SPRAY,
@@ -382,7 +385,7 @@ private fun ApplicationAndPrepSection(
                 .heightIn(min = 48.dp)
                 .testTag("btn_app_spray"),
         ) {
-            Text(stringResource(R.string.app_method_airless_spray), maxLines = 1)
+            Text(stringResource(R.string.app_method_airless_spray), maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
     }
     Text(
@@ -398,7 +401,7 @@ private fun ApplicationAndPrepSection(
             FilterChip(
                 selected = surface.prepTier == tier,
                 onClick = { onUpdateSurface { it.copy(prepTier = tier) } },
-                label = { Text(prepTierLabel(tier), maxLines = 1) },
+                label = { Text(prepTierLabel(tier), maxLines = 1, overflow = TextOverflow.Ellipsis) },
                 modifier = Modifier
                     .heightIn(min = 48.dp)
                     .testTag("chip_prep_${tier.name.lowercase(Locale.US)}"),
@@ -429,7 +432,7 @@ private fun SheenAndSkuSection(
             FilterChip(
                 selected = surface.finishSheen == sheen,
                 onClick = { onUpdateSurface { it.copy(finishSheen = sheen) } },
-                label = { Text(sheenLabel(sheen), maxLines = 1) },
+                label = { Text(sheenLabel(sheen), maxLines = 1, overflow = TextOverflow.Ellipsis) },
                 modifier = Modifier
                     .heightIn(min = 48.dp)
                     .testTag("chip_sheen_${sheen.name.lowercase(Locale.US)}"),
@@ -457,7 +460,13 @@ private fun SheenAndSkuSection(
                 } else {
                     null
                 },
-                label = { Text("${preset.brand} ${preset.productName}", maxLines = 1) },
+                label = {
+                    Text(
+                        text = "${preset.brand} ${preset.productName}",
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                },
                 modifier = Modifier
                     .heightIn(min = 48.dp)
                     .testTag("chip_sku_${preset.id}"),
@@ -486,6 +495,7 @@ private fun MetricStepperRow(
             style = MaterialTheme.typography.bodyLarge,
             modifier = Modifier.weight(1f),
             maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
         )
         Row(verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = onMinus, modifier = Modifier.heightIn(min = 48.dp).testTag(minusTag)) {
@@ -514,6 +524,7 @@ private fun CompactCountStepper(
     count: Int,
     minusTag: String,
     plusTag: String,
+    countTag: String,
     onMinus: () -> Unit,
     onPlus: () -> Unit,
     modifier: Modifier = Modifier,
@@ -522,7 +533,7 @@ private fun CompactCountStepper(
         modifier = modifier
             .clip(RoundedCornerShape(10.dp))
             .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f))
-            .padding(horizontal = 6.dp, vertical = 2.dp),
+            .padding(horizontal = 4.dp, vertical = 2.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween,
     ) {
@@ -530,13 +541,20 @@ private fun CompactCountStepper(
             text = label,
             style = MaterialTheme.typography.labelLarge,
             maxLines = 1,
-            modifier = Modifier.padding(start = 6.dp),
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier
+                .weight(1f)
+                .padding(start = 6.dp),
         )
         Row(verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = onMinus, modifier = Modifier.heightIn(min = 48.dp).testTag(minusTag)) {
                 Icon(Icons.Outlined.Remove, contentDescription = "-")
             }
-            Text(text = count.toString(), style = CoatCrewMonoMetricStyle)
+            Text(
+                text = count.toString(),
+                style = CoatCrewMonoMetricStyle,
+                modifier = Modifier.testTag(countTag),
+            )
             IconButton(onClick = onPlus, modifier = Modifier.heightIn(min = 48.dp).testTag(plusTag)) {
                 Icon(Icons.Outlined.Add, contentDescription = "+")
             }

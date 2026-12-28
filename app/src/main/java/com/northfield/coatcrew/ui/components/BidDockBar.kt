@@ -27,6 +27,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.northfield.coatcrew.R
 import com.northfield.coatcrew.domain.model.BidCalculationResult
@@ -58,29 +59,33 @@ fun BidDockBar(
         ) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 DockMetricItem(
                     label = stringResource(R.string.metric_primer_gal),
                     value = "${calculation.primerBuckets.purchaseGallons} gal",
                     testTag = "txt_dock_primer",
+                    modifier = Modifier.weight(1f),
                 )
                 DockMetricItem(
                     label = stringResource(R.string.metric_finish_gal),
                     value = "${calculation.finishBuckets.purchaseGallons} gal",
                     testTag = "txt_dock_finish",
+                    modifier = Modifier.weight(1f),
                 )
                 DockMetricItem(
                     label = stringResource(R.string.metric_crew_hours),
                     value = String.format(Locale.US, "%.1f hr", calculation.totalCrewHours),
                     testTag = "txt_dock_hours",
+                    modifier = Modifier.weight(1f),
                 )
                 DockMetricItem(
                     label = stringResource(R.string.metric_bid_total),
                     value = String.format(Locale.US, "$%.0f", calculation.clientBidTotal),
                     highlight = true,
                     testTag = "txt_dock_total",
+                    modifier = Modifier.weight(1f),
                 )
             }
 
@@ -97,6 +102,7 @@ fun BidDockBar(
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.weight(1f),
                     maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
                 )
                 IconButton(
                     onClick = onQuickSave,
@@ -121,7 +127,11 @@ fun BidDockBar(
                         contentDescription = null,
                     )
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text(text = stringResource(R.string.action_bid_sheet))
+                    Text(
+                        text = stringResource(R.string.action_bid_sheet),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
                 }
             }
         }
@@ -133,14 +143,16 @@ private fun DockMetricItem(
     label: String,
     value: String,
     testTag: String,
+    modifier: Modifier = Modifier,
     highlight: Boolean = false,
 ) {
-    Column(horizontalAlignment = Alignment.Start) {
+    Column(modifier = modifier, horizontalAlignment = Alignment.Start) {
         Text(
             text = label,
             style = MaterialTheme.typography.labelSmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
         )
         AnimatedContent(targetState = value, label = testTag) { target ->
             Text(
@@ -152,6 +164,7 @@ private fun DockMetricItem(
                 color = if (highlight) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
                 modifier = Modifier.testTag(testTag),
                 maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
             )
         }
     }

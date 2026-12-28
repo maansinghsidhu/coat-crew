@@ -42,8 +42,10 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.northfield.coatcrew.BuildConfig
 import com.northfield.coatcrew.R
 import com.northfield.coatcrew.data.billing.BillingState
+import com.northfield.coatcrew.data.billing.BillingStatusMessage
 import com.northfield.coatcrew.data.billing.ProPlanType
 import com.northfield.coatcrew.data.local.UserSettings
 import com.northfield.coatcrew.data.sync.SyncAccountState
@@ -86,6 +88,9 @@ fun ProPaywallSheet(
             if (isProActive) {
                 ProActiveBanner()
             }
+            if (billingState.isPendingPurchase || billingState.statusMessage != BillingStatusMessage.NONE) {
+                BillingStatusBanner(billingState = billingState)
+            }
             PlanOptionButton(
                 label = stringResource(R.string.paywall_plan_yearly),
                 price = billingState.formattedPrices[ProPlanType.YEARLY.productId].orEmpty(),
@@ -118,6 +123,31 @@ fun ProPaywallSheet(
             }
             Spacer(modifier = Modifier.height(20.dp))
         }
+    }
+}
+
+@Composable
+private fun BillingStatusBanner(billingState: BillingState) {
+    val msgRes = when {
+        billingState.isPendingPurchase || billingState.statusMessage == BillingStatusMessage.PENDING_PURCHASE ->
+            R.string.msg_billing_pending
+        billingState.statusMessage == BillingStatusMessage.BILLING_UNAVAILABLE ->
+            R.string.msg_billing_unavailable
+        else -> null
+    } ?: return
+    Surface(
+        shape = MaterialTheme.shapes.medium,
+        color = MaterialTheme.colorScheme.secondaryContainer,
+    ) {
+        Text(
+            text = stringResource(msgRes),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSecondaryContainer,
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(12.dp)
+                .testTag("txt_billing_status"),
+        )
     }
 }
 
@@ -231,31 +261,31 @@ private fun AiActionButtonsRow(
     onPickPhoto: () -> Unit,
     onRunDemoAnalysis: () -> Unit,
 ) {
-    Row(
+    Column(
         modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         Button(
             onClick = onPickPhoto,
             modifier = Modifier
-                .weight(1f)
+                .fillMaxWidth()
                 .heightIn(min = 48.dp)
                 .testTag("btn_ai_pick_photo"),
         ) {
             Icon(Icons.Outlined.PhotoLibrary, contentDescription = null)
             Spacer(modifier = Modifier.width(6.dp))
-            Text(stringResource(R.string.ai_pick_photo), maxLines = 1)
+            Text(stringResource(R.string.ai_pick_photo))
         }
         OutlinedButton(
             onClick = onRunDemoAnalysis,
             modifier = Modifier
-                .weight(1f)
+                .fillMaxWidth()
                 .heightIn(min = 48.dp)
                 .testTag("btn_ai_demo"),
         ) {
             Icon(Icons.Outlined.AutoAwesome, contentDescription = null)
             Spacer(modifier = Modifier.width(6.dp))
-            Text(stringResource(R.string.ai_analyze_sample), maxLines = 1)
+            Text(stringResource(R.string.ai_analyze_sample))
         }
     }
 }
@@ -494,6 +524,7 @@ private fun SavedBidRow(
         color = MaterialTheme.colorScheme.surface,
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.5f)),
         onClick = onLoadBid,
+        modifier = Modifier.testTag("row_saved_bid_${saved.id}"),
     ) {
         Row(
             modifier = Modifier
@@ -514,7 +545,12 @@ private fun SavedBidRow(
                 style = CoatCrewMonoMetricStyle,
                 color = MaterialTheme.colorScheme.primary,
             )
-            IconButton(onClick = onDeleteBid, modifier = Modifier.heightIn(min = 48.dp)) {
+            IconButton(
+                onClick = onDeleteBid,
+                modifier = Modifier
+                    .heightIn(min = 48.dp)
+                    .testTag("btn_delete_saved_${saved.id}"),
+            ) {
                 Icon(
                     Icons.Outlined.DeleteOutline,
                     contentDescription = stringResource(R.string.action_delete),
@@ -568,10 +604,12 @@ fun SettingsSyncSheet(
                     modifier = Modifier.testTag("switch_dynamic_color"),
                 )
             }
-            ProPreviewCard(
-                enabled = userSettings.proPreviewOverride,
-                onToggle = onToggleProPreview,
-            )
+            if (BuildConfig.DEBUG) {
+                ProPreviewCard(
+                    enabled = userSettings.proPreviewOverride,
+                    onToggle = onToggleProPreview,
+                )
+            }
             CloudSyncCard(
                 syncState = syncState,
                 isProActive = isProActive,
@@ -660,7 +698,12 @@ private fun CloudSyncCard(
                     ) {
                         Text(stringResource(R.string.settings_sync_now))
                     }
-                    OutlinedButton(onClick = onSignOut, modifier = Modifier.heightIn(min = 48.dp)) {
+                    OutlinedButton(
+                        onClick = onSignOut,
+                        modifier = Modifier
+                            .heightIn(min = 48.dp)
+                            .testTag("btn_sign_out"),
+                    ) {
                         Text(stringResource(R.string.settings_sign_out))
                     }
                 }
@@ -693,24 +736,17 @@ fun ConfirmDeleteBidDialog(
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
+        modifier = Modifier.semantics { testTagsAsResourceId = true },
         title = {
-            Text(
-                text = stringResource(R.string.confirm_delete_title),
-                modifier = Modifier.semantics { testTagsAsResourceId = true },
-            )
+            Text(text = stringResource(R.string.confirm_delete_title))
         },
         text = {
-            Text(
-                text = stringResource(R.string.confirm_delete_body, bid.projectName),
-                modifier = Modifier.semantics { testTagsAsResourceId = true },
-            )
+            Text(text = stringResource(R.string.confirm_delete_body, bid.projectName))
         },
         confirmButton = {
             Button(
                 onClick = onConfirm,
-                modifier = Modifier
-                    .semantics { testTagsAsResourceId = true }
-                    .testTag("btn_confirm_delete"),
+                modifier = Modifier.testTag("btn_confirm_delete"),
             ) {
                 Text(stringResource(R.string.action_delete))
             }
@@ -718,9 +754,7 @@ fun ConfirmDeleteBidDialog(
         dismissButton = {
             TextButton(
                 onClick = onDismiss,
-                modifier = Modifier
-                    .semantics { testTagsAsResourceId = true }
-                    .testTag("btn_cancel_delete"),
+                modifier = Modifier.testTag("btn_cancel_delete"),
             ) {
                 Text(stringResource(R.string.action_cancel))
             }

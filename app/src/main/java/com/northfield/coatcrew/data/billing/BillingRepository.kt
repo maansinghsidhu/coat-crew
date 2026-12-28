@@ -48,6 +48,7 @@ class BillingRepository(context: Context) : PurchasesUpdatedListener {
 
     private val appContext = context.applicationContext
     private val productDetailsMap = mutableMapOf<String, ProductDetails>()
+    private var pendingRestoreOnConnect = false
 
     private val _billingState = MutableStateFlow(BillingState())
     val billingState: StateFlow<BillingState> = _billingState.asStateFlow()
@@ -73,7 +74,8 @@ class BillingRepository(context: Context) : PurchasesUpdatedListener {
                         val ready = result.responseCode == BillingClient.BillingResponseCode.OK
                         _billingState.update { it.copy(billingConnected = ready) }
                         if (ready) {
-                            queryCatalogAndPurchases()
+                            queryCatalogAndPurchases(fromRestore = pendingRestoreOnConnect)
+                            pendingRestoreOnConnect = false
                         }
                     }
 
@@ -97,6 +99,7 @@ class BillingRepository(context: Context) : PurchasesUpdatedListener {
 
     fun restorePurchases() {
         if (!billingClient.isReady) {
+            pendingRestoreOnConnect = true
             _billingState.update { it.copy(statusMessage = BillingStatusMessage.BILLING_UNAVAILABLE) }
             connectAndRefresh()
             return
@@ -134,17 +137,24 @@ class BillingRepository(context: Context) : PurchasesUpdatedListener {
     }
 
     override fun onPurchasesUpdated(billingResult: BillingResult, purchases: MutableList<Purchase>?) {
-        if (billingResult.responseCode == BillingClient.BillingResponseCode.OK && purchases != null) {
-            reconcilePurchases(purchases, fromRestore = false)
-        } else if (billingResult.responseCode == BillingClient.BillingResponseCode.ITEM_ALREADY_OWNED) {
-            queryActivePurchases(fromRestore = true)
+        when (billingResult.responseCode) {
+            BillingClient.BillingResponseCode.OK -> {
+                if (purchases != null) reconcilePurchases(purchases, fromRestore = false)
+            }
+            BillingClient.BillingResponseCode.ITEM_ALREADY_OWNED -> {
+                queryActivePurchases(fromRestore = true)
+            }
+            BillingClient.BillingResponseCode.USER_CANCELED -> Unit
+            else -> {
+                _billingState.update { it.copy(statusMessage = BillingStatusMessage.BILLING_UNAVAILABLE) }
+            }
         }
     }
 
-    private fun queryCatalogAndPurchases() {
+    private fun queryCatalogAndPurchases(fromRestore: Boolean = false) {
         queryProducts(BillingClient.ProductType.SUBS, listOf(ProPlanType.MONTHLY, ProPlanType.YEARLY))
         queryProducts(BillingClient.ProductType.INAPP, listOf(ProPlanType.LIFETIME))
-        queryActivePurchases()
+        queryActivePurchases(fromRestore = fromRestore)
     }
 
     private fun queryProducts(productType: String, plans: List<ProPlanType>) {
@@ -163,11 +173,11 @@ class BillingRepository(context: Context) : PurchasesUpdatedListener {
                 detailsResult.productDetailsList.forEach { detail ->
                     productDetailsMap[detail.productId] = detail
                     val price = if (detail.productType == BillingClient.ProductType.SUBS) {
-                        detail.subscriptionOfferDetails
+                        val phases = detail.subscriptionOfferDetails
                             ?.firstOrNull()
                             ?.pricingPhases
                             ?.pricingPhaseList
-                            ?.firstOrNull()
+                        (phases?.lastOrNull { it.priceAmountMicros > 0L } ?: phases?.lastOrNull())
                             ?.formattedPrice
                     } else {
                         detail.oneTimePurchaseOfferDetails?.formattedPrice
