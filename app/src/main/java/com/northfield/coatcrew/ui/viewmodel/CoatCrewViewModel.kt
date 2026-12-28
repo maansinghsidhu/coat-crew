@@ -100,6 +100,7 @@ class CoatCrewViewModel @JvmOverloads constructor(
     private val savedBidsFlow = dao.observeAllBids()
     private val customPresetsFlow = dao.observeCustomPresets()
 
+    @Suppress("UNCHECKED_CAST")
     val uiState: StateFlow<CoatCrewUiState> = combine(
         activeBidFlow,
         savedBidsFlow,
@@ -115,11 +116,8 @@ class CoatCrewViewModel @JvmOverloads constructor(
         pendingDeleteBidFlow,
         snackbarMessageFlow,
     ) { values ->
-        @Suppress("UNCHECKED_CAST")
         val bid = values[0] as PaintBid
-        @Suppress("UNCHECKED_CAST")
         val savedEntities = values[1] as List<com.northfield.coatcrew.data.local.BidWithSurfaces>
-        @Suppress("UNCHECKED_CAST")
         val customPresetEntities = values[2] as List<com.northfield.coatcrew.data.local.PaintSkuPresetEntity>
         val surfaceIndex = values[3] as Int
         val settings = values[4] as UserSettings
@@ -496,8 +494,11 @@ class CoatCrewViewModel @JvmOverloads constructor(
     }
 
     fun toggleJobTimer() = timerCoordinator.toggleRunning()
+
     fun switchTimerPhase() = timerCoordinator.switchPhase()
+
     fun resetJobTimer() = timerCoordinator.reset()
+
     fun updateTimerAreaSqFt(areaSqFt: Double) = timerCoordinator.setAreaCoveredSqFt(areaSqFt)
 
     fun applyCalibratedRateToBid() {
