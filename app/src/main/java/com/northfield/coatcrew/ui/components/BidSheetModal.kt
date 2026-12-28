@@ -29,6 +29,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
@@ -38,6 +39,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.northfield.coatcrew.R
 import com.northfield.coatcrew.domain.model.BidCalculationResult
@@ -59,7 +61,8 @@ fun BidSheetModal(
     onShareText: () -> Unit,
     onExportPdf: () -> Unit,
 ) {
-    ModalBottomSheet(onDismissRequest = onDismiss) {
+    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheetState) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
@@ -127,7 +130,7 @@ private fun BidActionButtons(
         ) {
             Icon(Icons.Outlined.Save, contentDescription = null)
             Spacer(modifier = Modifier.width(6.dp))
-            Text(stringResource(R.string.action_save_bid), maxLines = 1)
+            Text(stringResource(R.string.action_save_bid), maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
         OutlinedButton(
             onClick = onExportCsv,
@@ -138,7 +141,7 @@ private fun BidActionButtons(
         ) {
             Icon(Icons.Outlined.TableChart, contentDescription = null)
             Spacer(modifier = Modifier.width(6.dp))
-            Text(stringResource(R.string.action_export_csv), maxLines = 1)
+            Text(stringResource(R.string.action_export_csv), maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
     }
     Row(
@@ -154,7 +157,7 @@ private fun BidActionButtons(
         ) {
             Icon(Icons.Outlined.Share, contentDescription = null)
             Spacer(modifier = Modifier.width(6.dp))
-            Text(stringResource(R.string.action_share_quote), maxLines = 1)
+            Text(stringResource(R.string.action_share_quote), maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
         Button(
             onClick = onExportPdf,
@@ -168,7 +171,7 @@ private fun BidActionButtons(
                 contentDescription = null,
             )
             Spacer(modifier = Modifier.width(6.dp))
-            Text(stringResource(R.string.action_export_pdf), maxLines = 1)
+            Text(stringResource(R.string.action_export_pdf), maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
     }
 }
@@ -197,6 +200,7 @@ private fun PricingSlidersCard(
                 valueText = String.format(Locale.US, "$%.0f/hr", bid.hourlyCrewRate),
                 value = bid.hourlyCrewRate.toFloat(),
                 range = 25f..160f,
+                sliderTag = "slider_hourly_rate",
                 onChange = { onUpdatePricing(it.toDouble(), bid.overheadPercent, bid.grossMarginPercent) },
             )
             SliderMetricRow(
@@ -204,6 +208,7 @@ private fun PricingSlidersCard(
                 valueText = String.format(Locale.US, "%.0f%%", bid.overheadPercent),
                 value = bid.overheadPercent.toFloat(),
                 range = 0f..35f,
+                sliderTag = "slider_overhead_pct",
                 onChange = { onUpdatePricing(bid.hourlyCrewRate, it.toDouble(), bid.grossMarginPercent) },
             )
             SliderMetricRow(
@@ -211,6 +216,7 @@ private fun PricingSlidersCard(
                 valueText = String.format(Locale.US, "%.0f%%", bid.grossMarginPercent),
                 value = bid.grossMarginPercent.toFloat(),
                 range = 5f..60f,
+                sliderTag = "slider_margin_pct",
                 onChange = { onUpdatePricing(bid.hourlyCrewRate, bid.overheadPercent, it.toDouble()) },
             )
         }
@@ -223,6 +229,7 @@ private fun SliderMetricRow(
     valueText: String,
     value: Float,
     range: ClosedFloatingPointRange<Float>,
+    sliderTag: String,
     onChange: (Float) -> Unit,
 ) {
     Column {
@@ -242,6 +249,7 @@ private fun SliderMetricRow(
             value = value,
             onValueChange = onChange,
             valueRange = range,
+            modifier = Modifier.testTag(sliderTag),
         )
     }
 }

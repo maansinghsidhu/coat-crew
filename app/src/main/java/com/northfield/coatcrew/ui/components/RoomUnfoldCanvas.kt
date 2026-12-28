@@ -37,6 +37,7 @@ import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.northfield.coatcrew.R
 import com.northfield.coatcrew.domain.engine.PaintTakeoffEngine
@@ -255,17 +256,26 @@ private fun ZoneCoatChip(
                 style = MaterialTheme.typography.labelLarge,
                 color = content,
                 maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f, fill = false),
             )
             Spacer(modifier = Modifier.width(6.dp))
             val badgeText = if (primerEnabled) "P+${coats}C" else "${coats}C"
-            Text(
-                text = badgeText,
-                style = CoatCrewMonoMetricStyle.copy(
-                    fontSize = MaterialTheme.typography.labelMedium.fontSize,
-                    fontWeight = FontWeight.Bold,
-                ),
-                color = if (primerEnabled) CoatGoldAccent else content,
-            )
+            Box(
+                modifier = Modifier
+                    .clip(RoundedCornerShape(6.dp))
+                    .background(if (primerEnabled) CoatGoldAccent else Color.Transparent)
+                    .padding(horizontal = if (primerEnabled) 5.dp else 0.dp, vertical = 1.dp),
+            ) {
+                Text(
+                    text = badgeText,
+                    style = CoatCrewMonoMetricStyle.copy(
+                        fontSize = MaterialTheme.typography.labelMedium.fontSize,
+                        fontWeight = FontWeight.Bold,
+                    ),
+                    color = if (primerEnabled) Color(0xFF1A1400) else content,
+                )
+            }
         }
     }
 }
@@ -283,11 +293,13 @@ private fun BucketPurchaseRow(breakdown: SurfaceQuoteBreakdown) {
             .padding(horizontal = 12.dp, vertical = 8.dp),
         horizontalArrangement = Arrangement.SpaceBetween,
     ) {
-        Column {
+        Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = stringResource(R.string.metric_primer_gal),
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
             )
             Text(
                 text = String.format(
@@ -301,13 +313,21 @@ private fun BucketPurchaseRow(breakdown: SurfaceQuoteBreakdown) {
                     fontSize = MaterialTheme.typography.labelMedium.fontSize,
                 ),
                 color = MaterialTheme.colorScheme.onSurface,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
             )
         }
-        Column(horizontalAlignment = Alignment.End) {
+        Spacer(modifier = Modifier.width(8.dp))
+        Column(
+            modifier = Modifier.weight(1f),
+            horizontalAlignment = Alignment.End,
+        ) {
             Text(
                 text = stringResource(R.string.metric_finish_gal),
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
             )
             Text(
                 text = String.format(
@@ -321,6 +341,8 @@ private fun BucketPurchaseRow(breakdown: SurfaceQuoteBreakdown) {
                     fontSize = MaterialTheme.typography.labelMedium.fontSize,
                 ),
                 color = MaterialTheme.colorScheme.primary,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
             )
         }
     }

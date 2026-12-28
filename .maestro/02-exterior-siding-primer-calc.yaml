@@ -1,0 +1,43 @@
+appId: com.northfield.coatcrew
+---
+- launchApp:
+    clearState: true
+- assertVisible:
+    id: "pill_surface_1"
+- tapOn:
+    id: "pill_surface_1"
+- assertVisible:
+    id: "canvas_room_unfold"
+- swipe:
+    start: "8%, 74%"
+    end: "8%, 28%"
+- swipe:
+    start: "8%, 74%"
+    end: "8%, 36%"
+- assertVisible:
+    id: "chip_substrate_stucco"
+- tapOn:
+    id: "chip_substrate_stucco"
+- assertVisible:
+    id: "txt_dock_primer"
+- tapOn:
+    id: "btn_open_timer"
+- assertVisible:
+    id: "txt_timer_title"
+- tapOn:
+    id: "btn_timer_toggle"
+- tapOn:
+    id: "btn_timer_switch"
+- takeScreenshot: "maestro-02-exterior-siding-primer-calc"
+- tapOn:
+    id: "btn_timer_apply"
+- assertVisible:
+    id: "chip_substrate_stucco"
+- swipe:
+    start: "8%, 32%"
+    end: "8%, 78%"
+- swipe:
+    start: "8%, 32%"
+    end: "8%, 78%"
+- assertVisible:
+    id: "canvas_room_unfold"

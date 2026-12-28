@@ -1,0 +1,29 @@
+appId: com.northfield.coatcrew
+---
+- launchApp:
+    clearState: true
+- assertVisible:
+    id: "txt_project_title"
+- assertVisible:
+    id: "canvas_room_unfold"
+- assertVisible:
+    id: "txt_dock_finish"
+- assertVisible:
+    id: "txt_dock_total"
+- tapOn:
+    id: "zone_wall_north"
+- swipe:
+    start: "8%, 72%"
+    end: "8%, 34%"
+- assertVisible:
+    id: "btn_length_plus"
+- tapOn:
+    id: "btn_length_plus"
+- swipe:
+    start: "8%, 72%"
+    end: "8%, 34%"
+- assertVisible:
+    id: "btn_app_spray"
+- tapOn:
+    id: "btn_app_spray"
+- takeScreenshot: "maestro-01-interior-room-coat-bid"

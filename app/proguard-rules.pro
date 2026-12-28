@@ -1,9 +1,9 @@
 # CoatCrew R8 Full-Mode ProGuard Rules
 
--keep class com.northfield.coatcrew.** { *; }
+# Preserve annotations, generic signatures, and enclosing methods for Kotlinx Serialization & Room
+-keepattributes *Annotation*, InnerClasses, Signature, EnclosingMethod
 
 # Kotlinx Serialization
--keepattributes *Annotation*, InnerClasses
 -dontnote kotlinx.serialization.AnnotationsKt
 -keepclassmembers class kotlinx.serialization.json.** {
     *** Companion;
@@ -11,13 +11,8 @@
 -keepclasseswithmembers class kotlinx.serialization.json.** {
     kotlinx.serialization.KSerializer serializer(...);
 }
--keep,includedescriptorclasses class com.northfield.coatcrew.domain.model.**$$serializer { *; }
--keepclassmembers class com.northfield.coatcrew.domain.model.** {
-    *** Companion;
-}
--keepclasseswithmembers class com.northfield.coatcrew.domain.model.** {
-    kotlinx.serialization.KSerializer serializer(...);
-}
+-keep,includedescriptorclasses class com.northfield.coatcrew.domain.model.** { *; }
+-keep,includedescriptorclasses class com.northfield.coatcrew.data.ai.**$$serializer { *; }
 -keepclassmembers class com.northfield.coatcrew.data.ai.** {
     *** Companion;
 }
@@ -25,21 +20,32 @@
     kotlinx.serialization.KSerializer serializer(...);
 }
 
-# Room Database & Entities
--keep class * extends androidx.room.RoomDatabase
+# Room Database, Entities, DAOs & Relation POJOs
+-keep class * extends androidx.room.RoomDatabase {
+    <init>(...);
+}
 -keep @androidx.room.Entity class * {
     <init>(...);
+    <fields>;
 }
 -keepclassmembers class com.northfield.coatcrew.data.local.** {
     <init>(...);
+    <fields>;
 }
+-keep class com.northfield.coatcrew.data.local.CoatCrewDatabase_Impl { *; }
+-keep class com.northfield.coatcrew.data.local.PaintBidDao_Impl { *; }
+
+# ViewModel, Application, Receivers & Glance AppWidget
+-keep class * extends androidx.lifecycle.AndroidViewModel {
+    <init>(...);
+}
+-keep class com.northfield.coatcrew.CoatCrewApplication { *; }
+-keep class com.northfield.coatcrew.service.JobTimerActionReceiver { *; }
+-keep class com.northfield.coatcrew.widget.** { *; }
 
 # Play Billing Library v8
 -keep class com.android.billingclient.api.** { *; }
 
-# Glance AppWidget
--keep class com.northfield.coatcrew.widget.** { *; }
-
-# Firebase & Coroutines
+# Firebase AI & Cloud
 -dontwarn com.google.firebase.**
 -dontwarn org.robolectric.**

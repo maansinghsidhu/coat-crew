@@ -33,9 +33,10 @@ class JobTimerCoordinator(private val context: Context) {
 
     private val appContext = context.applicationContext
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+    private val timerPrefs = appContext.getSharedPreferences(TIMER_PREFS, Context.MODE_PRIVATE)
     private var tickerJob: Job? = null
 
-    private val _timerState = MutableStateFlow(JobTimerState())
+    private val _timerState = MutableStateFlow(restoreTimerState())
     val timerState: StateFlow<JobTimerState> = _timerState.asStateFlow()
 
     fun ensureNotificationChannel() {
@@ -76,9 +77,11 @@ class JobTimerCoordinator(private val context: Context) {
                         state.copy(coatElapsedSeconds = state.coatElapsedSeconds + 1L)
                     }
                 }
+                persistTimerState()
                 postOngoingNotification()
             }
         }
+        persistTimerState()
         postOngoingNotification()
     }
 
@@ -86,6 +89,7 @@ class JobTimerCoordinator(private val context: Context) {
         _timerState.update { it.copy(isRunning = false) }
         tickerJob?.cancel()
         tickerJob = null
+        persistTimerState()
         postOngoingNotification()
     }
 
@@ -94,6 +98,7 @@ class JobTimerCoordinator(private val context: Context) {
             val next = if (state.phase == TimerPhase.PREP) TimerPhase.SPRAY_COAT else TimerPhase.PREP
             state.copy(phase = next)
         }
+        persistTimerState()
         postOngoingNotification()
     }
 
@@ -103,6 +108,7 @@ class JobTimerCoordinator(private val context: Context) {
         _timerState.update {
             JobTimerState(areaCoveredSqFt = it.areaCoveredSqFt)
         }
+        persistTimerState()
         runCatching {
             NotificationManagerCompat.from(appContext).cancel(NOTIFICATION_ID)
         }
@@ -110,6 +116,30 @@ class JobTimerCoordinator(private val context: Context) {
 
     fun setAreaCoveredSqFt(areaSqFt: Double) {
         _timerState.update { it.copy(areaCoveredSqFt = areaSqFt.coerceIn(20.0, 20000.0)) }
+        persistTimerState()
+    }
+
+    private fun persistTimerState() {
+        val state = _timerState.value
+        timerPrefs.edit()
+            .putBoolean("running", state.isRunning)
+            .putString("phase", state.phase.name)
+            .putLong("prep_sec", state.prepElapsedSeconds)
+            .putLong("coat_sec", state.coatElapsedSeconds)
+            .putFloat("area_sqft", state.areaCoveredSqFt.toFloat())
+            .apply()
+    }
+
+    private fun restoreTimerState(): JobTimerState {
+        val phaseName = timerPrefs.getString("phase", TimerPhase.PREP.name) ?: TimerPhase.PREP.name
+        val phase = runCatching { TimerPhase.valueOf(phaseName) }.getOrDefault(TimerPhase.PREP)
+        return JobTimerState(
+            isRunning = false,
+            phase = phase,
+            prepElapsedSeconds = timerPrefs.getLong("prep_sec", 0L),
+            coatElapsedSeconds = timerPrefs.getLong("coat_sec", 0L),
+            areaCoveredSqFt = timerPrefs.getFloat("area_sqft", 450.0f).toDouble(),
+        )
     }
 
     // Zero-permission policy: avoid POST_NOTIFICATIONS runtime prompt; post only if permitted/enabled.
@@ -198,6 +228,7 @@ class JobTimerCoordinator(private val context: Context) {
     }
 
     companion object {
+        private const val TIMER_PREFS = "coatcrew_timer_state"
         const val CHANNEL_ID = "coatcrew_job_timer"
         const val NOTIFICATION_ID = 6301
         const val ACTION_TIMER_TOGGLE = "com.northfield.coatcrew.ACTION_TIMER_TOGGLE"

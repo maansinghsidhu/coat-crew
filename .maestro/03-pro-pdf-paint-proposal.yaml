@@ -1,0 +1,46 @@
+appId: com.northfield.coatcrew
+---
+- launchApp:
+    clearState: true
+- assertVisible:
+    id: "btn_open_settings"
+- tapOn:
+    id: "btn_open_settings"
+- assertVisible:
+    id: "switch_pro_preview"
+- tapOn:
+    id: "switch_pro_preview"
+- back
+- assertVisible:
+    id: "btn_open_ai"
+- tapOn:
+    id: "btn_open_ai"
+- assertVisible:
+    id: "btn_ai_demo"
+- tapOn:
+    id: "btn_ai_demo"
+- assertVisible:
+    id: "txt_ai_summary"
+- tapOn:
+    id: "btn_ai_apply"
+- assertVisible:
+    id: "btn_open_bid_sheet"
+- tapOn:
+    id: "btn_open_bid_sheet"
+- assertVisible:
+    id: "txt_bid_sheet_title"
+- swipe:
+    start: "50%, 76%"
+    end: "50%, 24%"
+- assertVisible:
+    id: "txt_sheet_bid_total"
+- swipe:
+    start: "50%, 76%"
+    end: "50%, 24%"
+- assertVisible:
+    id: "btn_save_bid"
+- tapOn:
+    id: "btn_save_bid"
+- assertVisible:
+    id: "btn_export_pdf"
+- takeScreenshot: "maestro-03-pro-pdf-paint-proposal"
