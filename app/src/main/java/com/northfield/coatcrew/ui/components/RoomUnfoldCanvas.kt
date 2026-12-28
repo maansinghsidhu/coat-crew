@@ -57,6 +57,21 @@ private data class CanvasPalette(
     val baseCard: Color,
 )
 
+private data class InteriorFrame(
+    val cx: Float,
+    val cy: Float,
+    val centerW: Float,
+    val centerH: Float,
+    val wallDepth: Float,
+)
+
+private data class FacadeBox(
+    val marginX: Float,
+    val wallTop: Float,
+    val facadeW: Float,
+    val wallH: Float,
+)
+
 @Composable
 fun RoomUnfoldCanvas(
     surface: PaintSurface,
@@ -317,79 +332,80 @@ private fun DrawScope.drawInteriorUnfold(
     height: Float,
     palette: CanvasPalette,
 ) {
-    val cx = width * 0.5f
-    val cy = height * 0.5f
-    val centerW = width * 0.34f
-    val centerH = height * 0.34f
-    val wallDepth = minOf(width, height) * 0.24f
+    val frame = InteriorFrame(
+        cx = width * 0.5f,
+        cy = height * 0.5f,
+        centerW = width * 0.34f,
+        centerH = height * 0.34f,
+        wallDepth = minOf(width, height) * 0.24f,
+    )
 
     drawCoatRect(
-        Offset(cx - centerW / 2f, cy - centerH / 2f),
-        Size(centerW, centerH),
+        Offset(frame.cx - frame.centerW / 2f, frame.cy - frame.centerH / 2f),
+        Size(frame.centerW, frame.centerH),
         surface.ceilingCoats,
         surface.primerEnabled,
         palette,
     )
     drawCoatRect(
-        Offset(cx - centerW / 2f, cy - centerH / 2f - wallDepth - 4f),
-        Size(centerW, wallDepth),
+        Offset(frame.cx - frame.centerW / 2f, frame.cy - frame.centerH / 2f - frame.wallDepth - 4f),
+        Size(frame.centerW, frame.wallDepth),
         surface.wallNorthCoats,
         surface.primerEnabled,
         palette,
     )
     drawCoatRect(
-        Offset(cx - centerW / 2f, cy + centerH / 2f + 4f),
-        Size(centerW, wallDepth),
+        Offset(frame.cx - frame.centerW / 2f, frame.cy + frame.centerH / 2f + 4f),
+        Size(frame.centerW, frame.wallDepth),
         surface.wallSouthCoats,
         surface.primerEnabled,
         palette,
     )
     drawCoatRect(
-        Offset(cx - centerW / 2f - wallDepth - 4f, cy - centerH / 2f),
-        Size(wallDepth, centerH),
+        Offset(frame.cx - frame.centerW / 2f - frame.wallDepth - 4f, frame.cy - frame.centerH / 2f),
+        Size(frame.wallDepth, frame.centerH),
         surface.wallWestCoats,
         surface.primerEnabled,
         palette,
     )
     drawCoatRect(
-        Offset(cx + centerW / 2f + 4f, cy - centerH / 2f),
-        Size(wallDepth, centerH),
+        Offset(frame.cx + frame.centerW / 2f + 4f, frame.cy - frame.centerH / 2f),
+        Size(frame.wallDepth, frame.centerH),
         surface.wallEastCoats,
         surface.primerEnabled,
         palette,
     )
-    drawInteriorOpenings(surface, cx, cy, centerW, centerH, wallDepth, palette)
+    drawInteriorOpenings(surface, frame, palette)
 }
 
 private fun DrawScope.drawInteriorOpenings(
     surface: PaintSurface,
-    cx: Float,
-    cy: Float,
-    centerW: Float,
-    centerH: Float,
-    wallDepth: Float,
+    frame: InteriorFrame,
     palette: CanvasPalette,
 ) {
     if (surface.baseboardCoats > 0) {
         drawRoundRect(
             color = palette.finish.copy(alpha = 0.25f + surface.baseboardCoats * 0.2f),
-            topLeft = Offset(cx - centerW / 2f + 4f, cy + centerH / 2f - 7f),
-            size = Size(centerW - 8f, 5f),
+            topLeft = Offset(frame.cx - frame.centerW / 2f + 4f, frame.cy + frame.centerH / 2f - 7f),
+            size = Size(frame.centerW - 8f, 5f),
             cornerRadius = CornerRadius(2f, 2f),
         )
     }
     if (surface.doorCount > 0) {
         val doorW = 14f
-        val doorH = wallDepth * 0.72f
-        val pos = Offset(cx - doorW / 2f, cy + centerH / 2f + 4f + (wallDepth - doorH))
+        val doorH = frame.wallDepth * 0.72f
+        val pos = Offset(
+            frame.cx - doorW / 2f,
+            frame.cy + frame.centerH / 2f + 4f + (frame.wallDepth - doorH),
+        )
         val fill = if (surface.doorCoats > 0) palette.finish.copy(alpha = 0.85f) else palette.baseCard
         drawRect(color = fill, topLeft = pos, size = Size(doorW, doorH))
         drawRect(color = palette.outline, topLeft = pos, size = Size(doorW, doorH), style = Stroke(1.5f))
     }
     if (surface.windowCount > 0) {
         val winW = 24f
-        val winH = wallDepth * 0.45f
-        val pos = Offset(cx - winW / 2f, cy - centerH / 2f - wallDepth * 0.72f)
+        val winH = frame.wallDepth * 0.45f
+        val pos = Offset(frame.cx - winW / 2f, frame.cy - frame.centerH / 2f - frame.wallDepth * 0.72f)
         val fill = if (surface.windowTrimCoats > 0) palette.primer.copy(alpha = 0.75f) else palette.baseCard
         drawRect(color = fill, topLeft = pos, size = Size(winW, winH))
         drawRect(color = palette.outline, topLeft = pos, size = Size(winW, winH), style = Stroke(1.5f))
@@ -427,42 +443,53 @@ private fun DrawScope.drawExteriorFacade(
         surface.primerEnabled,
         palette,
     )
-    drawSubstratePattern(surface.substrate, marginX, wallTop, facadeW, wallH, palette.outline)
-    drawExteriorTrimAndOpenings(surface, marginX, wallTop, facadeW, wallH, palette)
+    val box = FacadeBox(
+        marginX = 18f,
+        wallTop = 18f + peakH,
+        facadeW = facadeW,
+        wallH = wallH,
+    )
+    drawSubstratePattern(surface.substrate, box, palette.outline)
+    drawExteriorTrimAndOpenings(surface, box, palette)
 }
 
 private fun DrawScope.drawSubstratePattern(
     substrate: SubstrateType,
-    marginX: Float,
-    wallTop: Float,
-    facadeW: Float,
-    wallH: Float,
+    box: FacadeBox,
     outlineColor: Color,
 ) {
     when (substrate) {
         SubstrateType.CLAPBOARD -> {
-            var y = wallTop + 10f
-            while (y < wallTop + wallH - 6f) {
-                drawLine(outlineColor.copy(alpha = 0.45f), Offset(marginX + 4f, y), Offset(marginX + facadeW - 4f, y))
+            var y = box.wallTop + 10f
+            while (y < box.wallTop + box.wallH - 6f) {
+                drawLine(
+                    outlineColor.copy(alpha = 0.45f),
+                    Offset(box.marginX + 4f, y),
+                    Offset(box.marginX + box.facadeW - 4f, y),
+                )
                 y += 10f
             }
         }
         SubstrateType.BRICK -> {
-            var y = wallTop + 12f
-            while (y < wallTop + wallH - 6f) {
+            var y = box.wallTop + 12f
+            while (y < box.wallTop + box.wallH - 6f) {
                 drawLine(
                     outlineColor.copy(alpha = 0.45f),
-                    Offset(marginX + 4f, y),
-                    Offset(marginX + facadeW - 4f, y),
+                    Offset(box.marginX + 4f, y),
+                    Offset(box.marginX + box.facadeW - 4f, y),
                     pathEffect = PathEffect.dashPathEffect(floatArrayOf(14f, 6f)),
                 )
                 y += 12f
             }
         }
         else -> {
-            var x = marginX + 12f
-            while (x < marginX + facadeW - 10f) {
-                drawCircle(outlineColor.copy(alpha = 0.35f), radius = 1.5f, center = Offset(x, wallTop + wallH * 0.25f))
+            var x = box.marginX + 12f
+            while (x < box.marginX + box.facadeW - 10f) {
+                drawCircle(
+                    outlineColor.copy(alpha = 0.35f),
+                    radius = 1.5f,
+                    center = Offset(x, box.wallTop + box.wallH * 0.25f),
+                )
                 x += 18f
             }
         }
@@ -471,29 +498,26 @@ private fun DrawScope.drawSubstratePattern(
 
 private fun DrawScope.drawExteriorTrimAndOpenings(
     surface: PaintSurface,
-    marginX: Float,
-    wallTop: Float,
-    facadeW: Float,
-    wallH: Float,
+    box: FacadeBox,
     palette: CanvasPalette,
 ) {
     if (surface.baseboardCoats > 0) {
         drawRect(
             color = palette.primer.copy(alpha = 0.7f),
-            topLeft = Offset(marginX - 4f, wallTop - 4f),
-            size = Size(facadeW + 8f, 6f),
+            topLeft = Offset(box.marginX - 4f, box.wallTop - 4f),
+            size = Size(box.facadeW + 8f, 6f),
         )
     }
     if (surface.doorCount > 0) {
-        val doorH = wallH * 0.56f
-        val pos = Offset(marginX + facadeW * 0.22f, wallTop + wallH - doorH)
+        val doorH = box.wallH * 0.56f
+        val pos = Offset(box.marginX + box.facadeW * 0.22f, box.wallTop + box.wallH - doorH)
         val fill = if (surface.doorCoats > 0) palette.finish.copy(alpha = 0.85f) else palette.baseCard
         drawRect(fill, pos, Size(24f, doorH))
         drawRect(palette.outline, pos, Size(24f, doorH), style = Stroke(1.5f))
     }
     if (surface.windowCount > 0) {
-        val winH = wallH * 0.34f
-        val pos = Offset(marginX + facadeW * 0.62f, wallTop + wallH * 0.28f)
+        val winH = box.wallH * 0.34f
+        val pos = Offset(box.marginX + box.facadeW * 0.62f, box.wallTop + box.wallH * 0.28f)
         val fill = if (surface.windowTrimCoats > 0) palette.primer.copy(alpha = 0.8f) else palette.baseCard
         drawRect(fill, pos, Size(28f, winH))
         drawRect(palette.outline, pos, Size(28f, winH), style = Stroke(1.5f))
