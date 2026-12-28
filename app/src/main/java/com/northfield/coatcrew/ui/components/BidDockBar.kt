@@ -89,51 +89,62 @@ fun BidDockBar(
                 )
             }
 
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(top = 8.dp),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(
-                    text = stringResource(R.string.dock_tap_expand),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.weight(1f),
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-                IconButton(
-                    onClick = onQuickSave,
-                    modifier = Modifier
-                        .heightIn(min = 48.dp)
-                        .testTag("btn_quick_save"),
-                ) {
-                    Icon(
-                        imageVector = Icons.Outlined.Save,
-                        contentDescription = stringResource(R.string.action_save_bid),
-                    )
-                }
-                Spacer(modifier = Modifier.width(6.dp))
-                Button(
-                    onClick = onOpenBidSheet,
-                    modifier = Modifier
-                        .heightIn(min = 48.dp)
-                        .testTag("btn_open_bid_sheet"),
-                ) {
-                    Icon(
-                        imageVector = Icons.Outlined.ReceiptLong,
-                        contentDescription = null,
-                    )
-                    Spacer(modifier = Modifier.width(6.dp))
-                    Text(
-                        text = stringResource(R.string.action_bid_sheet),
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                }
-            }
+            DockActionRow(
+                onQuickSave = onQuickSave,
+                onOpenBidSheet = onOpenBidSheet,
+            )
+        }
+    }
+}
+
+@Composable
+private fun DockActionRow(
+    onQuickSave: () -> Unit,
+    onOpenBidSheet: () -> Unit,
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(top = 8.dp),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            text = stringResource(R.string.dock_tap_expand),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.weight(1f),
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
+        IconButton(
+            onClick = onQuickSave,
+            modifier = Modifier
+                .heightIn(min = 48.dp)
+                .testTag("btn_quick_save"),
+        ) {
+            Icon(
+                imageVector = Icons.Outlined.Save,
+                contentDescription = stringResource(R.string.action_save_bid),
+            )
+        }
+        Spacer(modifier = Modifier.width(6.dp))
+        Button(
+            onClick = onOpenBidSheet,
+            modifier = Modifier
+                .heightIn(min = 48.dp)
+                .testTag("btn_open_bid_sheet"),
+        ) {
+            Icon(
+                imageVector = Icons.Outlined.ReceiptLong,
+                contentDescription = null,
+            )
+            Spacer(modifier = Modifier.width(6.dp))
+            Text(
+                text = stringResource(R.string.action_bid_sheet),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
         }
     }
 }
