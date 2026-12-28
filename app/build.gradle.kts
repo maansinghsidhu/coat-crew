@@ -40,8 +40,8 @@ android {
         buildConfigField("String", "FIRESTORE_DATABASE_ID", "\"coat-crew\"")
     }
 
-    signingConfigs {
-        create("release") {
+    val hasReleaseSigning =
+        signingConfigs.create("release").let { releaseConfig ->
             val envPath = System.getenv("PLAY_KEYSTORE_PATH")
             val envPass = System.getenv("PLAY_KEYSTORE_PASSWORD")
             val envAlias = System.getenv("PLAY_KEY_ALIAS")
@@ -56,13 +56,15 @@ android {
                 }
 
             if (ksFile != null && ksFile.exists()) {
-                storeFile = ksFile
-                storePassword = envPass ?: keystoreProps.getProperty("storePassword")
-                keyAlias = envAlias ?: keystoreProps.getProperty("keyAlias")
-                keyPassword = envKeyPass ?: keystoreProps.getProperty("keyPassword")
+                releaseConfig.storeFile = ksFile
+                releaseConfig.storePassword = envPass ?: keystoreProps.getProperty("storePassword")
+                releaseConfig.keyAlias = envAlias ?: keystoreProps.getProperty("keyAlias")
+                releaseConfig.keyPassword = envKeyPass ?: keystoreProps.getProperty("keyPassword")
+                true
+            } else {
+                false
             }
         }
-    }
 
     buildTypes {
         release {
@@ -72,7 +74,12 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro",
             )
-            signingConfig = signingConfigs.getByName("release")
+            signingConfig =
+                if (hasReleaseSigning) {
+                    signingConfigs.getByName("release")
+                } else {
+                    signingConfigs.getByName("debug")
+                }
             ndk {
                 debugSymbolLevel = "FULL"
             }
