@@ -3,7 +3,6 @@ package com.northfield.coatcrew.ui
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -18,6 +17,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.PagerState
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -92,26 +92,7 @@ fun CoatCrewApp(
         pageCount = { surfaces.size.coerceAtLeast(1) },
     )
 
-    LaunchedEffect(uiState.selectedSurfaceIndex, surfaces.size) {
-        val target = uiState.selectedSurfaceIndex.coerceIn(0, (surfaces.size - 1).coerceAtLeast(0))
-        if (pagerState.currentPage != target) {
-            pagerState.animateScrollToPage(target)
-        }
-    }
-
-    LaunchedEffect(pagerState.currentPage) {
-        if (pagerState.currentPage != uiState.selectedSurfaceIndex) {
-            viewModel.selectSurface(pagerState.currentPage)
-        }
-    }
-
-    LaunchedEffect(uiState.snackbarMessage) {
-        val msg = uiState.snackbarMessage
-        if (!msg.isNullOrBlank()) {
-            snackbarHostState.showSnackbar(msg)
-            viewModel.consumeSnackbar()
-        }
-    }
+    PagerAndSnackbarEffects(uiState, pagerState, snackbarHostState, viewModel)
 
     Scaffold(
         modifier = Modifier
@@ -121,30 +102,14 @@ fun CoatCrewApp(
         snackbarHost = { SnackbarHost(snackbarHostState) },
         containerColor = MaterialTheme.colorScheme.background,
         topBar = {
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .background(MaterialTheme.colorScheme.surface)
-                    .statusBarsPadding(),
-            ) {
-                StudioTopHeader(
-                    uiState = uiState,
-                    onOpenTimer = { viewModel.openSheet(ActiveSheet.CrewTimer) },
-                    onOpenSaved = { viewModel.openSheet(ActiveSheet.SavedBids) },
-                    onOpenAi = { viewModel.openSheet(ActiveSheet.AiAssessor) },
-                    onOpenSettings = { viewModel.openSheet(ActiveSheet.Settings) },
-                    onOpenPaywall = { viewModel.openSheet(ActiveSheet.Paywall) },
-                )
-                SurfaceDeckPillStrip(
-                    uiState = uiState,
-                    onSelectSurface = { idx ->
-                        viewModel.selectSurface(idx)
-                        scope.launch { pagerState.animateScrollToPage(idx) }
-                    },
-                    onAddInterior = { viewModel.addSurface(SurfaceMode.INTERIOR) },
-                    onAddExterior = { viewModel.addSurface(SurfaceMode.EXTERIOR) },
-                )
-            }
+            StudioTopBarContainer(
+                uiState = uiState,
+                viewModel = viewModel,
+                onSelectSurface = { idx ->
+                    viewModel.selectSurface(idx)
+                    scope.launch { pagerState.animateScrollToPage(idx) }
+                },
+            )
         },
         bottomBar = {
             BidDockBar(
@@ -154,30 +119,14 @@ fun CoatCrewApp(
             )
         },
     ) { innerPadding ->
-        HorizontalPager(
-            state = pagerState,
+        RoomDeckPager(
+            uiState = uiState,
+            pagerState = pagerState,
+            viewModel = viewModel,
             modifier = Modifier
                 .fillMaxSize()
-                .padding(innerPadding)
-                .testTag("room_deck_pager"),
-        ) { page ->
-            val surface = surfaces.getOrNull(page)
-            val breakdown = uiState.calculation.surfaceBreakdowns.getOrNull(page)
-            if (surface != null && breakdown != null) {
-                SurfaceDeckCard(
-                    surface = surface,
-                    breakdown = breakdown,
-                    allPresets = uiState.allPresets,
-                    isProActive = uiState.isProActive,
-                    canRemove = surfaces.size > 1,
-                    onUpdateSurface = viewModel::updateCurrentSurface,
-                    onToggleMode = viewModel::toggleSurfaceMode,
-                    onCycleZone = viewModel::cycleCanvasZone,
-                    onRemoveSurface = viewModel::removeCurrentSurface,
-                    onRequirePro = { viewModel.openSheet(ActiveSheet.Paywall) },
-                )
-            }
-        }
+                .padding(innerPadding),
+        )
     }
 
     CoatCrewSheetsHost(
@@ -190,6 +139,94 @@ fun CoatCrewApp(
         onShareQuote = onShareQuote,
         onExportPdf = onExportPdf,
     )
+}
+
+@Composable
+private fun PagerAndSnackbarEffects(
+    uiState: CoatCrewUiState,
+    pagerState: PagerState,
+    snackbarHostState: SnackbarHostState,
+    viewModel: CoatCrewViewModel,
+) {
+    val surfaceCount = uiState.activeBid.surfaces.size
+    LaunchedEffect(uiState.selectedSurfaceIndex, surfaceCount) {
+        val target = uiState.selectedSurfaceIndex.coerceIn(0, (surfaceCount - 1).coerceAtLeast(0))
+        if (pagerState.currentPage != target) {
+            pagerState.animateScrollToPage(target)
+        }
+    }
+    LaunchedEffect(pagerState.currentPage) {
+        if (pagerState.currentPage != uiState.selectedSurfaceIndex) {
+            viewModel.selectSurface(pagerState.currentPage)
+        }
+    }
+    LaunchedEffect(uiState.snackbarMessage) {
+        val msg = uiState.snackbarMessage
+        if (!msg.isNullOrBlank()) {
+            snackbarHostState.showSnackbar(msg)
+            viewModel.consumeSnackbar()
+        }
+    }
+}
+
+@Composable
+private fun StudioTopBarContainer(
+    uiState: CoatCrewUiState,
+    viewModel: CoatCrewViewModel,
+    onSelectSurface: (Int) -> Unit,
+) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(MaterialTheme.colorScheme.surface)
+            .statusBarsPadding(),
+    ) {
+        StudioTopHeader(
+            uiState = uiState,
+            onOpenTimer = { viewModel.openSheet(ActiveSheet.CrewTimer) },
+            onOpenSaved = { viewModel.openSheet(ActiveSheet.SavedBids) },
+            onOpenAi = { viewModel.openSheet(ActiveSheet.AiAssessor) },
+            onOpenSettings = { viewModel.openSheet(ActiveSheet.Settings) },
+            onOpenPaywall = { viewModel.openSheet(ActiveSheet.Paywall) },
+        )
+        SurfaceDeckPillStrip(
+            uiState = uiState,
+            onSelectSurface = onSelectSurface,
+            onAddInterior = { viewModel.addSurface(SurfaceMode.INTERIOR) },
+            onAddExterior = { viewModel.addSurface(SurfaceMode.EXTERIOR) },
+        )
+    }
+}
+
+@Composable
+private fun RoomDeckPager(
+    uiState: CoatCrewUiState,
+    pagerState: PagerState,
+    viewModel: CoatCrewViewModel,
+    modifier: Modifier = Modifier,
+) {
+    val surfaces = uiState.activeBid.surfaces
+    HorizontalPager(
+        state = pagerState,
+        modifier = modifier.testTag("room_deck_pager"),
+    ) { page ->
+        val surface = surfaces.getOrNull(page)
+        val breakdown = uiState.calculation.surfaceBreakdowns.getOrNull(page)
+        if (surface != null && breakdown != null) {
+            SurfaceDeckCard(
+                surface = surface,
+                breakdown = breakdown,
+                allPresets = uiState.allPresets,
+                isProActive = uiState.isProActive,
+                canRemove = surfaces.size > 1,
+                onUpdateSurface = viewModel::updateCurrentSurface,
+                onToggleMode = viewModel::toggleSurfaceMode,
+                onCycleZone = viewModel::cycleCanvasZone,
+                onRemoveSurface = viewModel::removeCurrentSurface,
+                onRequirePro = { viewModel.openSheet(ActiveSheet.Paywall) },
+            )
+        }
+    }
 }
 
 @Composable
@@ -222,83 +259,90 @@ private fun StudioTopHeader(
                 maxLines = 1,
             )
         }
+        TimerMiniPill(uiState = uiState, onOpenTimer = onOpenTimer)
+        HeaderActionIcons(
+            isProActive = uiState.isProActive,
+            onOpenSaved = onOpenSaved,
+            onOpenAi = onOpenAi,
+            onOpenSettings = onOpenSettings,
+            onOpenPaywall = onOpenPaywall,
+        )
+    }
+}
 
-        val elapsed = uiState.timerState.totalElapsedSeconds
-        val timerLabel = String.format(Locale.US, "%02d:%02d", elapsed / 60, elapsed % 60)
-        Surface(
-            modifier = Modifier
-                .heightIn(min = 48.dp)
-                .clip(RoundedCornerShape(12.dp))
-                .clickable(onClick = onOpenTimer)
-                .testTag("btn_open_timer"),
-            color = if (uiState.timerState.isRunning) {
-                CoatGoldAccent
-            } else {
-                MaterialTheme.colorScheme.surfaceVariant
-            },
-            shape = RoundedCornerShape(12.dp),
+@Composable
+private fun TimerMiniPill(
+    uiState: CoatCrewUiState,
+    onOpenTimer: () -> Unit,
+) {
+    val elapsed = uiState.timerState.totalElapsedSeconds
+    val timerLabel = String.format(Locale.US, "%02d:%02d", elapsed / 60, elapsed % 60)
+    Surface(
+        modifier = Modifier
+            .heightIn(min = 48.dp)
+            .clip(RoundedCornerShape(12.dp))
+            .clickable(onClick = onOpenTimer)
+            .testTag("btn_open_timer"),
+        color = if (uiState.timerState.isRunning) CoatGoldAccent else MaterialTheme.colorScheme.surfaceVariant,
+        shape = RoundedCornerShape(12.dp),
+    ) {
+        Row(
+            modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
         ) {
-            Row(
-                modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Icon(
-                    imageVector = Icons.Outlined.Timer,
-                    contentDescription = stringResource(R.string.shortcut_crew_timer_short),
-                )
-                Spacer(modifier = Modifier.width(4.dp))
-                Text(
-                    text = timerLabel,
-                    style = CoatCrewMonoMetricStyle.copy(fontWeight = FontWeight.Bold),
-                )
-            }
+            Icon(Icons.Outlined.Timer, contentDescription = stringResource(R.string.shortcut_crew_timer_short))
+            Spacer(modifier = Modifier.width(4.dp))
+            Text(
+                text = timerLabel,
+                style = CoatCrewMonoMetricStyle.copy(fontWeight = FontWeight.Bold),
+            )
         }
+    }
+}
 
-        IconButton(
-            onClick = onOpenSaved,
-            modifier = Modifier
-                .heightIn(min = 48.dp)
-                .testTag("btn_open_saved_bids"),
-        ) {
-            Icon(
-                imageVector = Icons.Outlined.FolderOpen,
-                contentDescription = stringResource(R.string.action_saved_bids),
-            )
-        }
-        IconButton(
-            onClick = onOpenAi,
-            modifier = Modifier
-                .heightIn(min = 48.dp)
-                .testTag("btn_open_ai"),
-        ) {
-            Icon(
-                imageVector = Icons.Outlined.AutoAwesome,
-                contentDescription = stringResource(R.string.action_ai_assess),
-            )
-        }
-        IconButton(
-            onClick = onOpenSettings,
-            modifier = Modifier
-                .heightIn(min = 48.dp)
-                .testTag("btn_open_settings"),
-        ) {
-            Icon(
-                imageVector = Icons.Outlined.Settings,
-                contentDescription = stringResource(R.string.action_settings),
-            )
-        }
-        IconButton(
-            onClick = onOpenPaywall,
-            modifier = Modifier
-                .heightIn(min = 48.dp)
-                .testTag("btn_open_paywall"),
-        ) {
-            Icon(
-                imageVector = Icons.Outlined.WorkspacePremium,
-                contentDescription = stringResource(R.string.action_upgrade_pro),
-                tint = if (uiState.isProActive) CoatGoldAccent else MaterialTheme.colorScheme.primary,
-            )
-        }
+@Composable
+private fun HeaderActionIcons(
+    isProActive: Boolean,
+    onOpenSaved: () -> Unit,
+    onOpenAi: () -> Unit,
+    onOpenSettings: () -> Unit,
+    onOpenPaywall: () -> Unit,
+) {
+    IconButton(
+        onClick = onOpenSaved,
+        modifier = Modifier
+            .heightIn(min = 48.dp)
+            .testTag("btn_open_saved_bids"),
+    ) {
+        Icon(Icons.Outlined.FolderOpen, contentDescription = stringResource(R.string.action_saved_bids))
+    }
+    IconButton(
+        onClick = onOpenAi,
+        modifier = Modifier
+            .heightIn(min = 48.dp)
+            .testTag("btn_open_ai"),
+    ) {
+        Icon(Icons.Outlined.AutoAwesome, contentDescription = stringResource(R.string.action_ai_assess))
+    }
+    IconButton(
+        onClick = onOpenSettings,
+        modifier = Modifier
+            .heightIn(min = 48.dp)
+            .testTag("btn_open_settings"),
+    ) {
+        Icon(Icons.Outlined.Settings, contentDescription = stringResource(R.string.action_settings))
+    }
+    IconButton(
+        onClick = onOpenPaywall,
+        modifier = Modifier
+            .heightIn(min = 48.dp)
+            .testTag("btn_open_paywall"),
+    ) {
+        Icon(
+            imageVector = Icons.Outlined.WorkspacePremium,
+            contentDescription = stringResource(R.string.action_upgrade_pro),
+            tint = if (isProActive) CoatGoldAccent else MaterialTheme.colorScheme.primary,
+        )
     }
 }
 

@@ -82,18 +82,8 @@ fun SurfaceDeckCard(
             onToggleMode = onToggleMode,
             onRemoveSurface = onRemoveSurface,
         )
-
-        RoomUnfoldCanvas(
-            surface = surface,
-            breakdown = breakdown,
-            onCycleZone = onCycleZone,
-        )
-
-        DimensionsAndOpeningsCard(
-            surface = surface,
-            onUpdateSurface = onUpdateSurface,
-        )
-
+        RoomUnfoldCanvas(surface = surface, breakdown = breakdown, onCycleZone = onCycleZone)
+        DimensionsAndOpeningsCard(surface = surface, onUpdateSurface = onUpdateSurface)
         SubstrateAndPhysicsCard(
             surface = surface,
             allPresets = allPresets,
@@ -101,7 +91,6 @@ fun SurfaceDeckCard(
             onUpdateSurface = onUpdateSurface,
             onRequirePro = onRequirePro,
         )
-
         Spacer(modifier = Modifier.height(12.dp))
     }
 }
@@ -126,10 +115,7 @@ private fun SurfaceHeaderRow(
                 .padding(12.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
+            Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 OutlinedTextField(
                     value = surface.name,
                     onValueChange = onRename,
@@ -148,14 +134,13 @@ private fun SurfaceHeaderRow(
                             .testTag("btn_remove_surface"),
                     ) {
                         Icon(
-                            imageVector = Icons.Outlined.DeleteOutline,
+                            Icons.Outlined.DeleteOutline,
                             contentDescription = stringResource(R.string.action_remove_surface),
                             tint = MaterialTheme.colorScheme.error,
                         )
                     }
                 }
             }
-
             SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
                 SegmentedButton(
                     selected = surface.mode == SurfaceMode.INTERIOR,
@@ -165,7 +150,7 @@ private fun SurfaceHeaderRow(
                         .heightIn(min = 48.dp)
                         .testTag("btn_mode_interior"),
                 ) {
-                    Text(text = stringResource(R.string.mode_interior), maxLines = 1)
+                    Text(stringResource(R.string.mode_interior), maxLines = 1)
                 }
                 SegmentedButton(
                     selected = surface.mode == SurfaceMode.EXTERIOR,
@@ -175,7 +160,7 @@ private fun SurfaceHeaderRow(
                         .heightIn(min = 48.dp)
                         .testTag("btn_mode_exterior"),
                 ) {
-                    Text(text = stringResource(R.string.mode_exterior), maxLines = 1)
+                    Text(stringResource(R.string.mode_exterior), maxLines = 1)
                 }
             }
         }
@@ -198,100 +183,88 @@ private fun DimensionsAndOpeningsCard(
                 .padding(12.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            MetricStepperRow(
-                label = stringResource(R.string.label_length_ft),
-                valueText = String.format(Locale.US, "%.0f ft", surface.lengthFt),
-                minusTag = "btn_length_minus",
-                plusTag = "btn_length_plus",
-                valueTag = "txt_length_val",
-                onMinus = {
-                    onUpdateSurface { it.copy(lengthFt = (it.lengthFt - 1.0).coerceAtLeast(4.0)) }
-                },
-                onPlus = {
-                    onUpdateSurface { it.copy(lengthFt = (it.lengthFt + 1.0).coerceAtMost(120.0)) }
-                },
-            )
-
-            if (surface.mode == SurfaceMode.INTERIOR) {
-                MetricStepperRow(
-                    label = stringResource(R.string.label_width_ft),
-                    valueText = String.format(Locale.US, "%.0f ft", surface.widthFt),
-                    minusTag = "btn_width_minus",
-                    plusTag = "btn_width_plus",
-                    valueTag = "txt_width_val",
-                    onMinus = {
-                        onUpdateSurface { it.copy(widthFt = (it.widthFt - 1.0).coerceAtLeast(4.0)) }
-                    },
-                    onPlus = {
-                        onUpdateSurface { it.copy(widthFt = (it.widthFt + 1.0).coerceAtMost(120.0)) }
-                    },
-                )
-            } else {
-                MetricStepperRow(
-                    label = stringResource(R.string.label_gable_ft),
-                    valueText = String.format(Locale.US, "%.0f ft", surface.gablePeakFt),
-                    minusTag = "btn_gable_minus",
-                    plusTag = "btn_gable_plus",
-                    valueTag = "txt_gable_val",
-                    onMinus = {
-                        onUpdateSurface { it.copy(gablePeakFt = (it.gablePeakFt - 1.0).coerceAtLeast(0.0)) }
-                    },
-                    onPlus = {
-                        onUpdateSurface { it.copy(gablePeakFt = (it.gablePeakFt + 1.0).coerceAtMost(24.0)) }
-                    },
-                )
-            }
-
-            MetricStepperRow(
-                label = stringResource(R.string.label_height_ft),
-                valueText = String.format(Locale.US, "%.0f ft", surface.heightFt),
-                minusTag = "btn_height_minus",
-                plusTag = "btn_height_plus",
-                valueTag = "txt_height_val",
-                onMinus = {
-                    onUpdateSurface { it.copy(heightFt = (it.heightFt - 1.0).coerceAtLeast(6.0)) }
-                },
-                onPlus = {
-                    onUpdateSurface { it.copy(heightFt = (it.heightFt + 1.0).coerceAtMost(32.0)) }
-                },
-            )
-
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                CompactCountStepper(
-                    label = stringResource(R.string.label_doors),
-                    count = surface.doorCount,
-                    minusTag = "btn_doors_minus",
-                    plusTag = "btn_doors_plus",
-                    onMinus = {
-                        onUpdateSurface { it.copy(doorCount = (it.doorCount - 1).coerceAtLeast(0)) }
-                    },
-                    onPlus = {
-                        onUpdateSurface { it.copy(doorCount = (it.doorCount + 1).coerceAtMost(20)) }
-                    },
-                    modifier = Modifier.weight(1f),
-                )
-                CompactCountStepper(
-                    label = stringResource(R.string.label_windows),
-                    count = surface.windowCount,
-                    minusTag = "btn_windows_minus",
-                    plusTag = "btn_windows_plus",
-                    onMinus = {
-                        onUpdateSurface { it.copy(windowCount = (it.windowCount - 1).coerceAtLeast(0)) }
-                    },
-                    onPlus = {
-                        onUpdateSurface { it.copy(windowCount = (it.windowCount + 1).coerceAtMost(30)) }
-                    },
-                    modifier = Modifier.weight(1f),
-                )
-            }
+            DimensionsStepperFields(surface = surface, onUpdateSurface = onUpdateSurface)
+            OpeningsCountRow(surface = surface, onUpdateSurface = onUpdateSurface)
         }
     }
 }
 
-@OptIn(ExperimentalLayoutApi::class, ExperimentalMaterial3Api::class)
+@Composable
+private fun DimensionsStepperFields(
+    surface: PaintSurface,
+    onUpdateSurface: ((PaintSurface) -> PaintSurface) -> Unit,
+) {
+    MetricStepperRow(
+        label = stringResource(R.string.label_length_ft),
+        valueText = String.format(Locale.US, "%.0f ft", surface.lengthFt),
+        minusTag = "btn_length_minus",
+        plusTag = "btn_length_plus",
+        valueTag = "txt_length_val",
+        onMinus = { onUpdateSurface { it.copy(lengthFt = (it.lengthFt - 1.0).coerceAtLeast(4.0)) } },
+        onPlus = { onUpdateSurface { it.copy(lengthFt = (it.lengthFt + 1.0).coerceAtMost(120.0)) } },
+    )
+    if (surface.mode == SurfaceMode.INTERIOR) {
+        MetricStepperRow(
+            label = stringResource(R.string.label_width_ft),
+            valueText = String.format(Locale.US, "%.0f ft", surface.widthFt),
+            minusTag = "btn_width_minus",
+            plusTag = "btn_width_plus",
+            valueTag = "txt_width_val",
+            onMinus = { onUpdateSurface { it.copy(widthFt = (it.widthFt - 1.0).coerceAtLeast(4.0)) } },
+            onPlus = { onUpdateSurface { it.copy(widthFt = (it.widthFt + 1.0).coerceAtMost(120.0)) } },
+        )
+    } else {
+        MetricStepperRow(
+            label = stringResource(R.string.label_gable_ft),
+            valueText = String.format(Locale.US, "%.0f ft", surface.gablePeakFt),
+            minusTag = "btn_gable_minus",
+            plusTag = "btn_gable_plus",
+            valueTag = "txt_gable_val",
+            onMinus = { onUpdateSurface { it.copy(gablePeakFt = (it.gablePeakFt - 1.0).coerceAtLeast(0.0)) } },
+            onPlus = { onUpdateSurface { it.copy(gablePeakFt = (it.gablePeakFt + 1.0).coerceAtMost(24.0)) } },
+        )
+    }
+    MetricStepperRow(
+        label = stringResource(R.string.label_height_ft),
+        valueText = String.format(Locale.US, "%.0f ft", surface.heightFt),
+        minusTag = "btn_height_minus",
+        plusTag = "btn_height_plus",
+        valueTag = "txt_height_val",
+        onMinus = { onUpdateSurface { it.copy(heightFt = (it.heightFt - 1.0).coerceAtLeast(6.0)) } },
+        onPlus = { onUpdateSurface { it.copy(heightFt = (it.heightFt + 1.0).coerceAtMost(32.0)) } },
+    )
+}
+
+@Composable
+private fun OpeningsCountRow(
+    surface: PaintSurface,
+    onUpdateSurface: ((PaintSurface) -> PaintSurface) -> Unit,
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        CompactCountStepper(
+            label = stringResource(R.string.label_doors),
+            count = surface.doorCount,
+            minusTag = "btn_doors_minus",
+            plusTag = "btn_doors_plus",
+            onMinus = { onUpdateSurface { it.copy(doorCount = (it.doorCount - 1).coerceAtLeast(0)) } },
+            onPlus = { onUpdateSurface { it.copy(doorCount = (it.doorCount + 1).coerceAtMost(20)) } },
+            modifier = Modifier.weight(1f),
+        )
+        CompactCountStepper(
+            label = stringResource(R.string.label_windows),
+            count = surface.windowCount,
+            minusTag = "btn_windows_minus",
+            plusTag = "btn_windows_plus",
+            onMinus = { onUpdateSurface { it.copy(windowCount = (it.windowCount - 1).coerceAtLeast(0)) } },
+            onPlus = { onUpdateSurface { it.copy(windowCount = (it.windowCount + 1).coerceAtMost(30)) } },
+            modifier = Modifier.weight(1f),
+        )
+    }
+}
+
 @Composable
 private fun SubstrateAndPhysicsCard(
     surface: PaintSurface,
@@ -316,166 +289,179 @@ private fun SubstrateAndPhysicsCard(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text(
-                    text = stringResource(R.string.label_primer_coat),
-                    style = MaterialTheme.typography.titleSmall,
-                )
+                Text(stringResource(R.string.label_primer_coat), style = MaterialTheme.typography.titleSmall)
                 Switch(
                     checked = surface.primerEnabled,
-                    onCheckedChange = { checked ->
-                        onUpdateSurface { it.copy(primerEnabled = checked) }
-                    },
+                    onCheckedChange = { checked -> onUpdateSurface { it.copy(primerEnabled = checked) } },
                     modifier = Modifier.testTag("switch_primer"),
                 )
             }
-
-            Text(
-                text = stringResource(R.string.label_substrate),
-                style = MaterialTheme.typography.labelLarge,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            SubstrateChipsSection(surface = surface, onUpdateSurface = onUpdateSurface)
+            ApplicationAndPrepSection(surface = surface, onUpdateSurface = onUpdateSurface)
+            SheenAndSkuSection(
+                surface = surface,
+                allPresets = allPresets,
+                isProActive = isProActive,
+                onUpdateSurface = onUpdateSurface,
+                onRequirePro = onRequirePro,
             )
-            FlowRow(
-                horizontalArrangement = Arrangement.spacedBy(6.dp),
-                verticalArrangement = Arrangement.spacedBy(6.dp),
-            ) {
-                val substrates = if (surface.mode == SurfaceMode.INTERIOR) {
-                    listOf(
-                        SubstrateType.DRYWALL_PRIMED,
-                        SubstrateType.DRYWALL_RAW,
-                        SubstrateType.TEXTURED_PLASTER,
-                        SubstrateType.RAW_WOOD,
-                    )
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun SubstrateChipsSection(
+    surface: PaintSurface,
+    onUpdateSurface: ((PaintSurface) -> PaintSurface) -> Unit,
+) {
+    Text(
+        text = stringResource(R.string.label_substrate),
+        style = MaterialTheme.typography.labelLarge,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
+    FlowRow(
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        val substrates = if (surface.mode == SurfaceMode.INTERIOR) {
+            listOf(
+                SubstrateType.DRYWALL_PRIMED,
+                SubstrateType.DRYWALL_RAW,
+                SubstrateType.TEXTURED_PLASTER,
+                SubstrateType.RAW_WOOD,
+            )
+        } else {
+            listOf(
+                SubstrateType.CLAPBOARD,
+                SubstrateType.STUCCO,
+                SubstrateType.BRICK,
+                SubstrateType.RAW_WOOD,
+            )
+        }
+        substrates.forEach { sub ->
+            FilterChip(
+                selected = surface.substrate == sub,
+                onClick = { onUpdateSurface { it.copy(substrate = sub) } },
+                label = { Text(substrateLabel(sub), maxLines = 1) },
+                modifier = Modifier
+                    .heightIn(min = 48.dp)
+                    .testTag("chip_substrate_${sub.name.lowercase(Locale.US)}"),
+            )
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class, ExperimentalMaterial3Api::class)
+@Composable
+private fun ApplicationAndPrepSection(
+    surface: PaintSurface,
+    onUpdateSurface: ((PaintSurface) -> PaintSurface) -> Unit,
+) {
+    Text(
+        text = stringResource(R.string.label_application),
+        style = MaterialTheme.typography.labelLarge,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
+    SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
+        SegmentedButton(
+            selected = surface.applicationMethod == ApplicationMethod.BRUSH_ROLL,
+            onClick = { onUpdateSurface { it.copy(applicationMethod = ApplicationMethod.BRUSH_ROLL) } },
+            shape = SegmentedButtonDefaults.itemShape(index = 0, count = 2),
+            modifier = Modifier
+                .heightIn(min = 48.dp)
+                .testTag("btn_app_brush"),
+        ) {
+            Text(stringResource(R.string.app_method_brush_roll), maxLines = 1)
+        }
+        SegmentedButton(
+            selected = surface.applicationMethod == ApplicationMethod.AIRLESS_SPRAY,
+            onClick = { onUpdateSurface { it.copy(applicationMethod = ApplicationMethod.AIRLESS_SPRAY) } },
+            shape = SegmentedButtonDefaults.itemShape(index = 1, count = 2),
+            modifier = Modifier
+                .heightIn(min = 48.dp)
+                .testTag("btn_app_spray"),
+        ) {
+            Text(stringResource(R.string.app_method_airless_spray), maxLines = 1)
+        }
+    }
+    Text(
+        text = stringResource(R.string.label_prep_tier),
+        style = MaterialTheme.typography.labelLarge,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
+    FlowRow(
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        PrepTier.entries.forEach { tier ->
+            FilterChip(
+                selected = surface.prepTier == tier,
+                onClick = { onUpdateSurface { it.copy(prepTier = tier) } },
+                label = { Text(prepTierLabel(tier), maxLines = 1) },
+                modifier = Modifier
+                    .heightIn(min = 48.dp)
+                    .testTag("chip_prep_${tier.name.lowercase(Locale.US)}"),
+            )
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun SheenAndSkuSection(
+    surface: PaintSurface,
+    allPresets: List<PaintSkuPreset>,
+    isProActive: Boolean,
+    onUpdateSurface: ((PaintSurface) -> PaintSurface) -> Unit,
+    onRequirePro: () -> Unit,
+) {
+    Text(
+        text = stringResource(R.string.label_sheen),
+        style = MaterialTheme.typography.labelLarge,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
+    FlowRow(
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        FinishSheen.entries.forEach { sheen ->
+            FilterChip(
+                selected = surface.finishSheen == sheen,
+                onClick = { onUpdateSurface { it.copy(finishSheen = sheen) } },
+                label = { Text(sheenLabel(sheen), maxLines = 1) },
+                modifier = Modifier
+                    .heightIn(min = 48.dp)
+                    .testTag("chip_sheen_${sheen.name.lowercase(Locale.US)}"),
+            )
+        }
+    }
+    Text(
+        text = stringResource(R.string.label_sku_preset),
+        style = MaterialTheme.typography.labelLarge,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
+    FlowRow(
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        allPresets.forEach { preset ->
+            val locked = preset.isProPreset && !isProActive
+            FilterChip(
+                selected = surface.skuPresetId == preset.id,
+                onClick = {
+                    if (locked) onRequirePro() else onUpdateSurface { it.copy(skuPresetId = preset.id) }
+                },
+                leadingIcon = if (locked) {
+                    { Icon(Icons.Outlined.Lock, contentDescription = stringResource(R.string.paywall_pro_badge)) }
                 } else {
-                    listOf(
-                        SubstrateType.CLAPBOARD,
-                        SubstrateType.STUCCO,
-                        SubstrateType.BRICK,
-                        SubstrateType.RAW_WOOD,
-                    )
-                }
-                substrates.forEach { sub ->
-                    FilterChip(
-                        selected = surface.substrate == sub,
-                        onClick = { onUpdateSurface { it.copy(substrate = sub) } },
-                        label = { Text(substrateLabel(sub), maxLines = 1) },
-                        modifier = Modifier
-                            .heightIn(min = 48.dp)
-                            .testTag("chip_substrate_${sub.name.lowercase(Locale.US)}"),
-                    )
-                }
-            }
-
-            Text(
-                text = stringResource(R.string.label_application),
-                style = MaterialTheme.typography.labelLarge,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    null
+                },
+                label = { Text("${preset.brand} ${preset.productName}", maxLines = 1) },
+                modifier = Modifier
+                    .heightIn(min = 48.dp)
+                    .testTag("chip_sku_${preset.id}"),
             )
-            SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
-                SegmentedButton(
-                    selected = surface.applicationMethod == ApplicationMethod.BRUSH_ROLL,
-                    onClick = {
-                        onUpdateSurface { it.copy(applicationMethod = ApplicationMethod.BRUSH_ROLL) }
-                    },
-                    shape = SegmentedButtonDefaults.itemShape(index = 0, count = 2),
-                    modifier = Modifier
-                        .heightIn(min = 48.dp)
-                        .testTag("btn_app_brush"),
-                ) {
-                    Text(stringResource(R.string.app_method_brush_roll), maxLines = 1)
-                }
-                SegmentedButton(
-                    selected = surface.applicationMethod == ApplicationMethod.AIRLESS_SPRAY,
-                    onClick = {
-                        onUpdateSurface { it.copy(applicationMethod = ApplicationMethod.AIRLESS_SPRAY) }
-                    },
-                    shape = SegmentedButtonDefaults.itemShape(index = 1, count = 2),
-                    modifier = Modifier
-                        .heightIn(min = 48.dp)
-                        .testTag("btn_app_spray"),
-                ) {
-                    Text(stringResource(R.string.app_method_airless_spray), maxLines = 1)
-                }
-            }
-
-            Text(
-                text = stringResource(R.string.label_prep_tier),
-                style = MaterialTheme.typography.labelLarge,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            FlowRow(
-                horizontalArrangement = Arrangement.spacedBy(6.dp),
-                verticalArrangement = Arrangement.spacedBy(6.dp),
-            ) {
-                PrepTier.entries.forEach { tier ->
-                    FilterChip(
-                        selected = surface.prepTier == tier,
-                        onClick = { onUpdateSurface { it.copy(prepTier = tier) } },
-                        label = { Text(prepTierLabel(tier), maxLines = 1) },
-                        modifier = Modifier
-                            .heightIn(min = 48.dp)
-                            .testTag("chip_prep_${tier.name.lowercase(Locale.US)}"),
-                    )
-                }
-            }
-
-            Text(
-                text = stringResource(R.string.label_sheen),
-                style = MaterialTheme.typography.labelLarge,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            FlowRow(
-                horizontalArrangement = Arrangement.spacedBy(6.dp),
-                verticalArrangement = Arrangement.spacedBy(6.dp),
-            ) {
-                FinishSheen.entries.forEach { sheen ->
-                    FilterChip(
-                        selected = surface.finishSheen == sheen,
-                        onClick = { onUpdateSurface { it.copy(finishSheen = sheen) } },
-                        label = { Text(sheenLabel(sheen), maxLines = 1) },
-                        modifier = Modifier
-                            .heightIn(min = 48.dp)
-                            .testTag("chip_sheen_${sheen.name.lowercase(Locale.US)}"),
-                    )
-                }
-            }
-
-            Text(
-                text = stringResource(R.string.label_sku_preset),
-                style = MaterialTheme.typography.labelLarge,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            FlowRow(
-                horizontalArrangement = Arrangement.spacedBy(6.dp),
-                verticalArrangement = Arrangement.spacedBy(6.dp),
-            ) {
-                allPresets.forEach { preset ->
-                    val locked = preset.isProPreset && !isProActive
-                    FilterChip(
-                        selected = surface.skuPresetId == preset.id,
-                        onClick = {
-                            if (locked) {
-                                onRequirePro()
-                            } else {
-                                onUpdateSurface { it.copy(skuPresetId = preset.id) }
-                            }
-                        },
-                        leadingIcon = if (locked) {
-                            {
-                                Icon(
-                                    imageVector = Icons.Outlined.Lock,
-                                    contentDescription = stringResource(R.string.paywall_pro_badge),
-                                )
-                            }
-                        } else {
-                            null
-                        },
-                        label = { Text("${preset.brand} ${preset.productName}", maxLines = 1) },
-                        modifier = Modifier
-                            .heightIn(min = 48.dp)
-                            .testTag("chip_sku_${preset.id}"),
-                    )
-                }
-            }
         }
     }
 }
@@ -502,12 +488,7 @@ private fun MetricStepperRow(
             maxLines = 1,
         )
         Row(verticalAlignment = Alignment.CenterVertically) {
-            IconButton(
-                onClick = onMinus,
-                modifier = Modifier
-                    .heightIn(min = 48.dp)
-                    .testTag(minusTag),
-            ) {
+            IconButton(onClick = onMinus, modifier = Modifier.heightIn(min = 48.dp).testTag(minusTag)) {
                 Icon(Icons.Outlined.Remove, contentDescription = "-")
             }
             Text(
@@ -520,12 +501,7 @@ private fun MetricStepperRow(
                     .padding(horizontal = 8.dp)
                     .testTag(valueTag),
             )
-            IconButton(
-                onClick = onPlus,
-                modifier = Modifier
-                    .heightIn(min = 48.dp)
-                    .testTag(plusTag),
-            ) {
+            IconButton(onClick = onPlus, modifier = Modifier.heightIn(min = 48.dp).testTag(plusTag)) {
                 Icon(Icons.Outlined.Add, contentDescription = "+")
             }
         }
@@ -557,24 +533,11 @@ private fun CompactCountStepper(
             modifier = Modifier.padding(start = 6.dp),
         )
         Row(verticalAlignment = Alignment.CenterVertically) {
-            IconButton(
-                onClick = onMinus,
-                modifier = Modifier
-                    .heightIn(min = 48.dp)
-                    .testTag(minusTag),
-            ) {
+            IconButton(onClick = onMinus, modifier = Modifier.heightIn(min = 48.dp).testTag(minusTag)) {
                 Icon(Icons.Outlined.Remove, contentDescription = "-")
             }
-            Text(
-                text = count.toString(),
-                style = CoatCrewMonoMetricStyle,
-            )
-            IconButton(
-                onClick = onPlus,
-                modifier = Modifier
-                    .heightIn(min = 48.dp)
-                    .testTag(plusTag),
-            ) {
+            Text(text = count.toString(), style = CoatCrewMonoMetricStyle)
+            IconButton(onClick = onPlus, modifier = Modifier.heightIn(min = 48.dp).testTag(plusTag)) {
                 Icon(Icons.Outlined.Add, contentDescription = "+")
             }
         }

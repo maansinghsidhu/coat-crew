@@ -89,31 +89,31 @@ class CoatCrewViewModel @JvmOverloads constructor(
     private val pdfGenerator = app.pdfProposalGenerator
     private val timerCoordinator = app.jobTimerCoordinator
 
-    private val _activeBid = MutableStateFlow(createDefaultSeedBid())
-    private val _selectedSurfaceIndex = MutableStateFlow(0)
-    private val _activeSheet = MutableStateFlow<ActiveSheet>(ActiveSheet.None)
-    private val _aiLoading = MutableStateFlow(false)
-    private val _aiAssessment = MutableStateFlow<AiPrepAssessment?>(null)
-    private val _pendingDeleteBid = MutableStateFlow<PaintBid?>(null)
-    private val _snackbarMessage = MutableStateFlow<String?>(null)
+    private val activeBidFlow = MutableStateFlow(createDefaultSeedBid())
+    private val selectedSurfaceIndexFlow = MutableStateFlow(0)
+    private val activeSheetFlow = MutableStateFlow<ActiveSheet>(ActiveSheet.None)
+    private val aiLoadingFlow = MutableStateFlow(false)
+    private val aiAssessmentFlow = MutableStateFlow<AiPrepAssessment?>(null)
+    private val pendingDeleteBidFlow = MutableStateFlow<PaintBid?>(null)
+    private val snackbarMessageFlow = MutableStateFlow<String?>(null)
 
     private val savedBidsFlow = dao.observeAllBids()
     private val customPresetsFlow = dao.observeCustomPresets()
 
     val uiState: StateFlow<CoatCrewUiState> = combine(
-        _activeBid,
+        activeBidFlow,
         savedBidsFlow,
         customPresetsFlow,
-        _selectedSurfaceIndex,
+        selectedSurfaceIndexFlow,
         prefs.settingsFlow,
         billing.billingState,
         cloudSync.syncState,
         timerCoordinator.timerState,
-        _activeSheet,
-        _aiLoading,
-        _aiAssessment,
-        _pendingDeleteBid,
-        _snackbarMessage,
+        activeSheetFlow,
+        aiLoadingFlow,
+        aiAssessmentFlow,
+        pendingDeleteBidFlow,
+        snackbarMessageFlow,
     ) { values ->
         @Suppress("UNCHECKED_CAST")
         val bid = values[0] as PaintBid
@@ -182,34 +182,34 @@ class CoatCrewViewModel @JvmOverloads constructor(
             if (!savedId.isNullOrBlank()) {
                 val restored = withContext(Dispatchers.IO) { dao.getBidWithSurfaces(savedId)?.toDomain() }
                 if (restored != null && restored.surfaces.isNotEmpty()) {
-                    _activeBid.value = restored
+                    activeBidFlow.value = restored
                 }
             }
         }
     }
 
     fun selectSurface(index: Int) {
-        val count = _activeBid.value.surfaces.size
+        val count = activeBidFlow.value.surfaces.size
         if (count > 0) {
-            _selectedSurfaceIndex.value = index.coerceIn(0, count - 1)
+            selectedSurfaceIndexFlow.value = index.coerceIn(0, count - 1)
         }
     }
 
     fun openSheet(sheet: ActiveSheet) {
-        _activeSheet.value = sheet
+        activeSheetFlow.value = sheet
     }
 
     fun closeSheet() {
-        _activeSheet.value = ActiveSheet.None
+        activeSheetFlow.value = ActiveSheet.None
     }
 
     fun consumeSnackbar() {
-        _snackbarMessage.value = null
+        snackbarMessageFlow.value = null
         billing.clearStatusMessage()
     }
 
     fun updateBidMetadata(projectName: String, clientName: String) {
-        _activeBid.update {
+        activeBidFlow.update {
             it.copy(
                 projectName = projectName,
                 clientName = clientName,
@@ -219,7 +219,7 @@ class CoatCrewViewModel @JvmOverloads constructor(
     }
 
     fun updateBidPricing(hourlyRate: Double, overheadPct: Double, marginPct: Double) {
-        _activeBid.update {
+        activeBidFlow.update {
             it.copy(
                 hourlyCrewRate = hourlyRate.coerceIn(20.0, 250.0),
                 overheadPercent = overheadPct.coerceIn(0.0, 50.0),
@@ -230,7 +230,7 @@ class CoatCrewViewModel @JvmOverloads constructor(
     }
 
     fun addSurface(mode: SurfaceMode) {
-        val nextIndex = _activeBid.value.surfaces.size + 1
+        val nextIndex = activeBidFlow.value.surfaces.size + 1
         val newSurface = if (mode == SurfaceMode.EXTERIOR) {
             PaintSurface(
                 name = "Exterior Facade #$nextIndex",
@@ -265,33 +265,33 @@ class CoatCrewViewModel @JvmOverloads constructor(
                 primerEnabled = false,
             )
         }
-        _activeBid.update { bid ->
+        activeBidFlow.update { bid ->
             bid.copy(
                 surfaces = bid.surfaces + newSurface,
                 updatedAtEpochMs = System.currentTimeMillis(),
             )
         }
-        _selectedSurfaceIndex.value = _activeBid.value.surfaces.lastIndex
+        selectedSurfaceIndexFlow.value = activeBidFlow.value.surfaces.lastIndex
     }
 
     fun removeCurrentSurface() {
-        val surfaces = _activeBid.value.surfaces
+        val surfaces = activeBidFlow.value.surfaces
         if (surfaces.size <= 1) return
-        val idx = _selectedSurfaceIndex.value.coerceIn(0, surfaces.lastIndex)
+        val idx = selectedSurfaceIndexFlow.value.coerceIn(0, surfaces.lastIndex)
         val remaining = surfaces.toMutableList().apply { removeAt(idx) }
-        _activeBid.update {
+        activeBidFlow.update {
             it.copy(surfaces = remaining, updatedAtEpochMs = System.currentTimeMillis())
         }
-        _selectedSurfaceIndex.value = idx.coerceIn(0, remaining.lastIndex)
+        selectedSurfaceIndexFlow.value = idx.coerceIn(0, remaining.lastIndex)
     }
 
     fun updateCurrentSurface(transform: (PaintSurface) -> PaintSurface) {
-        val surfaces = _activeBid.value.surfaces
-        val idx = _selectedSurfaceIndex.value.coerceIn(0, (surfaces.size - 1).coerceAtLeast(0))
+        val surfaces = activeBidFlow.value.surfaces
+        val idx = selectedSurfaceIndexFlow.value.coerceIn(0, (surfaces.size - 1).coerceAtLeast(0))
         if (surfaces.isEmpty()) return
         val updated = surfaces.toMutableList()
         updated[idx] = transform(updated[idx])
-        _activeBid.update {
+        activeBidFlow.update {
             it.copy(surfaces = updated, updatedAtEpochMs = System.currentTimeMillis())
         }
     }
@@ -323,8 +323,8 @@ class CoatCrewViewModel @JvmOverloads constructor(
     }
 
     fun saveActiveBid() {
-        val bid = _activeBid.value.copy(updatedAtEpochMs = System.currentTimeMillis())
-        _activeBid.value = bid
+        val bid = activeBidFlow.value.copy(updatedAtEpochMs = System.currentTimeMillis())
+        activeBidFlow.value = bid
         viewModelScope.launch {
             withContext(Dispatchers.IO) {
                 dao.saveBidWithSurfaces(
@@ -336,14 +336,14 @@ class CoatCrewViewModel @JvmOverloads constructor(
             if (uiState.value.isProActive && uiState.value.syncState.signedInUid != null) {
                 cloudSync.syncBid(bid)
             }
-            _snackbarMessage.value = app.getString(R.string.msg_bid_saved)
+            snackbarMessageFlow.value = app.getString(R.string.msg_bid_saved)
         }
     }
 
     fun loadSavedBid(bid: PaintBid) {
-        _activeBid.value = bid
-        _selectedSurfaceIndex.value = 0
-        _activeSheet.value = ActiveSheet.None
+        activeBidFlow.value = bid
+        selectedSurfaceIndexFlow.value = 0
+        activeSheetFlow.value = ActiveSheet.None
         viewModelScope.launch {
             prefs.setActiveBidId(bid.id)
         }
@@ -356,22 +356,22 @@ class CoatCrewViewModel @JvmOverloads constructor(
             clientName = "Walkthrough Client",
             updatedAtEpochMs = System.currentTimeMillis(),
         )
-        _activeBid.value = fresh
-        _selectedSurfaceIndex.value = 0
-        _activeSheet.value = ActiveSheet.None
+        activeBidFlow.value = fresh
+        selectedSurfaceIndexFlow.value = 0
+        activeSheetFlow.value = ActiveSheet.None
     }
 
     fun requestDeleteBid(bid: PaintBid) {
-        _pendingDeleteBid.value = bid
+        pendingDeleteBidFlow.value = bid
     }
 
     fun dismissDeleteBid() {
-        _pendingDeleteBid.value = null
+        pendingDeleteBidFlow.value = null
     }
 
     fun confirmDeleteBid() {
-        val target = _pendingDeleteBid.value ?: return
-        _pendingDeleteBid.value = null
+        val target = pendingDeleteBidFlow.value ?: return
+        pendingDeleteBidFlow.value = null
         viewModelScope.launch {
             withContext(Dispatchers.IO) {
                 dao.deleteBidById(target.id)
@@ -387,7 +387,7 @@ class CoatCrewViewModel @JvmOverloads constructor(
         finishCost: Double,
     ) {
         if (!uiState.value.isProActive) {
-            _activeSheet.value = ActiveSheet.Paywall
+            activeSheetFlow.value = ActiveSheet.Paywall
             return
         }
         val preset = PaintSkuPreset(
@@ -434,9 +434,9 @@ class CoatCrewViewModel @JvmOverloads constructor(
         viewModelScope.launch {
             val res = cloudSync.signInWithGoogle(activity)
             if (res.isFailure) {
-                _snackbarMessage.value = app.getString(R.string.msg_sync_local_fallback)
+                snackbarMessageFlow.value = app.getString(R.string.msg_sync_local_fallback)
             } else {
-                _snackbarMessage.value = app.getString(R.string.msg_sync_complete)
+                snackbarMessageFlow.value = app.getString(R.string.msg_sync_complete)
             }
         }
     }
@@ -447,12 +447,12 @@ class CoatCrewViewModel @JvmOverloads constructor(
 
     fun syncNow() {
         if (!uiState.value.isProActive) {
-            _activeSheet.value = ActiveSheet.Paywall
+            activeSheetFlow.value = ActiveSheet.Paywall
             return
         }
         viewModelScope.launch {
-            val ok = cloudSync.syncBid(_activeBid.value)
-            _snackbarMessage.value = if (ok) {
+            val ok = cloudSync.syncBid(activeBidFlow.value)
+            snackbarMessageFlow.value = if (ok) {
                 app.getString(R.string.msg_sync_complete)
             } else {
                 app.getString(R.string.msg_sync_local_fallback)
@@ -462,21 +462,21 @@ class CoatCrewViewModel @JvmOverloads constructor(
 
     fun analyzePhoto(uri: Uri?) {
         if (!uiState.value.isProActive) {
-            _activeSheet.value = ActiveSheet.Paywall
+            activeSheetFlow.value = ActiveSheet.Paywall
             return
         }
         val mode = uiState.value.selectedSurface?.mode ?: SurfaceMode.INTERIOR
-        _aiLoading.value = true
+        aiLoadingFlow.value = true
         viewModelScope.launch {
             val result = aiAssessor.assessPhoto(uri, mode)
-            _aiAssessment.value = result
-            _aiLoading.value = false
+            aiAssessmentFlow.value = result
+            aiLoadingFlow.value = false
             cloudSync.recordAiAssessment(result)
         }
     }
 
     fun applyAiAssessmentToCurrentSurface() {
-        val assessment = _aiAssessment.value ?: return
+        val assessment = aiAssessmentFlow.value ?: return
         updateCurrentSurface { current ->
             current.copy(
                 mode = assessment.detectedMode,
@@ -492,7 +492,7 @@ class CoatCrewViewModel @JvmOverloads constructor(
                 wallWestCoats = assessment.recommendedFinishCoats,
             )
         }
-        _activeSheet.value = ActiveSheet.None
+        activeSheetFlow.value = ActiveSheet.None
     }
 
     fun toggleJobTimer() = timerCoordinator.toggleRunning()
@@ -502,14 +502,14 @@ class CoatCrewViewModel @JvmOverloads constructor(
 
     fun applyCalibratedRateToBid() {
         val rate = uiState.value.timerState.calibratedSqFtPerHour
-        _activeBid.update {
+        activeBidFlow.update {
             it.copy(
                 calibratedSqFtPerHour = rate,
                 updatedAtEpochMs = System.currentTimeMillis(),
             )
         }
         viewModelScope.launch { prefs.setCalibratedRate(rate) }
-        _activeSheet.value = ActiveSheet.None
+        activeSheetFlow.value = ActiveSheet.None
     }
 
     suspend fun createCsvExportFile(): File = withContext(Dispatchers.IO) {
@@ -523,7 +523,7 @@ class CoatCrewViewModel @JvmOverloads constructor(
     suspend fun createPdfProposalFile(): File? {
         val state = uiState.value
         if (!state.isProActive) {
-            _activeSheet.value = ActiveSheet.Paywall
+            activeSheetFlow.value = ActiveSheet.Paywall
             return null
         }
         return withContext(Dispatchers.IO) {

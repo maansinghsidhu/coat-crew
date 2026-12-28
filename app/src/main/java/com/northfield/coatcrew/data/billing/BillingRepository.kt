@@ -106,26 +106,27 @@ class BillingRepository(context: Context) : PurchasesUpdatedListener {
 
     fun launchPurchase(activity: Activity, plan: ProPlanType): Boolean {
         val details = productDetailsMap[plan.productId]
-        if (!billingClient.isReady || details == null) {
+        val offerToken = if (plan.isSubscription) {
+            details?.subscriptionOfferDetails?.firstOrNull()?.offerToken
+        } else {
+            "inapp"
+        }
+        val launched = if (!billingClient.isReady || details == null || offerToken.isNullOrBlank()) {
             _billingState.update { it.copy(statusMessage = BillingStatusMessage.BILLING_UNAVAILABLE) }
             connectAndRefresh()
-            return false
-        }
-        val productParamsBuilder = BillingFlowParams.ProductDetailsParams.newBuilder()
-            .setProductDetails(details)
-        if (plan.isSubscription) {
-            val offerToken = details.subscriptionOfferDetails?.firstOrNull()?.offerToken
-            if (offerToken.isNullOrBlank()) {
-                _billingState.update { it.copy(statusMessage = BillingStatusMessage.BILLING_UNAVAILABLE) }
-                return false
+            false
+        } else {
+            val productParamsBuilder = BillingFlowParams.ProductDetailsParams.newBuilder()
+                .setProductDetails(details)
+            if (plan.isSubscription) {
+                productParamsBuilder.setOfferToken(offerToken)
             }
-            productParamsBuilder.setOfferToken(offerToken)
+            val flowParams = BillingFlowParams.newBuilder()
+                .setProductDetailsParamsList(listOf(productParamsBuilder.build()))
+                .build()
+            billingClient.launchBillingFlow(activity, flowParams).responseCode == BillingClient.BillingResponseCode.OK
         }
-        val flowParams = BillingFlowParams.newBuilder()
-            .setProductDetailsParamsList(listOf(productParamsBuilder.build()))
-            .build()
-        val result = billingClient.launchBillingFlow(activity, flowParams)
-        return result.responseCode == BillingClient.BillingResponseCode.OK
+        return launched
     }
 
     fun clearStatusMessage() {

@@ -73,7 +73,6 @@ fun BidSheetModal(
                 style = MaterialTheme.typography.headlineSmall,
                 modifier = Modifier.testTag("txt_bid_sheet_title"),
             )
-
             OutlinedTextField(
                 value = bid.projectName,
                 onValueChange = { onUpdateMetadata(it, bid.clientName) },
@@ -83,7 +82,6 @@ fun BidSheetModal(
                     .fillMaxWidth()
                     .testTag("input_project_name"),
             )
-
             OutlinedTextField(
                 value = bid.clientName,
                 onValueChange = { onUpdateMetadata(bid.projectName, it) },
@@ -93,76 +91,84 @@ fun BidSheetModal(
                     .fillMaxWidth()
                     .testTag("input_client_name"),
             )
-
-            PricingSlidersCard(
-                bid = bid,
-                onUpdatePricing = onUpdatePricing,
-            )
-
+            PricingSlidersCard(bid = bid, onUpdatePricing = onUpdatePricing)
             BidFinancialSummaryCard(calculation = calculation)
-
             SheenScheduleCard(calculation = calculation)
-
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                Button(
-                    onClick = onSaveBid,
-                    modifier = Modifier
-                        .weight(1f)
-                        .heightIn(min = 48.dp)
-                        .testTag("btn_save_bid"),
-                ) {
-                    Icon(Icons.Outlined.Save, contentDescription = null)
-                    Spacer(modifier = Modifier.width(6.dp))
-                    Text(stringResource(R.string.action_save_bid), maxLines = 1)
-                }
-                OutlinedButton(
-                    onClick = onExportCsv,
-                    modifier = Modifier
-                        .weight(1f)
-                        .heightIn(min = 48.dp)
-                        .testTag("btn_export_csv"),
-                ) {
-                    Icon(Icons.Outlined.TableChart, contentDescription = null)
-                    Spacer(modifier = Modifier.width(6.dp))
-                    Text(stringResource(R.string.action_export_csv), maxLines = 1)
-                }
-            }
-
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                OutlinedButton(
-                    onClick = onShareText,
-                    modifier = Modifier
-                        .weight(1f)
-                        .heightIn(min = 48.dp)
-                        .testTag("btn_share_quote"),
-                ) {
-                    Icon(Icons.Outlined.Share, contentDescription = null)
-                    Spacer(modifier = Modifier.width(6.dp))
-                    Text(stringResource(R.string.action_share_quote), maxLines = 1)
-                }
-                Button(
-                    onClick = onExportPdf,
-                    modifier = Modifier
-                        .weight(1f)
-                        .heightIn(min = 48.dp)
-                        .testTag("btn_export_pdf"),
-                ) {
-                    Icon(
-                        imageVector = if (isProActive) Icons.Outlined.PictureAsPdf else Icons.Outlined.Lock,
-                        contentDescription = null,
-                    )
-                    Spacer(modifier = Modifier.width(6.dp))
-                    Text(stringResource(R.string.action_export_pdf), maxLines = 1)
-                }
-            }
-
+            BidActionButtons(
+                isProActive = isProActive,
+                onSaveBid = onSaveBid,
+                onExportCsv = onExportCsv,
+                onShareText = onShareText,
+                onExportPdf = onExportPdf,
+            )
             Spacer(modifier = Modifier.height(24.dp))
+        }
+    }
+}
+
+@Composable
+private fun BidActionButtons(
+    isProActive: Boolean,
+    onSaveBid: () -> Unit,
+    onExportCsv: () -> Unit,
+    onShareText: () -> Unit,
+    onExportPdf: () -> Unit,
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Button(
+            onClick = onSaveBid,
+            modifier = Modifier
+                .weight(1f)
+                .heightIn(min = 48.dp)
+                .testTag("btn_save_bid"),
+        ) {
+            Icon(Icons.Outlined.Save, contentDescription = null)
+            Spacer(modifier = Modifier.width(6.dp))
+            Text(stringResource(R.string.action_save_bid), maxLines = 1)
+        }
+        OutlinedButton(
+            onClick = onExportCsv,
+            modifier = Modifier
+                .weight(1f)
+                .heightIn(min = 48.dp)
+                .testTag("btn_export_csv"),
+        ) {
+            Icon(Icons.Outlined.TableChart, contentDescription = null)
+            Spacer(modifier = Modifier.width(6.dp))
+            Text(stringResource(R.string.action_export_csv), maxLines = 1)
+        }
+    }
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        OutlinedButton(
+            onClick = onShareText,
+            modifier = Modifier
+                .weight(1f)
+                .heightIn(min = 48.dp)
+                .testTag("btn_share_quote"),
+        ) {
+            Icon(Icons.Outlined.Share, contentDescription = null)
+            Spacer(modifier = Modifier.width(6.dp))
+            Text(stringResource(R.string.action_share_quote), maxLines = 1)
+        }
+        Button(
+            onClick = onExportPdf,
+            modifier = Modifier
+                .weight(1f)
+                .heightIn(min = 48.dp)
+                .testTag("btn_export_pdf"),
+        ) {
+            Icon(
+                imageVector = if (isProActive) Icons.Outlined.PictureAsPdf else Icons.Outlined.Lock,
+                contentDescription = null,
+            )
+            Spacer(modifier = Modifier.width(6.dp))
+            Text(stringResource(R.string.action_export_pdf), maxLines = 1)
         }
     }
 }
@@ -253,32 +259,17 @@ private fun BidFinancialSummaryCard(calculation: BidCalculationResult) {
                 .padding(12.dp),
             verticalArrangement = Arrangement.spacedBy(6.dp),
         ) {
-            FinancialLine(
-                label = stringResource(R.string.bid_material_cost),
-                amount = calculation.materialCost,
-            )
-            FinancialLine(
-                label = stringResource(R.string.bid_labor_cost),
-                amount = calculation.laborCost,
-            )
-            FinancialLine(
-                label = stringResource(R.string.bid_overhead_cost),
-                amount = calculation.overheadCost,
-            )
-            FinancialLine(
-                label = stringResource(R.string.bid_profit_amount),
-                amount = calculation.netProfit,
-            )
+            FinancialLine(stringResource(R.string.bid_material_cost), calculation.materialCost)
+            FinancialLine(stringResource(R.string.bid_labor_cost), calculation.laborCost)
+            FinancialLine(stringResource(R.string.bid_overhead_cost), calculation.overheadCost)
+            FinancialLine(stringResource(R.string.bid_profit_amount), calculation.netProfit)
             HorizontalDivider()
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text(
-                    text = stringResource(R.string.metric_bid_total),
-                    style = MaterialTheme.typography.titleMedium,
-                )
+                Text(stringResource(R.string.metric_bid_total), style = MaterialTheme.typography.titleMedium)
                 Text(
                     text = String.format(Locale.US, "$%.2f", calculation.clientBidTotal),
                     style = CoatCrewMonoMetricStyle.copy(
@@ -322,10 +313,7 @@ private fun SheenScheduleCard(calculation: BidCalculationResult) {
                 .padding(12.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            Text(
-                text = stringResource(R.string.bid_sheen_schedule),
-                style = MaterialTheme.typography.titleSmall,
-            )
+            Text(stringResource(R.string.bid_sheen_schedule), style = MaterialTheme.typography.titleSmall)
             calculation.surfaceBreakdowns.forEach { row ->
                 Row(
                     modifier = Modifier.fillMaxWidth(),

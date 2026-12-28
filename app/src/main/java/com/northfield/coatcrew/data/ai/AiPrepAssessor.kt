@@ -152,16 +152,19 @@ class AiPrepAssessor(private val context: Context) {
         return runCatching {
             val bytes = context.contentResolver.openInputStream(uri)?.use { input ->
                 input.readBytes()
-            } ?: return null
-            if (bytes.size > 15 * 1024 * 1024) return null
-            val opts = BitmapFactory.Options().apply { inJustDecodeBounds = true }
-            BitmapFactory.decodeByteArray(bytes, 0, bytes.size, opts)
-            var sample = 1
-            while (opts.outWidth / sample > 1024 || opts.outHeight / sample > 1024) {
-                sample *= 2
             }
-            val decodeOpts = BitmapFactory.Options().apply { inSampleSize = sample }
-            BitmapFactory.decodeByteArray(bytes, 0, bytes.size, decodeOpts)
+            if (bytes == null || bytes.size > 15 * 1024 * 1024) {
+                null
+            } else {
+                val opts = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+                BitmapFactory.decodeByteArray(bytes, 0, bytes.size, opts)
+                var sample = 1
+                while (opts.outWidth / sample > 1024 || opts.outHeight / sample > 1024) {
+                    sample *= 2
+                }
+                val decodeOpts = BitmapFactory.Options().apply { inSampleSize = sample }
+                BitmapFactory.decodeByteArray(bytes, 0, bytes.size, decodeOpts)
+            }
         }.getOrNull()
     }
 }

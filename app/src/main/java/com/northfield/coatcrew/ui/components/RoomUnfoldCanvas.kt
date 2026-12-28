@@ -50,7 +50,13 @@ import com.northfield.coatcrew.ui.theme.CoatCrewMonoMetricStyle
 import com.northfield.coatcrew.ui.theme.CoatGoldAccent
 import java.util.Locale
 
-@OptIn(ExperimentalLayoutApi::class)
+private data class CanvasPalette(
+    val outline: Color,
+    val primer: Color,
+    val finish: Color,
+    val baseCard: Color,
+)
+
 @Composable
 fun RoomUnfoldCanvas(
     surface: PaintSurface,
@@ -59,12 +65,13 @@ fun RoomUnfoldCanvas(
     modifier: Modifier = Modifier,
 ) {
     val haptic = LocalHapticFeedback.current
-    val outlineColor = MaterialTheme.colorScheme.outline
+    val palette = CanvasPalette(
+        outline = MaterialTheme.colorScheme.outline,
+        primer = CoatGoldAccent,
+        finish = CoatCobaltAccent,
+        baseCard = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f),
+    )
     val surfaceColor = MaterialTheme.colorScheme.surfaceVariant
-    val primerFill = CoatGoldAccent
-    val finishFill = CoatCobaltAccent
-    val textColor = MaterialTheme.colorScheme.onSurface
-
     val triggerZone: (CanvasZone) -> Unit = { zone ->
         haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
         onCycleZone(zone)
@@ -81,30 +88,7 @@ fun RoomUnfoldCanvas(
                 .fillMaxWidth()
                 .padding(14.dp),
         ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(
-                    text = if (surface.mode == SurfaceMode.INTERIOR) {
-                        stringResource(R.string.mode_interior)
-                    } else {
-                        stringResource(R.string.mode_exterior)
-                    },
-                    style = MaterialTheme.typography.titleSmall,
-                    color = MaterialTheme.colorScheme.onSurface,
-                )
-                Text(
-                    text = String.format(Locale.US, "%.0f sq ft", breakdown.netPaintableAreaSqFt),
-                    style = CoatCrewMonoMetricStyle.copy(
-                        fontSize = MaterialTheme.typography.labelLarge.fontSize,
-                    ),
-                    color = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.testTag("txt_surface_sqft"),
-                )
-            }
-
+            UnfoldHeaderRow(surface = surface, breakdown = breakdown)
             Spacer(modifier = Modifier.height(6.dp))
             Text(
                 text = stringResource(R.string.canvas_tap_hint),
@@ -126,79 +110,96 @@ fun RoomUnfoldCanvas(
                 val gaugeWidth = size.width - gaugeLeft - 8f
 
                 if (surface.mode == SurfaceMode.INTERIOR) {
-                    drawInteriorUnfold(
-                        surface = surface,
-                        width = canvasLeftWidth,
-                        height = size.height,
-                        outlineColor = outlineColor,
-                        primerColor = primerFill,
-                        finishColor = finishFill,
-                        baseCardColor = textColor.copy(alpha = 0.06f),
-                    )
+                    drawInteriorUnfold(surface, canvasLeftWidth, size.height, palette)
                 } else {
-                    drawExteriorFacade(
-                        surface = surface,
-                        width = canvasLeftWidth,
-                        height = size.height,
-                        outlineColor = outlineColor,
-                        primerColor = primerFill,
-                        finishColor = finishFill,
-                        baseCardColor = textColor.copy(alpha = 0.06f),
-                    )
+                    drawExteriorFacade(surface, canvasLeftWidth, size.height, palette)
                 }
-
                 drawBucketFillGauges(
                     left = gaugeLeft,
                     width = gaugeWidth,
                     height = size.height,
-                    primerGallons = breakdown.primerGallons,
-                    finishGallons = breakdown.finishGallons,
-                    outlineColor = outlineColor,
-                    primerColor = primerFill,
-                    finishColor = finishFill,
+                    breakdown = breakdown,
+                    palette = palette,
                 )
             }
 
             Spacer(modifier = Modifier.height(10.dp))
-
-            val zoneItems = if (surface.mode == SurfaceMode.INTERIOR) {
-                listOf(
-                    Triple(CanvasZone.WALL_NORTH, R.string.zone_wall_north, surface.wallNorthCoats),
-                    Triple(CanvasZone.WALL_EAST, R.string.zone_wall_east, surface.wallEastCoats),
-                    Triple(CanvasZone.WALL_SOUTH, R.string.zone_wall_south, surface.wallSouthCoats),
-                    Triple(CanvasZone.WALL_WEST, R.string.zone_wall_west, surface.wallWestCoats),
-                    Triple(CanvasZone.CEILING, R.string.zone_ceiling, surface.ceilingCoats),
-                    Triple(CanvasZone.DOORS, R.string.zone_doors, surface.doorCoats),
-                    Triple(CanvasZone.WINDOWS, R.string.zone_windows, surface.windowTrimCoats),
-                    Triple(CanvasZone.BASEBOARD, R.string.zone_baseboard, surface.baseboardCoats),
-                )
-            } else {
-                listOf(
-                    Triple(CanvasZone.WALL_NORTH, R.string.zone_siding, surface.wallNorthCoats),
-                    Triple(CanvasZone.BASEBOARD, R.string.zone_fascia, surface.baseboardCoats),
-                    Triple(CanvasZone.DOORS, R.string.zone_doors, surface.doorCoats),
-                    Triple(CanvasZone.WINDOWS, R.string.zone_windows, surface.windowTrimCoats),
-                )
-            }
-
-            FlowRow(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                zoneItems.forEach { (zone, labelRes, coats) ->
-                    ZoneCoatChip(
-                        label = stringResource(labelRes),
-                        coats = coats,
-                        primerEnabled = surface.primerEnabled && coats > 0,
-                        tag = "zone_${zone.name.lowercase(Locale.US)}",
-                        onClick = { triggerZone(zone) },
-                    )
-                }
-            }
-
+            CanvasZoneChipsRow(surface = surface, onCycleZone = triggerZone)
             Spacer(modifier = Modifier.height(10.dp))
             BucketPurchaseRow(breakdown = breakdown)
+        }
+    }
+}
+
+@Composable
+private fun UnfoldHeaderRow(
+    surface: PaintSurface,
+    breakdown: SurfaceQuoteBreakdown,
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            text = if (surface.mode == SurfaceMode.INTERIOR) {
+                stringResource(R.string.mode_interior)
+            } else {
+                stringResource(R.string.mode_exterior)
+            },
+            style = MaterialTheme.typography.titleSmall,
+            color = MaterialTheme.colorScheme.onSurface,
+        )
+        Text(
+            text = String.format(Locale.US, "%.0f sq ft", breakdown.netPaintableAreaSqFt),
+            style = CoatCrewMonoMetricStyle.copy(
+                fontSize = MaterialTheme.typography.labelLarge.fontSize,
+            ),
+            color = MaterialTheme.colorScheme.primary,
+            modifier = Modifier.testTag("txt_surface_sqft"),
+        )
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun CanvasZoneChipsRow(
+    surface: PaintSurface,
+    onCycleZone: (CanvasZone) -> Unit,
+) {
+    val zoneItems = if (surface.mode == SurfaceMode.INTERIOR) {
+        listOf(
+            Triple(CanvasZone.WALL_NORTH, R.string.zone_wall_north, surface.wallNorthCoats),
+            Triple(CanvasZone.WALL_EAST, R.string.zone_wall_east, surface.wallEastCoats),
+            Triple(CanvasZone.WALL_SOUTH, R.string.zone_wall_south, surface.wallSouthCoats),
+            Triple(CanvasZone.WALL_WEST, R.string.zone_wall_west, surface.wallWestCoats),
+            Triple(CanvasZone.CEILING, R.string.zone_ceiling, surface.ceilingCoats),
+            Triple(CanvasZone.DOORS, R.string.zone_doors, surface.doorCoats),
+            Triple(CanvasZone.WINDOWS, R.string.zone_windows, surface.windowTrimCoats),
+            Triple(CanvasZone.BASEBOARD, R.string.zone_baseboard, surface.baseboardCoats),
+        )
+    } else {
+        listOf(
+            Triple(CanvasZone.WALL_NORTH, R.string.zone_siding, surface.wallNorthCoats),
+            Triple(CanvasZone.BASEBOARD, R.string.zone_fascia, surface.baseboardCoats),
+            Triple(CanvasZone.DOORS, R.string.zone_doors, surface.doorCoats),
+            Triple(CanvasZone.WINDOWS, R.string.zone_windows, surface.windowTrimCoats),
+        )
+    }
+
+    FlowRow(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        zoneItems.forEach { (zone, labelRes, coats) ->
+            ZoneCoatChip(
+                label = stringResource(labelRes),
+                coats = coats,
+                primerEnabled = surface.primerEnabled && coats > 0,
+                tag = "zone_${zone.name.lowercase(Locale.US)}",
+                onClick = { onCycleZone(zone) },
+            )
         }
     }
 }
@@ -314,119 +315,84 @@ private fun DrawScope.drawInteriorUnfold(
     surface: PaintSurface,
     width: Float,
     height: Float,
-    outlineColor: Color,
-    primerColor: Color,
-    finishColor: Color,
-    baseCardColor: Color,
+    palette: CanvasPalette,
 ) {
     val cx = width * 0.5f
     val cy = height * 0.5f
     val centerW = width * 0.34f
     val centerH = height * 0.34f
-    val wallDepth = (minOf(width, height) * 0.24f)
+    val wallDepth = minOf(width, height) * 0.24f
 
-    // Ceiling center
     drawCoatRect(
-        topLeft = Offset(cx - centerW / 2f, cy - centerH / 2f),
-        size = Size(centerW, centerH),
-        coats = surface.ceilingCoats,
-        primerEnabled = surface.primerEnabled,
-        outlineColor = outlineColor,
-        primerColor = primerColor,
-        finishColor = finishColor,
-        baseCardColor = baseCardColor,
+        Offset(cx - centerW / 2f, cy - centerH / 2f),
+        Size(centerW, centerH),
+        surface.ceilingCoats,
+        surface.primerEnabled,
+        palette,
     )
-    // North wall
     drawCoatRect(
-        topLeft = Offset(cx - centerW / 2f, cy - centerH / 2f - wallDepth - 4f),
-        size = Size(centerW, wallDepth),
-        coats = surface.wallNorthCoats,
-        primerEnabled = surface.primerEnabled,
-        outlineColor = outlineColor,
-        primerColor = primerColor,
-        finishColor = finishColor,
-        baseCardColor = baseCardColor,
+        Offset(cx - centerW / 2f, cy - centerH / 2f - wallDepth - 4f),
+        Size(centerW, wallDepth),
+        surface.wallNorthCoats,
+        surface.primerEnabled,
+        palette,
     )
-    // South wall
     drawCoatRect(
-        topLeft = Offset(cx - centerW / 2f, cy + centerH / 2f + 4f),
-        size = Size(centerW, wallDepth),
-        coats = surface.wallSouthCoats,
-        primerEnabled = surface.primerEnabled,
-        outlineColor = outlineColor,
-        primerColor = primerColor,
-        finishColor = finishColor,
-        baseCardColor = baseCardColor,
+        Offset(cx - centerW / 2f, cy + centerH / 2f + 4f),
+        Size(centerW, wallDepth),
+        surface.wallSouthCoats,
+        surface.primerEnabled,
+        palette,
     )
-    // West wall
     drawCoatRect(
-        topLeft = Offset(cx - centerW / 2f - wallDepth - 4f, cy - centerH / 2f),
-        size = Size(wallDepth, centerH),
-        coats = surface.wallWestCoats,
-        primerEnabled = surface.primerEnabled,
-        outlineColor = outlineColor,
-        primerColor = primerColor,
-        finishColor = finishColor,
-        baseCardColor = baseCardColor,
+        Offset(cx - centerW / 2f - wallDepth - 4f, cy - centerH / 2f),
+        Size(wallDepth, centerH),
+        surface.wallWestCoats,
+        surface.primerEnabled,
+        palette,
     )
-    // East wall
     drawCoatRect(
-        topLeft = Offset(cx + centerW / 2f + 4f, cy - centerH / 2f),
-        size = Size(wallDepth, centerH),
-        coats = surface.wallEastCoats,
-        primerEnabled = surface.primerEnabled,
-        outlineColor = outlineColor,
-        primerColor = primerColor,
-        finishColor = finishColor,
-        baseCardColor = baseCardColor,
+        Offset(cx + centerW / 2f + 4f, cy - centerH / 2f),
+        Size(wallDepth, centerH),
+        surface.wallEastCoats,
+        surface.primerEnabled,
+        palette,
     )
+    drawInteriorOpenings(surface, cx, cy, centerW, centerH, wallDepth, palette)
+}
 
-    // Baseboard perimeter band around ceiling/walls fold
+private fun DrawScope.drawInteriorOpenings(
+    surface: PaintSurface,
+    cx: Float,
+    cy: Float,
+    centerW: Float,
+    centerH: Float,
+    wallDepth: Float,
+    palette: CanvasPalette,
+) {
     if (surface.baseboardCoats > 0) {
         drawRoundRect(
-            color = finishColor.copy(alpha = 0.25f + surface.baseboardCoats * 0.2f),
+            color = palette.finish.copy(alpha = 0.25f + surface.baseboardCoats * 0.2f),
             topLeft = Offset(cx - centerW / 2f + 4f, cy + centerH / 2f - 7f),
             size = Size(centerW - 8f, 5f),
             cornerRadius = CornerRadius(2f, 2f),
         )
     }
-
-    // Door cutout icon on South wall
     if (surface.doorCount > 0) {
         val doorW = 14f
         val doorH = wallDepth * 0.72f
-        val doorX = cx - doorW / 2f
-        val doorY = cy + centerH / 2f + 4f + (wallDepth - doorH)
-        drawRect(
-            color = if (surface.doorCoats > 0) finishColor.copy(alpha = 0.85f) else baseCardColor,
-            topLeft = Offset(doorX, doorY),
-            size = Size(doorW, doorH),
-        )
-        drawRect(
-            color = outlineColor,
-            topLeft = Offset(doorX, doorY),
-            size = Size(doorW, doorH),
-            style = Stroke(width = 1.5f),
-        )
+        val pos = Offset(cx - doorW / 2f, cy + centerH / 2f + 4f + (wallDepth - doorH))
+        val fill = if (surface.doorCoats > 0) palette.finish.copy(alpha = 0.85f) else palette.baseCard
+        drawRect(color = fill, topLeft = pos, size = Size(doorW, doorH))
+        drawRect(color = palette.outline, topLeft = pos, size = Size(doorW, doorH), style = Stroke(1.5f))
     }
-
-    // Window cutout on North wall
     if (surface.windowCount > 0) {
         val winW = 24f
         val winH = wallDepth * 0.45f
-        val winX = cx - winW / 2f
-        val winY = cy - centerH / 2f - wallDepth * 0.72f
-        drawRect(
-            color = if (surface.windowTrimCoats > 0) primerColor.copy(alpha = 0.75f) else baseCardColor,
-            topLeft = Offset(winX, winY),
-            size = Size(winW, winH),
-        )
-        drawRect(
-            color = outlineColor,
-            topLeft = Offset(winX, winY),
-            size = Size(winW, winH),
-            style = Stroke(width = 1.5f),
-        )
+        val pos = Offset(cx - winW / 2f, cy - centerH / 2f - wallDepth * 0.72f)
+        val fill = if (surface.windowTrimCoats > 0) palette.primer.copy(alpha = 0.75f) else palette.baseCard
+        drawRect(color = fill, topLeft = pos, size = Size(winW, winH))
+        drawRect(color = palette.outline, topLeft = pos, size = Size(winW, winH), style = Stroke(1.5f))
     }
 }
 
@@ -434,10 +400,7 @@ private fun DrawScope.drawExteriorFacade(
     surface: PaintSurface,
     width: Float,
     height: Float,
-    outlineColor: Color,
-    primerColor: Color,
-    finishColor: Color,
-    baseCardColor: Color,
+    palette: CanvasPalette,
 ) {
     val marginX = 18f
     val facadeW = width - marginX * 2f
@@ -453,32 +416,34 @@ private fun DrawScope.drawExteriorFacade(
             close()
         }
         val alpha = if (surface.wallNorthCoats > 0) 0.16f + surface.wallNorthCoats * 0.22f else 0.06f
-        drawPath(gablePath, color = finishColor.copy(alpha = alpha))
-        drawPath(gablePath, color = outlineColor, style = Stroke(width = 2f))
+        drawPath(gablePath, color = palette.finish.copy(alpha = alpha))
+        drawPath(gablePath, color = palette.outline, style = Stroke(width = 2f))
     }
 
     drawCoatRect(
-        topLeft = Offset(marginX, wallTop),
-        size = Size(facadeW, wallH),
-        coats = surface.wallNorthCoats,
-        primerEnabled = surface.primerEnabled,
-        outlineColor = outlineColor,
-        primerColor = primerColor,
-        finishColor = finishColor,
-        baseCardColor = baseCardColor,
+        Offset(marginX, wallTop),
+        Size(facadeW, wallH),
+        surface.wallNorthCoats,
+        surface.primerEnabled,
+        palette,
     )
+    drawSubstratePattern(surface.substrate, marginX, wallTop, facadeW, wallH, palette.outline)
+    drawExteriorTrimAndOpenings(surface, marginX, wallTop, facadeW, wallH, palette)
+}
 
-    // Substrate pattern lines (clapboard horizontal, stucco dots, brick mortar)
-    when (surface.substrate) {
+private fun DrawScope.drawSubstratePattern(
+    substrate: SubstrateType,
+    marginX: Float,
+    wallTop: Float,
+    facadeW: Float,
+    wallH: Float,
+    outlineColor: Color,
+) {
+    when (substrate) {
         SubstrateType.CLAPBOARD -> {
             var y = wallTop + 10f
             while (y < wallTop + wallH - 6f) {
-                drawLine(
-                    color = outlineColor.copy(alpha = 0.45f),
-                    start = Offset(marginX + 4f, y),
-                    end = Offset(marginX + facadeW - 4f, y),
-                    strokeWidth = 1f,
-                )
+                drawLine(outlineColor.copy(alpha = 0.45f), Offset(marginX + 4f, y), Offset(marginX + facadeW - 4f, y))
                 y += 10f
             }
         }
@@ -486,70 +451,52 @@ private fun DrawScope.drawExteriorFacade(
             var y = wallTop + 12f
             while (y < wallTop + wallH - 6f) {
                 drawLine(
-                    color = outlineColor.copy(alpha = 0.45f),
-                    start = Offset(marginX + 4f, y),
-                    end = Offset(marginX + facadeW - 4f, y),
-                    strokeWidth = 1f,
+                    outlineColor.copy(alpha = 0.45f),
+                    Offset(marginX + 4f, y),
+                    Offset(marginX + facadeW - 4f, y),
                     pathEffect = PathEffect.dashPathEffect(floatArrayOf(14f, 6f)),
                 )
                 y += 12f
             }
         }
         else -> {
-            // Subtle stipple indicator for stucco/other substrates
             var x = marginX + 12f
             while (x < marginX + facadeW - 10f) {
-                drawCircle(
-                    color = outlineColor.copy(alpha = 0.35f),
-                    radius = 1.5f,
-                    center = Offset(x, wallTop + wallH * 0.25f),
-                )
+                drawCircle(outlineColor.copy(alpha = 0.35f), radius = 1.5f, center = Offset(x, wallTop + wallH * 0.25f))
                 x += 18f
             }
         }
     }
+}
 
-    // Fascia trim bar
+private fun DrawScope.drawExteriorTrimAndOpenings(
+    surface: PaintSurface,
+    marginX: Float,
+    wallTop: Float,
+    facadeW: Float,
+    wallH: Float,
+    palette: CanvasPalette,
+) {
     if (surface.baseboardCoats > 0) {
         drawRect(
-            color = primerColor.copy(alpha = 0.7f),
+            color = palette.primer.copy(alpha = 0.7f),
             topLeft = Offset(marginX - 4f, wallTop - 4f),
             size = Size(facadeW + 8f, 6f),
         )
     }
-
-    // Entry Door
     if (surface.doorCount > 0) {
-        val doorW = 24f
         val doorH = wallH * 0.56f
-        drawRect(
-            color = if (surface.doorCoats > 0) finishColor.copy(alpha = 0.85f) else baseCardColor,
-            topLeft = Offset(marginX + facadeW * 0.22f, wallTop + wallH - doorH),
-            size = Size(doorW, doorH),
-        )
-        drawRect(
-            color = outlineColor,
-            topLeft = Offset(marginX + facadeW * 0.22f, wallTop + wallH - doorH),
-            size = Size(doorW, doorH),
-            style = Stroke(width = 1.5f),
-        )
+        val pos = Offset(marginX + facadeW * 0.22f, wallTop + wallH - doorH)
+        val fill = if (surface.doorCoats > 0) palette.finish.copy(alpha = 0.85f) else palette.baseCard
+        drawRect(fill, pos, Size(24f, doorH))
+        drawRect(palette.outline, pos, Size(24f, doorH), style = Stroke(1.5f))
     }
-
-    // Window
     if (surface.windowCount > 0) {
-        val winW = 28f
         val winH = wallH * 0.34f
-        drawRect(
-            color = if (surface.windowTrimCoats > 0) primerColor.copy(alpha = 0.8f) else baseCardColor,
-            topLeft = Offset(marginX + facadeW * 0.62f, wallTop + wallH * 0.28f),
-            size = Size(winW, winH),
-        )
-        drawRect(
-            color = outlineColor,
-            topLeft = Offset(marginX + facadeW * 0.62f, wallTop + wallH * 0.28f),
-            size = Size(winW, winH),
-            style = Stroke(width = 1.5f),
-        )
+        val pos = Offset(marginX + facadeW * 0.62f, wallTop + wallH * 0.28f)
+        val fill = if (surface.windowTrimCoats > 0) palette.primer.copy(alpha = 0.8f) else palette.baseCard
+        drawRect(fill, pos, Size(28f, winH))
+        drawRect(palette.outline, pos, Size(28f, winH), style = Stroke(1.5f))
     }
 }
 
@@ -558,43 +505,32 @@ private fun DrawScope.drawCoatRect(
     size: Size,
     coats: Int,
     primerEnabled: Boolean,
-    outlineColor: Color,
-    primerColor: Color,
-    finishColor: Color,
-    baseCardColor: Color,
+    palette: CanvasPalette,
 ) {
-    drawRoundRect(
-        color = baseCardColor,
-        topLeft = topLeft,
-        size = size,
-        cornerRadius = CornerRadius(6f, 6f),
-    )
-
+    drawRoundRect(palette.baseCard, topLeft, size, CornerRadius(6f, 6f))
     if (primerEnabled && coats > 0) {
         drawRoundRect(
-            color = primerColor.copy(alpha = 0.32f),
-            topLeft = topLeft,
-            size = Size(size.width, size.height * 0.26f),
-            cornerRadius = CornerRadius(4f, 4f),
+            palette.primer.copy(alpha = 0.32f),
+            topLeft,
+            Size(size.width, size.height * 0.26f),
+            CornerRadius(4f, 4f),
         )
     }
-
     if (coats > 0) {
         val fillFraction = (coats / 3f).coerceIn(0.25f, 1f)
         drawRoundRect(
-            color = finishColor.copy(alpha = 0.24f + coats * 0.18f),
-            topLeft = Offset(topLeft.x, topLeft.y + size.height * (1f - fillFraction)),
-            size = Size(size.width, size.height * fillFraction),
-            cornerRadius = CornerRadius(6f, 6f),
+            palette.finish.copy(alpha = 0.24f + coats * 0.18f),
+            Offset(topLeft.x, topLeft.y + size.height * (1f - fillFraction)),
+            Size(size.width, size.height * fillFraction),
+            CornerRadius(6f, 6f),
         )
     }
-
     drawRoundRect(
-        color = if (coats > 0) finishColor else outlineColor,
-        topLeft = topLeft,
-        size = size,
-        cornerRadius = CornerRadius(6f, 6f),
-        style = Stroke(width = if (coats > 0) 2.2f else 1.2f),
+        if (coats > 0) palette.finish else palette.outline,
+        topLeft,
+        size,
+        CornerRadius(6f, 6f),
+        style = Stroke(if (coats > 0) 2.2f else 1.2f),
     )
 }
 
@@ -602,37 +538,31 @@ private fun DrawScope.drawBucketFillGauges(
     left: Float,
     width: Float,
     height: Float,
-    primerGallons: Double,
-    finishGallons: Double,
-    outlineColor: Color,
-    primerColor: Color,
-    finishColor: Color,
+    breakdown: SurfaceQuoteBreakdown,
+    palette: CanvasPalette,
 ) {
     if (width < 24f) return
     val bucketW = ((width - 14f) / 2f).coerceAtLeast(18f)
     val bucketH = height - 40f
     val topY = 20f
 
-    // 1-Gal / Primer gauge
-    val primerFillRatio = ((primerGallons % 5.0) / 5.0).let {
-        if (primerGallons > 0.0 && it < 0.15) 0.2f else it.toFloat()
+    val primerRatio = ((breakdown.primerGallons % 5.0) / 5.0).let {
+        if (breakdown.primerGallons > 0.0 && it < 0.15) 0.2f else it.toFloat()
     }
     drawSingleBucketGauge(
-        topLeft = Offset(left, topY),
-        size = Size(bucketW, bucketH),
-        fillFraction = if (primerGallons <= 0.0) 0f else primerFillRatio.coerceIn(0.12f, 1f),
-        fillColor = primerColor,
-        outlineColor = outlineColor,
+        Offset(left, topY),
+        Size(bucketW, bucketH),
+        if (breakdown.primerGallons <= 0.0) 0f else primerRatio.coerceIn(0.12f, 1f),
+        palette.primer,
+        palette.outline,
     )
-
-    // 5-Gal / Finish gauge
-    val finishFillRatio = ((finishGallons / 5.0).coerceIn(0.0, 1.0)).toFloat()
+    val finishRatio = (breakdown.finishGallons / 5.0).coerceIn(0.0, 1.0).toFloat()
     drawSingleBucketGauge(
-        topLeft = Offset(left + bucketW + 10f, topY),
-        size = Size(bucketW, bucketH),
-        fillFraction = if (finishGallons <= 0.0) 0f else finishFillRatio.coerceIn(0.12f, 1f),
-        fillColor = finishColor,
-        outlineColor = outlineColor,
+        Offset(left + bucketW + 10f, topY),
+        Size(bucketW, bucketH),
+        if (breakdown.finishGallons <= 0.0) 0f else finishRatio.coerceIn(0.12f, 1f),
+        palette.finish,
+        palette.outline,
     )
 }
 
@@ -643,26 +573,15 @@ private fun DrawScope.drawSingleBucketGauge(
     fillColor: Color,
     outlineColor: Color,
 ) {
-    drawRoundRect(
-        color = outlineColor.copy(alpha = 0.18f),
-        topLeft = topLeft,
-        size = size,
-        cornerRadius = CornerRadius(8f, 8f),
-    )
+    drawRoundRect(outlineColor.copy(alpha = 0.18f), topLeft, size, CornerRadius(8f, 8f))
     if (fillFraction > 0f) {
         val fillH = size.height * fillFraction
         drawRoundRect(
-            color = fillColor.copy(alpha = 0.85f),
-            topLeft = Offset(topLeft.x, topLeft.y + size.height - fillH),
-            size = Size(size.width, fillH),
-            cornerRadius = CornerRadius(8f, 8f),
+            fillColor.copy(alpha = 0.85f),
+            Offset(topLeft.x, topLeft.y + size.height - fillH),
+            Size(size.width, fillH),
+            CornerRadius(8f, 8f),
         )
     }
-    drawRoundRect(
-        color = outlineColor,
-        topLeft = topLeft,
-        size = size,
-        cornerRadius = CornerRadius(8f, 8f),
-        style = Stroke(width = 1.6f),
-    )
+    drawRoundRect(outlineColor, topLeft, size, CornerRadius(8f, 8f), style = Stroke(1.6f))
 }

@@ -14,12 +14,13 @@ if (file("google-services.json").exists()) {
     apply(plugin = "com.google.gms.google-services")
 }
 
-val keystoreProps = Properties().apply {
-    val propsFile = rootProject.file("keystore.properties")
-    if (propsFile.exists()) {
-        propsFile.inputStream().use { load(it) }
+val keystoreProps =
+    Properties().apply {
+        val propsFile = rootProject.file("keystore.properties")
+        if (propsFile.exists()) {
+            propsFile.inputStream().use { load(it) }
+        }
     }
-}
 
 android {
     namespace = "com.northfield.coatcrew"
@@ -45,12 +46,13 @@ android {
             val envAlias = System.getenv("PLAY_KEY_ALIAS")
             val envKeyPass = System.getenv("PLAY_KEY_PASSWORD")
 
-            val ksFile = when {
-                !envPath.isNullOrBlank() -> file(envPath)
-                !keystoreProps.getProperty("storeFile").isNullOrBlank() ->
-                    rootProject.file(keystoreProps.getProperty("storeFile"))
-                else -> null
-            }
+            val ksFile =
+                when {
+                    !envPath.isNullOrBlank() -> file(envPath)
+                    !keystoreProps.getProperty("storeFile").isNullOrBlank() ->
+                        rootProject.file(keystoreProps.getProperty("storeFile"))
+                    else -> null
+                }
 
             if (ksFile != null && ksFile.exists()) {
                 storeFile = ksFile

@@ -83,33 +83,9 @@ fun ProPaywallSheet(
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
-
             if (isProActive) {
-                Surface(
-                    shape = MaterialTheme.shapes.medium,
-                    color = MaterialTheme.colorScheme.primaryContainer,
-                ) {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(12.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Icon(
-                            Icons.Outlined.CheckCircle,
-                            contentDescription = null,
-                            tint = MaterialTheme.colorScheme.onPrimaryContainer,
-                        )
-                        Spacer(modifier = Modifier.width(8.dp))
-                        Text(
-                            text = stringResource(R.string.action_pro_active),
-                            style = MaterialTheme.typography.titleSmall,
-                            color = MaterialTheme.colorScheme.onPrimaryContainer,
-                        )
-                    }
-                }
+                ProActiveBanner()
             }
-
             PlanOptionButton(
                 label = stringResource(R.string.paywall_plan_yearly),
                 price = billingState.formattedPrices[ProPlanType.YEARLY.productId].orEmpty(),
@@ -131,7 +107,6 @@ fun ProPaywallSheet(
                 tag = "btn_plan_lifetime",
                 onClick = { onSelectPlan(ProPlanType.LIFETIME) },
             )
-
             OutlinedButton(
                 onClick = onRestorePurchases,
                 modifier = Modifier
@@ -147,6 +122,33 @@ fun ProPaywallSheet(
 }
 
 @Composable
+private fun ProActiveBanner() {
+    Surface(
+        shape = MaterialTheme.shapes.medium,
+        color = MaterialTheme.colorScheme.primaryContainer,
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Icon(
+                Icons.Outlined.CheckCircle,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.onPrimaryContainer,
+            )
+            Spacer(modifier = Modifier.width(8.dp))
+            Text(
+                text = stringResource(R.string.action_pro_active),
+                style = MaterialTheme.typography.titleSmall,
+                color = MaterialTheme.colorScheme.onPrimaryContainer,
+            )
+        }
+    }
+}
+
+@Composable
 private fun PlanOptionButton(
     label: String,
     price: String,
@@ -154,40 +156,24 @@ private fun PlanOptionButton(
     tag: String,
     onClick: () -> Unit,
 ) {
+    val content: @Composable () -> Unit = {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(label, modifier = Modifier.weight(1f))
+            Text(price, style = CoatCrewMonoMetricStyle)
+        }
+    }
+    val mod = Modifier
+        .fillMaxWidth()
+        .heightIn(min = 52.dp)
+        .testTag(tag)
     if (highlighted) {
-        Button(
-            onClick = onClick,
-            modifier = Modifier
-                .fillMaxWidth()
-                .heightIn(min = 52.dp)
-                .testTag(tag),
-        ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(label, modifier = Modifier.weight(1f))
-                Text(price, style = CoatCrewMonoMetricStyle)
-            }
-        }
+        Button(onClick = onClick, modifier = mod) { content() }
     } else {
-        OutlinedButton(
-            onClick = onClick,
-            modifier = Modifier
-                .fillMaxWidth()
-                .heightIn(min = 52.dp)
-                .testTag(tag),
-        ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(label, modifier = Modifier.weight(1f))
-                Text(price, style = CoatCrewMonoMetricStyle)
-            }
-        }
+        OutlinedButton(onClick = onClick, modifier = mod) { content() }
     }
 }
 
@@ -220,35 +206,7 @@ fun AiPrepAssessorSheet(
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
-
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                Button(
-                    onClick = onPickPhoto,
-                    modifier = Modifier
-                        .weight(1f)
-                        .heightIn(min = 48.dp)
-                        .testTag("btn_ai_pick_photo"),
-                ) {
-                    Icon(Icons.Outlined.PhotoLibrary, contentDescription = null)
-                    Spacer(modifier = Modifier.width(6.dp))
-                    Text(stringResource(R.string.ai_pick_photo), maxLines = 1)
-                }
-                OutlinedButton(
-                    onClick = onRunDemoAnalysis,
-                    modifier = Modifier
-                        .weight(1f)
-                        .heightIn(min = 48.dp)
-                        .testTag("btn_ai_demo"),
-                ) {
-                    Icon(Icons.Outlined.AutoAwesome, contentDescription = null)
-                    Spacer(modifier = Modifier.width(6.dp))
-                    Text(stringResource(R.string.ai_analyze_sample), maxLines = 1)
-                }
-            }
-
+            AiActionButtonsRow(onPickPhoto = onPickPhoto, onRunDemoAnalysis = onRunDemoAnalysis)
             if (isLoading) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -260,53 +218,89 @@ fun AiPrepAssessorSheet(
                     Text(stringResource(R.string.ai_analyzing))
                 }
             }
-
             if (assessment != null) {
-                Surface(
-                    shape = MaterialTheme.shapes.medium,
-                    color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f),
-                ) {
-                    Column(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(12.dp),
-                        verticalArrangement = Arrangement.spacedBy(6.dp),
-                    ) {
-                        Text(
-                            text = assessment.summary,
-                            style = MaterialTheme.typography.titleSmall,
-                            modifier = Modifier.testTag("txt_ai_summary"),
-                        )
-                        Text(
-                            text = "${assessment.detectedMode.name} • ${assessment.suggestedSubstrate.name} • " +
-                                "${assessment.suggestedPrepTier.name}",
-                            style = CoatCrewMonoMetricStyle.copy(
-                                fontSize = MaterialTheme.typography.labelMedium.fontSize,
-                            ),
-                        )
-                        Text(
-                            text = assessment.trimDensityLabel,
-                            style = MaterialTheme.typography.bodyMedium,
-                        )
-                        Text(
-                            text = assessment.confidenceNote,
-                            style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
-                }
-                Button(
-                    onClick = onApplyToSurface,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .heightIn(min = 48.dp)
-                        .testTag("btn_ai_apply"),
-                ) {
-                    Text(stringResource(R.string.ai_apply_to_surface))
-                }
+                AiResultCard(assessment = assessment, onApplyToSurface = onApplyToSurface)
             }
             Spacer(modifier = Modifier.height(20.dp))
         }
+    }
+}
+
+@Composable
+private fun AiActionButtonsRow(
+    onPickPhoto: () -> Unit,
+    onRunDemoAnalysis: () -> Unit,
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Button(
+            onClick = onPickPhoto,
+            modifier = Modifier
+                .weight(1f)
+                .heightIn(min = 48.dp)
+                .testTag("btn_ai_pick_photo"),
+        ) {
+            Icon(Icons.Outlined.PhotoLibrary, contentDescription = null)
+            Spacer(modifier = Modifier.width(6.dp))
+            Text(stringResource(R.string.ai_pick_photo), maxLines = 1)
+        }
+        OutlinedButton(
+            onClick = onRunDemoAnalysis,
+            modifier = Modifier
+                .weight(1f)
+                .heightIn(min = 48.dp)
+                .testTag("btn_ai_demo"),
+        ) {
+            Icon(Icons.Outlined.AutoAwesome, contentDescription = null)
+            Spacer(modifier = Modifier.width(6.dp))
+            Text(stringResource(R.string.ai_analyze_sample), maxLines = 1)
+        }
+    }
+}
+
+@Composable
+private fun AiResultCard(
+    assessment: AiPrepAssessment,
+    onApplyToSurface: () -> Unit,
+) {
+    Surface(
+        shape = MaterialTheme.shapes.medium,
+        color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f),
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(12.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            Text(
+                text = assessment.summary,
+                style = MaterialTheme.typography.titleSmall,
+                modifier = Modifier.testTag("txt_ai_summary"),
+            )
+            Text(
+                text = "${assessment.detectedMode.name} • ${assessment.suggestedSubstrate.name} • " +
+                    assessment.suggestedPrepTier.name,
+                style = CoatCrewMonoMetricStyle.copy(fontSize = MaterialTheme.typography.labelMedium.fontSize),
+            )
+            Text(assessment.trimDensityLabel, style = MaterialTheme.typography.bodyMedium)
+            Text(
+                text = assessment.confidenceNote,
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+    }
+    Button(
+        onClick = onApplyToSurface,
+        modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(min = 48.dp)
+            .testTag("btn_ai_apply"),
+    ) {
+        Text(stringResource(R.string.ai_apply_to_surface))
     }
 }
 
@@ -319,10 +313,6 @@ fun CrewTimerSheet(
     onSwitchPhase: () -> Unit,
     onApplyCalibration: () -> Unit,
 ) {
-    val mins = timerState.totalElapsedSeconds / 60
-    val secs = timerState.totalElapsedSeconds % 60
-    val formattedClock = String.format(Locale.US, "%02d:%02d", mins, secs)
-
     ModalBottomSheet(onDismissRequest = onDismiss) {
         Column(
             modifier = Modifier
@@ -341,49 +331,7 @@ fun CrewTimerSheet(
                     modifier = Modifier.testTag("txt_timer_title"),
                 )
             }
-
-            Surface(
-                shape = MaterialTheme.shapes.large,
-                color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.6f),
-            ) {
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(16.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                ) {
-                    Text(
-                        text = if (timerState.phase == TimerPhase.PREP) {
-                            stringResource(R.string.timer_phase_prep)
-                        } else {
-                            stringResource(R.string.timer_phase_spray)
-                        },
-                        style = MaterialTheme.typography.titleSmall,
-                        color = MaterialTheme.colorScheme.primary,
-                    )
-                    Spacer(modifier = Modifier.height(6.dp))
-                    Text(
-                        text = formattedClock,
-                        style = CoatCrewMonoMetricStyle.copy(
-                            fontSize = MaterialTheme.typography.displaySmall.fontSize,
-                            fontWeight = FontWeight.Bold,
-                        ),
-                        modifier = Modifier.testTag("txt_timer_clock"),
-                    )
-                    Spacer(modifier = Modifier.height(6.dp))
-                    Text(
-                        text = String.format(
-                            Locale.US,
-                            stringResource(R.string.timer_calibrated_rate),
-                            timerState.calibratedSqFtPerHour,
-                        ),
-                        style = CoatCrewMonoMetricStyle.copy(
-                            fontSize = MaterialTheme.typography.labelLarge.fontSize,
-                        ),
-                    )
-                }
-            }
-
+            TimerReadoutCard(timerState = timerState)
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -396,7 +344,7 @@ fun CrewTimerSheet(
                         .testTag("btn_timer_toggle"),
                 ) {
                     Text(
-                        text = if (timerState.isRunning) {
+                        if (timerState.isRunning) {
                             stringResource(R.string.timer_pause)
                         } else {
                             stringResource(R.string.timer_start)
@@ -413,7 +361,6 @@ fun CrewTimerSheet(
                     Text(stringResource(R.string.timer_switch_phase))
                 }
             }
-
             Button(
                 onClick = onApplyCalibration,
                 modifier = Modifier
@@ -423,8 +370,56 @@ fun CrewTimerSheet(
             ) {
                 Text(stringResource(R.string.timer_apply_calibration))
             }
-
             Spacer(modifier = Modifier.height(20.dp))
+        }
+    }
+}
+
+@Composable
+private fun TimerReadoutCard(timerState: JobTimerState) {
+    val mins = timerState.totalElapsedSeconds / 60
+    val secs = timerState.totalElapsedSeconds % 60
+    val formattedClock = String.format(Locale.US, "%02d:%02d", mins, secs)
+
+    Surface(
+        shape = MaterialTheme.shapes.large,
+        color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.6f),
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(16.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            Text(
+                text = if (timerState.phase == TimerPhase.PREP) {
+                    stringResource(R.string.timer_phase_prep)
+                } else {
+                    stringResource(R.string.timer_phase_spray)
+                },
+                style = MaterialTheme.typography.titleSmall,
+                color = MaterialTheme.colorScheme.primary,
+            )
+            Spacer(modifier = Modifier.height(6.dp))
+            Text(
+                text = formattedClock,
+                style = CoatCrewMonoMetricStyle.copy(
+                    fontSize = MaterialTheme.typography.displaySmall.fontSize,
+                    fontWeight = FontWeight.Bold,
+                ),
+                modifier = Modifier.testTag("txt_timer_clock"),
+            )
+            Spacer(modifier = Modifier.height(6.dp))
+            Text(
+                text = String.format(
+                    Locale.US,
+                    stringResource(R.string.timer_calibrated_rate),
+                    timerState.calibratedSqFtPerHour,
+                ),
+                style = CoatCrewMonoMetricStyle.copy(
+                    fontSize = MaterialTheme.typography.labelLarge.fontSize,
+                ),
+            )
         }
     }
 }
@@ -466,7 +461,6 @@ fun SavedBidsSheet(
                     Text(stringResource(R.string.action_new_bid))
                 }
             }
-
             if (savedBids.isEmpty()) {
                 Text(
                     text = stringResource(R.string.saved_bids_empty),
@@ -476,48 +470,57 @@ fun SavedBidsSheet(
                 )
             } else {
                 savedBids.forEach { saved ->
-                    val calc = PaintTakeoffEngine.calculateBid(saved)
-                    Surface(
-                        shape = MaterialTheme.shapes.medium,
-                        color = MaterialTheme.colorScheme.surface,
-                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.5f)),
-                        onClick = { onLoadBid(saved) },
-                    ) {
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(12.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            Column(modifier = Modifier.weight(1f)) {
-                                Text(saved.projectName, style = MaterialTheme.typography.titleSmall)
-                                Text(
-                                    text = "${saved.clientName} • ${saved.surfaces.size} surfaces",
-                                    style = MaterialTheme.typography.bodyMedium,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                )
-                            }
-                            Text(
-                                text = String.format(Locale.US, "$%.0f", calc.clientBidTotal),
-                                style = CoatCrewMonoMetricStyle,
-                                color = MaterialTheme.colorScheme.primary,
-                            )
-                            IconButton(
-                                onClick = { onRequestDeleteBid(saved) },
-                                modifier = Modifier.heightIn(min = 48.dp),
-                            ) {
-                                Icon(
-                                    Icons.Outlined.DeleteOutline,
-                                    contentDescription = stringResource(R.string.action_delete),
-                                    tint = MaterialTheme.colorScheme.error,
-                                )
-                            }
-                        }
-                    }
+                    SavedBidRow(
+                        saved = saved,
+                        onLoadBid = { onLoadBid(saved) },
+                        onDeleteBid = { onRequestDeleteBid(saved) },
+                    )
                 }
             }
-
             Spacer(modifier = Modifier.height(20.dp))
+        }
+    }
+}
+
+@Composable
+private fun SavedBidRow(
+    saved: PaintBid,
+    onLoadBid: () -> Unit,
+    onDeleteBid: () -> Unit,
+) {
+    val calc = PaintTakeoffEngine.calculateBid(saved)
+    Surface(
+        shape = MaterialTheme.shapes.medium,
+        color = MaterialTheme.colorScheme.surface,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.5f)),
+        onClick = onLoadBid,
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Column(modifier = Modifier.weight(1f)) {
+                Text(saved.projectName, style = MaterialTheme.typography.titleSmall)
+                Text(
+                    text = "${saved.clientName} • ${saved.surfaces.size} surfaces",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            Text(
+                text = String.format(Locale.US, "$%.0f", calc.clientBidTotal),
+                style = CoatCrewMonoMetricStyle,
+                color = MaterialTheme.colorScheme.primary,
+            )
+            IconButton(onClick = onDeleteBid, modifier = Modifier.heightIn(min = 48.dp)) {
+                Icon(
+                    Icons.Outlined.DeleteOutline,
+                    contentDescription = stringResource(R.string.action_delete),
+                    tint = MaterialTheme.colorScheme.error,
+                )
+            }
         }
     }
 }
@@ -549,7 +552,6 @@ fun SettingsSyncSheet(
                 style = MaterialTheme.typography.headlineSmall,
                 modifier = Modifier.testTag("txt_settings_title"),
             )
-
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
@@ -566,102 +568,118 @@ fun SettingsSyncSheet(
                     modifier = Modifier.testTag("switch_dynamic_color"),
                 )
             }
-
-            Surface(
-                shape = MaterialTheme.shapes.medium,
-                color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
-            ) {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(12.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text(
-                            text = stringResource(R.string.settings_pro_preview),
-                            style = MaterialTheme.typography.titleSmall,
-                        )
-                        Text(
-                            text = stringResource(R.string.settings_pro_preview_desc),
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
-                    Switch(
-                        checked = userSettings.proPreviewOverride,
-                        onCheckedChange = onToggleProPreview,
-                        modifier = Modifier.testTag("switch_pro_preview"),
-                    )
-                }
-            }
-
-            Surface(
-                shape = MaterialTheme.shapes.medium,
-                color = MaterialTheme.colorScheme.surface,
-                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.5f)),
-            ) {
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(12.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Icon(Icons.Outlined.CloudSync, contentDescription = null)
-                        Spacer(modifier = Modifier.width(8.dp))
-                        Text(
-                            text = stringResource(R.string.settings_cloud_sync),
-                            style = MaterialTheme.typography.titleSmall,
-                        )
-                    }
-                    if (syncState.signedInUid != null) {
-                        Text(
-                            text = stringResource(
-                                R.string.settings_signed_in_as,
-                                syncState.signedInEmail ?: syncState.signedInUid,
-                            ),
-                            style = MaterialTheme.typography.bodyMedium,
-                        )
-                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            Button(
-                                onClick = onSyncNow,
-                                enabled = isProActive && !syncState.isSyncing,
-                                modifier = Modifier
-                                    .weight(1f)
-                                    .heightIn(min = 48.dp)
-                                    .testTag("btn_sync_now"),
-                            ) {
-                                Text(stringResource(R.string.settings_sync_now))
-                            }
-                            OutlinedButton(
-                                onClick = onSignOut,
-                                modifier = Modifier.heightIn(min = 48.dp),
-                            ) {
-                                Text(stringResource(R.string.settings_sign_out))
-                            }
-                        }
-                    } else {
-                        Text(
-                            text = stringResource(R.string.settings_offline_mode),
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                        OutlinedButton(
-                            onClick = onSignInGoogle,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .heightIn(min = 48.dp)
-                                .testTag("btn_google_signin"),
-                        ) {
-                            Text(stringResource(R.string.settings_sign_in_google))
-                        }
-                    }
-                }
-            }
-
+            ProPreviewCard(
+                enabled = userSettings.proPreviewOverride,
+                onToggle = onToggleProPreview,
+            )
+            CloudSyncCard(
+                syncState = syncState,
+                isProActive = isProActive,
+                onSignInGoogle = onSignInGoogle,
+                onSyncNow = onSyncNow,
+                onSignOut = onSignOut,
+            )
             Spacer(modifier = Modifier.height(20.dp))
+        }
+    }
+}
+
+@Composable
+private fun ProPreviewCard(
+    enabled: Boolean,
+    onToggle: (Boolean) -> Unit,
+) {
+    Surface(
+        shape = MaterialTheme.shapes.medium,
+        color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(12.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Column(modifier = Modifier.weight(1f)) {
+                Text(stringResource(R.string.settings_pro_preview), style = MaterialTheme.typography.titleSmall)
+                Text(
+                    text = stringResource(R.string.settings_pro_preview_desc),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            Switch(
+                checked = enabled,
+                onCheckedChange = onToggle,
+                modifier = Modifier.testTag("switch_pro_preview"),
+            )
+        }
+    }
+}
+
+@Composable
+private fun CloudSyncCard(
+    syncState: SyncAccountState,
+    isProActive: Boolean,
+    onSignInGoogle: () -> Unit,
+    onSyncNow: () -> Unit,
+    onSignOut: () -> Unit,
+) {
+    Surface(
+        shape = MaterialTheme.shapes.medium,
+        color = MaterialTheme.colorScheme.surface,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.5f)),
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(12.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Icon(Icons.Outlined.CloudSync, contentDescription = null)
+                Spacer(modifier = Modifier.width(8.dp))
+                Text(stringResource(R.string.settings_cloud_sync), style = MaterialTheme.typography.titleSmall)
+            }
+            if (syncState.signedInUid != null) {
+                Text(
+                    text = stringResource(
+                        R.string.settings_signed_in_as,
+                        syncState.signedInEmail ?: syncState.signedInUid,
+                    ),
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Button(
+                        onClick = onSyncNow,
+                        enabled = isProActive && !syncState.isSyncing,
+                        modifier = Modifier
+                            .weight(1f)
+                            .heightIn(min = 48.dp)
+                            .testTag("btn_sync_now"),
+                    ) {
+                        Text(stringResource(R.string.settings_sync_now))
+                    }
+                    OutlinedButton(onClick = onSignOut, modifier = Modifier.heightIn(min = 48.dp)) {
+                        Text(stringResource(R.string.settings_sign_out))
+                    }
+                }
+            } else {
+                Text(
+                    text = stringResource(R.string.settings_offline_mode),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                OutlinedButton(
+                    onClick = onSignInGoogle,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .heightIn(min = 48.dp)
+                        .testTag("btn_google_signin"),
+                ) {
+                    Text(stringResource(R.string.settings_sign_in_google))
+                }
+            }
         }
     }
 }
