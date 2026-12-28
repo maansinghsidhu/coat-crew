@@ -61,7 +61,8 @@ object PaintCatalog {
     )
 
     fun presetById(id: String, customPresets: List<PaintSkuPreset> = emptyList()): PaintSkuPreset {
-        return (defaultPresets + customPresets).firstOrNull { it.id == id } ?: defaultPresets.first()
+        val allPresets = defaultPresets + customPresets
+        return allPresets.firstOrNull { it.id == id } ?: defaultPresets.first()
     }
 }
 

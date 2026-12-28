@@ -139,12 +139,12 @@ spotless {
     lineEndings = LineEnding.UNIX
     kotlin {
         target("src/**/*.kt")
-        ktlint("1.5.0").editorConfigOverride(
+        ktlint("1.4.1").editorConfigOverride(
             mapOf(
                 "ktlint_function_naming_ignore_when_annotated_with" to "Composable",
                 "ktlint_standard_function-signature" to "disabled",
                 "ktlint_standard_multiline-expression-wrapping" to "disabled",
-                "max_line_length" to "120",
+                "ktlint_standard_max-line-length" to "disabled",
             ),
         )
         trimTrailingWhitespace()
@@ -152,7 +152,7 @@ spotless {
     }
     kotlinGradle {
         target("*.kts")
-        ktlint("1.5.0")
+        ktlint("1.4.1")
         trimTrailingWhitespace()
         endWithNewline()
     }
