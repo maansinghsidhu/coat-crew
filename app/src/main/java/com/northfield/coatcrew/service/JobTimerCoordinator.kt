@@ -1,13 +1,18 @@
 package com.northfield.coatcrew.service
 
+import android.Manifest
+import android.annotation.SuppressLint
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
+import android.os.Build
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
+import androidx.core.content.ContextCompat
 import com.northfield.coatcrew.MainActivity
 import com.northfield.coatcrew.R
 import com.northfield.coatcrew.domain.model.JobTimerState
@@ -107,9 +112,17 @@ class JobTimerCoordinator(private val context: Context) {
         _timerState.update { it.copy(areaCoveredSqFt = areaSqFt.coerceIn(20.0, 20000.0)) }
     }
 
+    // Zero-permission policy: avoid POST_NOTIFICATIONS runtime prompt; post only if permitted/enabled.
+    @SuppressLint("MissingPermission", "NotificationPermission")
     private fun postOngoingNotification() {
         val manager = NotificationManagerCompat.from(appContext)
-        if (!manager.areNotificationsEnabled()) return
+        val hasPerm =
+            Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
+                ContextCompat.checkSelfPermission(
+                    appContext,
+                    Manifest.permission.POST_NOTIFICATIONS,
+                ) == PackageManager.PERMISSION_GRANTED
+        if (!hasPerm || !manager.areNotificationsEnabled()) return
 
         val state = _timerState.value
         val phaseLabel = if (state.phase == TimerPhase.PREP) {
@@ -177,8 +190,10 @@ class JobTimerCoordinator(private val context: Context) {
             .addAction(0, appContext.getString(R.string.timer_switch_phase), switchPending)
             .build()
 
-        runCatching {
+        try {
             manager.notify(NOTIFICATION_ID, notification)
+        } catch (_: SecurityException) {
+            // Ignored when system notification permission is revoked
         }
     }
 
