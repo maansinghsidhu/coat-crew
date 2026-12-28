@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CoatCrew</string>
+    <string name="app_tagline">स्टूडियो पेंट बिड एवं टेकऑफ़</string>
+    <string name="widget_name">CoatCrew सक्रिय बोली</string>
+    <string name="widget_description">सक्रिय पेंटिंग बोली गैलन, क्रू घंटे और कुल उद्धरण दिखाता है।</string>
+
+    <string name="shortcut_new_interior_short">नया कमरा</string>
+    <string name="shortcut_new_interior_long">आंतरिक कमरा जोड़ें</string>
+    <string name="shortcut_new_exterior_short">नया बाहरी</string>
+    <string name="shortcut_new_exterior_long">बाहरी फ़ेसैड जोड़ें</string>
+    <string name="shortcut_crew_timer_short">क्रू टाइमर</string>
+    <string name="shortcut_crew_timer_long">क्रू जॉब टाइमर खोलें</string>
+
+    <string name="action_add_surface">सतह जोड़ें</string>
+    <string name="action_add_interior">आंतरिक कमरा</string>
+    <string name="action_add_exterior">बाहरी फ़ेसैड</string>
+    <string name="action_remove_surface">सतह हटाएं</string>
+    <string name="action_bid_sheet">बोली शीट</string>
+    <string name="action_saved_bids">सहेजी गई बोलियां</string>
+    <string name="action_settings">सेटिंग्स</string>
+    <string name="action_upgrade_pro">प्रो में अपग्रेड करें</string>
+    <string name="action_pro_active">प्रो सक्रिय</string>
+    <string name="action_ai_assess">AI फोटो आकलन</string>
+    <string name="action_export_csv">टिंट CSV निर्यात करें</string>
+    <string name="action_share_quote">टेक्स्ट उद्धरण साझा करें</string>
+    <string name="action_export_pdf">क्लाइंट PDF प्रस्ताव</string>
+    <string name="action_save_bid">बोली सहेजें</string>
+    <string name="action_new_bid">नई बोली</string>
+    <string name="action_close">बंद करें</string>
+    <string name="action_retry">पुनः प्रयास करें</string>
+    <string name="action_cancel">रद्द करें</string>
+    <string name="action_confirm">पुष्टि करें</string>
+    <string name="action_delete">हटाएं</string>
+
+    <string name="mode_interior">आंतरिक कमरा</string>
+    <string name="mode_exterior">बाहरी फ़ेसैड</string>
+
+    <string name="zone_wall_north">उत्तरी दीवार</string>
+    <string name="zone_wall_east">पूर्वी दीवार</string>
+    <string name="zone_wall_south">दक्षिणी दीवार</string>
+    <string name="zone_wall_west">पश्चिमी दीवार</string>
+    <string name="zone_ceiling">छत</string>
+    <string name="zone_doors">दरवाजे</string>
+    <string name="zone_windows">खिड़कियां</string>
+    <string name="zone_baseboard">बेसबोर्ड</string>
+    <string name="zone_siding">साइडिंग फ़ील्ड</string>
+    <string name="zone_fascia">फ़ेशिया एवं ट्रिम</string>
+    <string name="canvas_tap_hint">कोट बदलने के लिए किसी भी दीवार, छत, दरवाजे, या ट्रिम ज़ोन पर टैप करें</string>
+    <string name="canvas_coats_short" formatted="false">%1$dC</string>
+
+    <string name="label_project_name">प्रोजेक्ट का नाम</string>
+    <string name="label_client_name">क्लाइंट का नाम</string>
+    <string name="label_surface_name">सतह / कमरे का नाम</string>
+    <string name="label_length_ft">लंबाई (फीट)</string>
+    <string name="label_width_ft">चौड़ाई (फीट)</string>
+    <string name="label_height_ft">ऊंचाई (फीट)</string>
+    <string name="label_gable_ft">गेबल पीक (फीट)</string>
+    <string name="label_doors">दरवाजे</string>
+    <string name="label_windows">खिड़कियां</string>
+    <string name="label_substrate">सब्सट्रेट एवं पोरसिटी</string>
+    <string name="label_application">आवेदन विधि</string>
+    <string name="label_prep_tier">तैयारी स्तर</string>
+    <string name="label_sheen">फिनिश शीन</string>
+    <string name="label_primer_coat">प्राइमर कोट शामिल करें</string>
+    <string name="label_sku_preset">पेंट उत्पाद प्रीसेट</string>
+
+    <string name="substrate_drywall_primed">प्राइमेड ड्राईवॉल (1.00x)</string>
+    <string name="substrate_drywall_raw">कच्चा ड्राईवॉल (1.22x)</string>
+    <string name="substrate_textured_plaster">टेक्सचर प्लास्टर (1.18x)</string>
+    <string name="substrate_raw_wood">कच्ची लकड़ी (1.28x)</string>
+    <string name="substrate_clapboard">क्लैपबोर्ड साइडिंग (1.15x)</string>
+    <string name="substrate_stucco">स्टucco (1.40x)</string>
+    <string name="substrate_brick">ईंट एवं गारा (1.48x)</string>
+
+    <string name="app_method_brush_roll" formatted="false">ब्रश एवं रोल (+5%)</string>
+    <string name="app_method_airless_spray" formatted="false">एयरलेस स्प्रे (+18%)</string>
+
+    <string name="prep_light_sand">हल्की घिसाई</string>
+    <string name="prep_scrape_caulk">खुरचें एवं कॉल्क करें</string>
+    <string name="prep_full_prime">पूर्ण प्राइमर एवं स्किम</string>
+
+    <string name="sheen_flat">फ्लैट</string>
+    <string name="sheen_matte">मैट</string>
+    <string name="sheen_eggshell">एगशेल</string>
+    <string name="sheen_satin">साटन</string>
+    <string name="sheen_semi_gloss">सेमी-ग्लॉस</string>
+
+    <string name="metric_primer_gal">प्राइमर गैलन</string>
+    <string name="metric_finish_gal">फिनिश गैलन</string>
+    <string name="metric_crew_hours">क्रू घंटे</string>
+    <string name="metric_bid_total">क्लाइंट बोली</string>
+    <string name="metric_net_sqft">शुद्ध क्षेत्रफल</string>
+    <string name="metric_pails_format">%1$d×5gal + %2$d×1gal</string>
+    <string name="metric_gal_format">%.1f gal</string>
+    <string name="metric_hours_format">%.1f hr</string>
+    <string name="metric_sqft_format">%.0f sq ft</string>
+
+    <string name="dock_title">लाइव बिड डॉक</string>
+    <string name="dock_tap_expand">बोली शीट, PDF और CSV के लिए टैप करें</string>
+
+    <string name="bid_sheet_title">बोली विवरण एवं मार्जिन शीट</string>
+    <string name="bid_pricing_section">क्रू दर एवं मार्जिन नियंत्रण</string>
+    <string name="bid_hourly_rate">प्रति घंटा दर ($/hr)</string>
+    <string name="bid_overhead_pct" formatted="false">ओवरहेड (%)</string>
+    <string name="bid_margin_pct" formatted="false">सकल मार्जिन (%)</string>
+    <string name="bid_material_cost">सामग्री</string>
+    <string name="bid_labor_cost">क्रू श्रम</string>
+    <string name="bid_overhead_cost">ओवरहेड</string>
+    <string name="bid_profit_amount">शुद्ध लाभ</string>
+    <string name="bid_sheen_schedule">कमरे-दर-कमरे शीन अनुसूची</string>
+
+    <string name="timer_title">क्रू जॉब टाइमर एवं कैलिब्रेटर</string>
+    <string name="timer_phase_prep">तैयारी चरण</string>
+    <string name="timer_phase_spray">कोट एवं स्प्रे चरण</string>
+    <string name="timer_start">टाइमर शुरू करें</string>
+    <string name="timer_pause">टाइमर रोकें</string>
+    <string name="timer_switch_phase">चरण बदलें</string>
+    <string name="timer_apply_calibration">बोली पर दर लागू करें</string>
+    <string name="timer_calibrated_rate">कैलिब्रेटेड दर: %.0f sq ft/hr</string>
+    <string name="timer_notification_channel">क्रू जॉब टाइमर</string>
+    <string name="timer_notification_channel_desc">तैयारी और स्प्रे कैलिब्रेशन के लिए लॉकस्क्रीन जॉब-टाइमर नियंत्रण।</string>
+
+    <string name="ai_title">AI कमरा एवं साइडिंग तैयारी मूल्यांकनकर्ता</string>
+    <string name="ai_subtitle">ट्रिम घनत्व, वॉल्टेड छत और तैयारी की गंभीरता का पता लगाने के लिए कमरा या बाहरी फोटो चुनें।</string>
+    <string name="ai_pick_photo">कमरा / फ़ेसैड फोटो चुनें</string>
+    <string name="ai_analyze_sample">डेमो फ़ेसैड विश्लेषण चलाएं</string>
+    <string name="ai_apply_to_surface">सतह पर AI टेकऑफ़ लागू करें</string>
+    <string name="ai_analyzing">सतह की तैयारी और खुले स्थानों का विश्लेषण हो रहा है…</string>
+
+    <string name="paywall_title">CoatCrew प्रो स्टूडियो</string>
+    <string name="paywall_subtitle">AI फोटो टेकऑफ़, ब्रांडेड क्लाइंट PDF प्रस्ताव, मल्टी-डिफ़ाइस क्लाउड सिंक और कस्टम पेंट SKU अनलॉक करें।</string>
+    <string name="paywall_plan_monthly">मासिक प्रो — $4.99/mo</string>
+    <string name="paywall_plan_yearly">वार्षिक प्रो — $34.99/yr (सर्वश्रेष्ठ मूल्य)</string>
+    <string name="paywall_plan_lifetime">आजीवन अनलॉक — $59.99</string>
+    <string name="paywall_restore">खरीदारी पुनर्स्थापित करें</string>
+    <string name="paywall_pro_badge">PRO</string>
+
+    <string name="settings_title">सेटिंग्स, क्लाउड सिंक एवं डायग्नोस्टिक्स</string>
+    <string name="settings_dynamic_color">मटेरियल यू डायनेमिक कलर</string>
+    <string name="settings_pro_preview">डिबग/टेस्ट प्रो पूर्वावलोकन</string>
+    <string name="settings_pro_preview_desc">प्ले बिलिंग से पहले ऑफ़लाइन प्रो PDF प्रस्ताव, AI टेकऑफ़ और SKU प्रीसेट का परीक्षण करें।</string>
+    <string name="settings_cloud_sync">मल्टी-डिफ़ाइस क्लाउड सिंक</string>
+    <string name="settings_sign_in_google">Google से साइन इन करें</string>
+    <string name="settings_sign_out">साइन आउट करें</string>
+    <string name="settings_sync_now">बोलियां अभी सिंक करें</string>
+    <string name="settings_signed_in_as">%1$s के रूप में साइन इन हैं</string>
+    <string name="settings_offline_mode">स्थानीय ऑफ़लाइन मोड (लॉगिन आवश्यक नहीं)</string>
+
+    <string name="saved_bids_title">सहेजी गई बोलियां एवं मार्जिन एनालिटिक्स</string>
+    <string name="saved_bids_empty">अभी तक कोई सहेजी गई बोली नहीं है। जॉब मार्जिन ट्रैक करने के लिए अपना सक्रिय टेकऑफ़ सहेजें।</string>
+    <string name="confirm_delete_title">सहेजी गई बोली हटाएं?</string>
+    <string name="confirm_delete_body">स्थानीय स्टोरेज से \"%1$s\" को स्थायी रूप से हटाएं?</string>
+
+    <string name="msg_bid_saved">बोली स्थानीय रूप से सहेजी गई</string>
+    <string name="msg_csv_ready">टिंट-सूची CSV साझा करने के लिए तैयार</string>
+    <string name="msg_pdf_ready">क्लाइंट PDF प्रस्ताव तैयार किया गया</string>
+    <string name="msg_sync_complete">क्लाउड सिंक पूर्ण</string>
+    <string name="msg_sync_local_fallback">ऑफ़लाइन पूर्वावलोकन: स्थानीय रूप से सहेजा गया</string>
+    <string name="msg_billing_pending">Google Play में खरीदारी की पुष्टि लंबित है</string>
+    <string name="msg_billing_unavailable">इस डिवाइस पर Google Play बिलिंग अनुपलब्ध है</string>
+</resources>

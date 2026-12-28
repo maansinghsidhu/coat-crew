@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CoatCrew</string>
+    <string name="app_tagline">塗装積算・見積もりスタジオ</string>
+    <string name="widget_name">CoatCrew アクティブ見積り</string>
+    <string name="widget_description">塗装見積りの必要塗料カン数、作業時間、合計金額を表示します。</string>
+
+    <string name="shortcut_new_interior_short">新しい部屋</string>
+    <string name="shortcut_new_interior_long">内装ルームを追加</string>
+    <string name="shortcut_new_exterior_short">新しい外壁</string>
+    <string name="shortcut_new_exterior_long">外壁ファサードを追加</string>
+    <string name="shortcut_crew_timer_short">作業タイマー</string>
+    <string name="shortcut_crew_timer_long">クルー作業タイマーを開く</string>
+
+    <string name="action_add_surface">表面を追加</string>
+    <string name="action_add_interior">内装ルーム</string>
+    <string name="action_add_exterior">外壁ファサード</string>
+    <string name="action_remove_surface">表面を削除</string>
+    <string name="action_bid_sheet">見積書</string>
+    <string name="action_saved_bids">保存済み見積り</string>
+    <string name="action_settings">設定</string>
+    <string name="action_upgrade_pro">Proにアップグレード</string>
+    <string name="action_pro_active">Pro有効</string>
+    <string name="action_ai_assess">AI写真診断</string>
+    <string name="action_export_csv">調色CSV出力</string>
+    <string name="action_share_quote">見積りを共有</string>
+    <string name="action_export_pdf">顧客用PDF提案書</string>
+    <string name="action_save_bid">見積りを保存</string>
+    <string name="action_new_bid">新規見積り</string>
+    <string name="action_close">閉じる</string>
+    <string name="action_retry">再試行</string>
+    <string name="action_cancel">キャンセル</string>
+    <string name="action_confirm">確認</string>
+    <string name="action_delete">削除</string>
+
+    <string name="mode_interior">内装ルーム</string>
+    <string name="mode_exterior">外壁ファサード</string>
+
+    <string name="zone_wall_north">北面</string>
+    <string name="zone_wall_east">東面</string>
+    <string name="zone_wall_south">南面</string>
+    <string name="zone_wall_west">西面</string>
+    <string name="zone_ceiling">天井</string>
+    <string name="zone_doors">ドア</string>
+    <string name="zone_windows">窓</string>
+    <string name="zone_baseboard">幅木</string>
+    <string name="zone_siding">サイディング壁</string>
+    <string name="zone_fascia">破風板・トリム</string>
+    <string name="canvas_tap_hint">壁、天井、ドア、トリムをタップして塗装回数を切り替え</string>
+    <string name="canvas_coats_short" formatted="false">%1$d回</string>
+
+    <string name="label_project_name">プロジェクト名</string>
+    <string name="label_client_name">クライアント名</string>
+    <string name="label_surface_name">表面 / ルーム名</string>
+    <string name="label_length_ft">長さ (ft)</string>
+    <string name="label_width_ft">幅 (ft)</string>
+    <string name="label_height_ft">高さ (ft)</string>
+    <string name="label_gable_ft">切妻の高さ (ft)</string>
+    <string name="label_doors">ドア数</string>
+    <string name="label_windows">窓数</string>
+    <string name="label_substrate">下地・多孔性</string>
+    <string name="label_application">塗装方法</string>
+    <string name="label_prep_tier">下地処理レベル</string>
+    <string name="label_sheen">ツヤ (光沢)</string>
+    <string name="label_primer_coat">プライマー (下塗り) を含める</string>
+    <string name="label_sku_preset">塗料製品プリセット</string>
+
+    <string name="substrate_drywall_primed">下塗り済み石膏ボード (1.00x)</string>
+    <string name="substrate_drywall_raw">素地石膏ボード (1.22x)</string>
+    <string name="substrate_textured_plaster">テクスチャ漆喰 (1.18x)</string>
+    <string name="substrate_raw_wood">無垢材 (1.28x)</string>
+    <string name="substrate_clapboard">下見板サイディング (1.15x)</string>
+    <string name="substrate_stucco">スタッコ (1.40x)</string>
+    <string name="substrate_brick">レンガ・モルタル (1.48x)</string>
+
+    <string name="app_method_brush_roll" formatted="false">刷毛・ローラー (+5%)</string>
+    <string name="app_method_airless_spray" formatted="false">エアレススプレー (+18%)</string>
+
+    <string name="prep_light_sand">軽度サンディング</string>
+    <string name="prep_scrape_caulk">ケレン・コーキング</string>
+    <string name="prep_full_prime">全面下塗り・パテ埋め</string>
+
+    <string name="sheen_flat">フラット (艶消し)</string>
+    <string name="sheen_matte">マット</string>
+    <string name="sheen_eggshell">エッグシェル (卵殻)</string>
+    <string name="sheen_satin">サテン</string>
+    <string name="sheen_semi_gloss">セミグロス (半艶)</string>
+
+    <string name="metric_primer_gal">下塗り(gal)</string>
+    <string name="metric_finish_gal">上塗り(gal)</string>
+    <string name="metric_crew_hours">作業時間</string>
+    <string name="metric_bid_total">見積金額</string>
+    <string name="metric_net_sqft">純面積</string>
+    <string name="metric_pails_format">%1$d×5gal + %2$d×1gal</string>
+    <string name="metric_gal_format">%.1f gal</string>
+    <string name="metric_hours_format">%.1f 時間</string>
+    <string name="metric_sqft_format">%.0f sq ft</string>
+
+    <string name="dock_title">ライブ見積ドック</string>
+    <string name="dock_tap_expand">タップして見積書・PDF・CSVを表示</string>
+
+    <string name="bid_sheet_title">見積内訳・利益率シート</string>
+    <string name="bid_pricing_section">作業単価・利益率コントロール</string>
+    <string name="bid_hourly_rate">時間単価 ($/hr)</string>
+    <string name="bid_overhead_pct" formatted="false">諸経費 (%)</string>
+    <string name="bid_margin_pct" formatted="false">粗利益率 (%)</string>
+    <string name="bid_material_cost">材料費</string>
+    <string name="bid_labor_cost">人件費</string>
+    <string name="bid_overhead_cost">諸経費</string>
+    <string name="bid_profit_amount">純利益</string>
+    <string name="bid_sheen_schedule">部屋別ツヤスケジュール</string>
+
+    <string name="timer_title">クルー作業タイマー・校正</string>
+    <string name="timer_phase_prep">下地処理フェーズ</string>
+    <string name="timer_phase_spray">塗装・スプレーフェーズ</string>
+    <string name="timer_start">タイマー開始</string>
+    <string name="timer_pause">タイマー一時停止</string>
+    <string name="timer_switch_phase">フェーズ切替</string>
+    <string name="timer_apply_calibration">単価を見積りに適用</string>
+    <string name="timer_calibrated_rate">校正済み速度: %.0f sq ft/hr</string>
+    <string name="timer_notification_channel">クルー作業タイマー</string>
+    <string name="timer_notification_channel_desc">下地処理およびスプレー校正用のロック画面タイマーコントロール。</string>
+
+    <string name="ai_title">AI ルーム・外壁下地診断</string>
+    <string name="ai_subtitle">部屋や外観の写真を選択して、トリムの密度、吹き抜け天井、下地処理の度合いを検出します。</string>
+    <string name="ai_pick_photo">部屋・ファサードの写真を選択</string>
+    <string name="ai_analyze_sample">デモ外観分析を実行</string>
+    <string name="ai_apply_to_surface">AI積算を表面に適用</string>
+    <string name="ai_analyzing">下地処理と開口部を分析中…</string>
+
+    <string name="paywall_title">CoatCrew Pro スタジオ</string>
+    <string name="paywall_subtitle">AI写真積算、ブランド付クライアント用PDF提案書、マルチデバイスクラウド同期、カスタム塗料SKUを解放。</string>
+    <string name="paywall_plan_monthly">月額 Pro — $4.99/月</string>
+    <string name="paywall_plan_yearly">年間 Pro — $34.99/年 (最得)</string>
+    <string name="paywall_plan_lifetime">永続ライセンス — $59.99</string>
+    <string name="paywall_restore">購入を復元</string>
+    <string name="paywall_pro_badge">PRO</string>
+
+    <string name="settings_title">設定・クラウド同期・診断</string>
+    <string name="settings_dynamic_color">Material You ダイナミックカラー</string>
+    <string name="settings_pro_preview">Pro プレビューのデバッグ/テスト</string>
+    <string name="settings_pro_preview_desc">Play課金前に、オフラインでProのPDF提案書、AI積算、SKUプリセットをテスト。</string>
+    <string name="settings_cloud_sync">マルチデバイス クラウド同期</string>
+    <string name="settings_sign_in_google">Googleでサインイン</string>
+    <string name="settings_sign_out">サインアウト</string>
+    <string name="settings_sync_now">今すぐ見積りを同期</string>
+    <string name="settings_signed_in_as">%1$s としてサインイン中</string>
+    <string name="settings_offline_mode">ローカルオフラインモード (ログイン不要)</string>
+
+    <string name="saved_bids_title">保存済み見積り・利益率分析</string>
+    <string name="saved_bids_empty">保存された見積りはまだありません。アクティブな積算を保存して工事利益率を追跡しましょう。</string>
+    <string name="confirm_delete_title">保存済み見積りを削除しますか？</string>
+    <string name="confirm_delete_body">\"%1$s\" をローカルストレージから完全に削除しますか？</string>
+
+    <string name="msg_bid_saved">見積りをローカルに保存しました</string>
+    <string name="msg_csv_ready">調色リストCSVの準備ができました</string>
+    <string name="msg_pdf_ready">顧客用PDF提案書を生成しました</string>
+    <string name="msg_sync_complete">クラウド同期が完了しました</string>
+    <string name="msg_sync_local_fallback">オフラインプレビュー: ローカルに保存済み</string>
+    <string name="msg_billing_pending">Google Playでの購入確認待ちです</string>
+    <string name="msg_billing_unavailable">このデバイスでは Google Play 課金を利用できません</string>
+</resources>

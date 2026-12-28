@@ -1,0 +1,6 @@
+v1.0.0 Erstveröffentlichung:
+• Raumkarten-Karussell & Live-Angebotsdock
+• Interaktive Wandoberfläche mit Eimerfüllständen
+• Untergrundporosität, Schicht-Verbrauch & Sprühverlust-Physik
+• Crew-Job-Timer & Glance-Widget für den Startbildschirm
+• Pro-PDF-Angebote, KI-Foto-Vorbereitungsprüfung & optionaler Google Cloud-Sync

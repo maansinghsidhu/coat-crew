@@ -1,0 +1,6 @@
+v1.0.0 İlk Sürüm:
+• Özgün Oda-Güvertesi Kaydırma Karuseli ve canlı Teklif Paneli
+• 1 gal/5 gal kova göstergeleriyle Etkileşimli Duvar Açılım ve Katman Tuvali
+• İç ve dış alt katman gözenekliliği, 1. ve 2. kat yayılma oranları ve sprey ziyan fiziği
+• Hazırlık ve Sprey Ekip İş Zamanlayıcısı ile Jetpack Glance Teklif Widget'ı
+• Pro PDF teklifleri, Yapay Zeka Fotoğraf Hazırlık Değerlendiricisi ve isteğe bağlı Google bulut senkronizasyonu

@@ -1,0 +1,14 @@
+CoatCrew is the offline-first paint estimator app and house painting bid builder designed for residential and commercial painting contractors. Stop guessing material orders with generic single-rate calculators. Build accurate paint takeoffs, primer schedules, crew labor hours, and clean client quotes right at the kitchen table.
+
+CORE FREE FEATURES (100% OFFLINE, ZERO ADS, ZERO LOGIN):
+• Room-Deck Swipe Carousel & Bid Dock: Swipe between interior rooms and exterior facades with live primer gallons, finish gallons, crew hours, and bid total anchored in the bottom dock.
+• Interactive Room Wall-Unfold & Coat Layer Canvas: Tap individual walls, ceilings, doors, window trim, and baseboards to toggle 0–3 coats and primer with live 1-gal and 5-gal bucket fill gauges.
+• Substrate Porosity & Multi-Coat Physics: Models Primed Drywall, Raw Drywall, Textured Plaster, Raw Wood, Clapboard Siding, Stucco, and Brick with separate 1st-coat (350–400 sq ft/gal) vs 2nd/3rd-coat (400–450 sq ft/gal) spread rates.
+• Brush/Roll (+5%) vs Airless Spray (+18%) Waste: Automatically adjusts paint orders and masking labor for spray vs roller crews.
+• Crew Job Timer & Glance Bid Widget: Start/pause Prep vs Spray timers from your notification shade to calibrate real sq-ft/hr rates, plus a home-screen bid widget.
+• Instant Tint-List CSV & Text Quotes: Export paint-store tint sheets and share room summaries offline.
+
+COATCREW PRO (OPTIONAL UPGRADE):
+• AI Photo Prep Assessor (Gemini 2.5 Flash): Pick room or exterior photos via Photo Picker to detect vaulted ceilings, trim density, and prep tier severity.
+• Branded Client PDF Proposals: Generate clean client-ready painting proposals with room-by-room sheen schedules and warranty terms.
+• Multi-Device Cloud Sync & Custom Paint SKUs: Sync bids across devices and unlock Sherwin-Williams & Benjamin Moore spread-rate presets.

@@ -1,0 +1,14 @@
+CoatCrew é o aplicativo de dimensionamento e orçamentos de pintura offline projetado para empreiteiros de pintura residencial e comercial. Pare de adivinhar pedidos de material com calculadoras genéricas. Crie dimensionamentos precisos, cronogramas de primer, horas de mão de obra e cotações limpas para clientes direto na obra.
+
+PRINCIPAIS RECURSOS (100% OFFLINE, SEM ANÚNCIOS, SEM LOGIN):
+• Carrossel de Cômodos e Painel ao Vivo: Deslize entre cômodos internos e fachadas com galões de primer, tinta de acabamento, horas de equipe e total do orçamento no painel inferior.
+• Tela Interativa de Paredes e Demãos: Toque em paredes, tetos, portas e rodapés para alternar 0-3 demãos e primer com indicadores de baldes de 1 e 5 galões.
+• Porosidade do Substrato e Física de Demãos: Modela drywall com primer, drywall bruto, gesso texturizado, madeira bruta, tapume, estuco e tijolo com taxas separadas para 1ª demão vs 2ª/3ª demão.
+• Desperdício de Trincha/Rolo (+5%) vs Pistola Airless (+18%): Ajusta automaticamente pedidos de tinta e mascaramento.
+• Cronômetro de Equipe e Widget: Inicie/pause temporizadores de preparação e pintura em suas notificações para calibrar rendimentos reais em pés quadrados por hora, com widget na tela inicial.
+• CSV de Tintas e Cotações por Texto: Exporte listas de tintas e compartilhe resumos offline.
+
+COATCREW PRO (ATUALIZAÇÃO OPCIONAL):
+• Avaliador IA de Preparação por Foto (Gemini 2.5 Flash): Selecione fotos para detectar tetos abobadados, molduras e nível de preparação.
+• Propostas em PDF para Clientes: Gere orçamentos profissionais com cronogramas de brilho e termos de garantia.
+• Sincronização em Nuvem e SKUs Personalizados: Sincronize orçamentos entre dispositivos e desbloqueie predefinições de marcas líderes.

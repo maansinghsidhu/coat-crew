@@ -1,0 +1,6 @@
+v1.0.0 Primo rilascio:
+• Carosello stanze e Dock preventivo attivo
+• Canvas interattivo pareti con indicatori secchi
+• Porosità substrati, resa mani e fisica spreco spruzzo
+• Timer lavoro squadra e widget Glance per schermata iniziale
+• Proposte PDF Pro, valutatore foto IA e sync cloud opzionale

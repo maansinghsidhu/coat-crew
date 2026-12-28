@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CoatCrew</string>
+    <string name="app_tagline">Presupuestos y Metrados de Pintura</string>
+    <string name="widget_name">Oferta Activa CoatCrew</string>
+    <string name="widget_description">Muestra los galones de pintura activos, horas de cuadrilla y total de cotización.</string>
+
+    <string name="shortcut_new_interior_short">Nueva Estancia</string>
+    <string name="shortcut_new_interior_long">Añadir Estancia Interior</string>
+    <string name="shortcut_new_exterior_short">Nuevo Exterior</string>
+    <string name="shortcut_new_exterior_long">Añadir Fachada Exterior</string>
+    <string name="shortcut_crew_timer_short">Cronógrafo</string>
+    <string name="shortcut_crew_timer_long">Abrir Cronógrafo de Cuadrilla</string>
+
+    <string name="action_add_surface">Añadir Superficie</string>
+    <string name="action_add_interior">Estancia Interior</string>
+    <string name="action_add_exterior">Fachada Exterior</string>
+    <string name="action_remove_surface">Eliminar Superficie</string>
+    <string name="action_bid_sheet">Hoja de Oferta</string>
+    <string name="action_saved_bids">Ofertas Guardadas</string>
+    <string name="action_settings">Ajustes</string>
+    <string name="action_upgrade_pro">Actualizar a Pro</string>
+    <string name="action_pro_active">Pro Activo</string>
+    <string name="action_ai_assess">Evaluación IA por Foto</string>
+    <string name="action_export_csv">Exportar CSV de Tinte</string>
+    <string name="action_share_quote">Compartir Cotización</string>
+    <string name="action_export_pdf">Propuesta PDF para Cliente</string>
+    <string name="action_save_bid">Guardar Oferta</string>
+    <string name="action_new_bid">Nueva Oferta</string>
+    <string name="action_close">Cerrar</string>
+    <string name="action_retry">Reintentar</string>
+    <string name="action_cancel">Cancelar</string>
+    <string name="action_confirm">Confirmar</string>
+    <string name="action_delete">Eliminar</string>
+
+    <string name="mode_interior">Estancia Interior</string>
+    <string name="mode_exterior">Fachada Exterior</string>
+
+    <string name="zone_wall_north">Pared Norte</string>
+    <string name="zone_wall_east">Pared Este</string>
+    <string name="zone_wall_south">Pared Sur</string>
+    <string name="zone_wall_west">Pared Oeste</string>
+    <string name="zone_ceiling">Techo</string>
+    <string name="zone_doors">Puertas</string>
+    <string name="zone_windows">Ventanas</string>
+    <string name="zone_baseboard">Rodapiés</string>
+    <string name="zone_siding">Campo de Siding</string>
+    <string name="zone_fascia">Molduras y Cornisas</string>
+    <string name="canvas_tap_hint">Toca cualquier pared, techo, puerta o zona de moldura para alternar capas</string>
+    <string name="canvas_coats_short" formatted="false">%1$dC</string>
+
+    <string name="label_project_name">Nombre del Proyecto</string>
+    <string name="label_client_name">Nombre del Cliente</string>
+    <string name="label_surface_name">Nombre de Superficie / Estancia</string>
+    <string name="label_length_ft">Largo (pies)</string>
+    <string name="label_width_ft">Ancho (pies)</string>
+    <string name="label_height_ft">Alto (pies)</string>
+    <string name="label_gable_ft">Pico de Frontón (pies)</string>
+    <string name="label_doors">Puertas</string>
+    <string name="label_windows">Ventanas</string>
+    <string name="label_substrate">Sustrato y Porosidad</string>
+    <string name="label_application">Método de Aplicación</string>
+    <string name="label_prep_tier">Nivel de Preparación</string>
+    <string name="label_sheen">Acabado de Brillo</string>
+    <string name="label_primer_coat">Incluir Capa de Imprimación</string>
+    <string name="label_sku_preset">Ajuste Previo de Pintura</string>
+
+    <string name="substrate_drywall_primed">Paneles de yeso con imprimación (1.00x)</string>
+    <string name="substrate_drywall_raw">Paneles de yeso crudos (1.22x)</string>
+    <string name="substrate_textured_plaster">Yeso texturizado (1.18x)</string>
+    <string name="substrate_raw_wood">Madera cruda (1.28x)</string>
+    <string name="substrate_clapboard">Revestimiento traslapado (1.15x)</string>
+    <string name="substrate_stucco">Estuco (1.40x)</string>
+    <string name="substrate_brick">Ladrillo y mortero (1.48x)</string>
+
+    <string name="app_method_brush_roll" formatted="false">Brocha y Rodillo (+5%)</string>
+    <string name="app_method_airless_spray" formatted="false">Pistola Airless (+18%)</string>
+
+    <string name="prep_light_sand">Lijado Ligero</string>
+    <string name="prep_scrape_caulk">Raspar y Masillar</string>
+    <string name="prep_full_prime">Imprimación y Alisado Total</string>
+
+    <string name="sheen_flat">Mate Sólido</string>
+    <string name="sheen_matte">Mate</string>
+    <string name="sheen_eggshell">Cáscara de Huevo</string>
+    <string name="sheen_satin">Satinado</string>
+    <string name="sheen_semi_gloss">Semibrillante</string>
+
+    <string name="metric_primer_gal">Galones Imprim.</string>
+    <string name="metric_finish_gal">Galones Acab.</string>
+    <string name="metric_crew_hours">Horas Cuadrilla</string>
+    <string name="metric_bid_total">Oferta Cliente</string>
+    <string name="metric_net_sqft">Área Neta</string>
+    <string name="metric_pails_format">%1$d×5gal + %2$d×1gal</string>
+    <string name="metric_gal_format">%.1f gal</string>
+    <string name="metric_hours_format">%.1f h</string>
+    <string name="metric_sqft_format">%.0f pies²</string>
+
+    <string name="dock_title">Panel de Oferta en Vivo</string>
+    <string name="dock_tap_expand">Toca para Hoja de Oferta, PDF y CSV</string>
+
+    <string name="bid_sheet_title">Desglose de Oferta y Márgenes</string>
+    <string name="bid_pricing_section">Tarifas de Cuadrilla y Márgenes</string>
+    <string name="bid_hourly_rate">Tarifa por Hora ($/h)</string>
+    <string name="bid_overhead_pct" formatted="false">Gastos Generales (%)</string>
+    <string name="bid_margin_pct" formatted="false">Margen Bruto (%)</string>
+    <string name="bid_material_cost">Materiales</string>
+    <string name="bid_labor_cost">Mano de Obra</string>
+    <string name="bid_overhead_cost">Gastos Gen.</string>
+    <string name="bid_profit_amount">Beneficio Neto</string>
+    <string name="bid_sheen_schedule">Esquema de Brillo por Estancia</string>
+
+    <string name="timer_title">Cronógrafo y Calibrador de Cuadrilla</string>
+    <string name="timer_phase_prep">Fase de Preparación</string>
+    <string name="timer_phase_spray">Fase de Capa y Pintura</string>
+    <string name="timer_start">Iniciar Cronógrafo</string>
+    <string name="timer_pause">Pausar Cronógrafo</string>
+    <string name="timer_switch_phase">Cambiar Fase</string>
+    <string name="timer_apply_calibration">Aplicar Rendimiento a Oferta</string>
+    <string name="timer_calibrated_rate">Rendimiento: %.0f pies²/h</string>
+    <string name="timer_notification_channel">Cronógrafo de Cuadrilla</string>
+    <string name="timer_notification_channel_desc">Controles de cronógrafo en pantalla de bloqueo para Preparación y Aplicación.</string>
+
+    <string name="ai_title">Evaluador IA de Estancias y Siding</string>
+    <string name="ai_subtitle">Selecciona una foto de estancia o exterior para detectar densidad de molduras, techos abovedados y severidad de preparación.</string>
+    <string name="ai_pick_photo">Seleccionar Foto de Estancia / Fachada</string>
+    <string name="ai_analyze_sample">Ejecutar Análisis de Fachada Demo</string>
+    <string name="ai_apply_to_surface">Aplicar Metrado IA a Superficie</string>
+    <string name="ai_analyzing">Analizando preparación y aberturas…</string>
+
+    <string name="paywall_title">CoatCrew Pro Studio</string>
+    <string name="paywall_subtitle">Desbloquea metrados IA por foto, propuestas PDF profesionales, sincronización en la nube y pinturas personalizadas.</string>
+    <string name="paywall_plan_monthly">Pro Mensual — $4.99/mes</string>
+    <string name="paywall_plan_yearly">Pro Anual — $34.99/año (Mejor Valor)</string>
+    <string name="paywall_plan_lifetime">Desbloqueo Vitalicio — $59.99</string>
+    <string name="paywall_restore">Restaurar Compras</string>
+    <string name="paywall_pro_badge">PRO</string>
+
+    <string name="settings_title">Ajustes, Sincronización y Diagnóstico</string>
+    <string name="settings_dynamic_color">Color Dinámico Material You</string>
+    <string name="settings_pro_preview">Depurar Vista Previa Pro</string>
+    <string name="settings_pro_preview_desc">Prueba propuestas PDF Pro, IA y ajustes de pintura sin conexión antes de Google Play Billing.</string>
+    <string name="settings_cloud_sync">Sincronización Cloud Multi-Dispositivo</string>
+    <string name="settings_sign_in_google">Iniciar Sesión con Google</string>
+    <string name="settings_sign_out">Cerrar Sesión</string>
+    <string name="settings_sync_now">Sincronizar Ofertas Ahora</string>
+    <string name="settings_signed_in_as">Sesión iniciada como %1$s</string>
+    <string name="settings_offline_mode">Modo Local Sin Conexión (Sin Inicio de Sesión)</string>
+
+    <string name="saved_bids_title">Ofertas Guardadas y Análisis de Márgenes</string>
+    <string name="saved_bids_empty">Sin ofertas guardadas todavía. Guarda tu metrado activo para controlar los márgenes.</string>
+    <string name="confirm_delete_title">¿Eliminar Oferta Guardada?</string>
+    <string name="confirm_delete_body">¿Eliminar \"%1$s\" permanentemente del almacenamiento local?</string>
+
+    <string name="msg_bid_saved">Oferta guardada localmente</string>
+    <string name="msg_csv_ready">CSV de lista de tintes listo para compartir</string>
+    <string name="msg_pdf_ready">Propuesta PDF para cliente generada</string>
+    <string name="msg_sync_complete">Sincronización en la nube completada</string>
+    <string name="msg_sync_local_fallback">Vista previa sin conexión: guardada localmente</string>
+    <string name="msg_billing_pending">Compra pendiente de confirmación en Google Play</string>
+    <string name="msg_billing_unavailable">Google Play Billing no disponible en este dispositivo</string>
+</resources>

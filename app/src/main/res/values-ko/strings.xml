@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CoatCrew</string>
+    <string name="app_tagline">스튜디오 페인트 견적 및 물량 산정</string>
+    <string name="widget_name">CoatCrew 활성 견적</string>
+    <string name="widget_description">진행 중인 페인팅 견적의 필요 페인트 통수, 작업 시간, 총액을 표시합니다.</string>
+
+    <string name="shortcut_new_interior_short">새 방</string>
+    <string name="shortcut_new_interior_long">실내 공간 추가</string>
+    <string name="shortcut_new_exterior_short">새 외벽</string>
+    <string name="shortcut_new_exterior_long">외관 파사드 추가</string>
+    <string name="shortcut_crew_timer_short">작업 타이머</string>
+    <string name="shortcut_crew_timer_long">크루 작업 타이머 열기</string>
+
+    <string name="action_add_surface">표면 추가</string>
+    <string name="action_add_interior">실내 공간</string>
+    <string name="action_add_exterior">외관 파사드</string>
+    <string name="action_remove_surface">표면 제거</string>
+    <string name="action_bid_sheet">견적서</string>
+    <string name="action_saved_bids">저장된 견적</string>
+    <string name="action_settings">설정</string>
+    <string name="action_upgrade_pro">Pro로 업그레이드</string>
+    <string name="action_pro_active">Pro 활성화됨</string>
+    <string name="action_ai_assess">AI 사진 진단</string>
+    <string name="action_export_csv">조색 CSV 내보내기</string>
+    <string name="action_share_quote">견적 공유</string>
+    <string name="action_export_pdf">고객용 PDF 제안서</string>
+    <string name="action_save_bid">견적 저장</string>
+    <string name="action_new_bid">새 견적</string>
+    <string name="action_close">닫기</string>
+    <string name="action_retry">재시도</string>
+    <string name="action_cancel">취소</string>
+    <string name="action_confirm">확인</string>
+    <string name="action_delete">삭제</string>
+
+    <string name="mode_interior">실내 공간</string>
+    <string name="mode_exterior">외관 파사드</string>
+
+    <string name="zone_wall_north">북쪽 벽</string>
+    <string name="zone_wall_east">동쪽 벽</string>
+    <string name="zone_wall_south">남쪽 벽</string>
+    <string name="zone_wall_west">서쪽 벽</string>
+    <string name="zone_ceiling">천장</string>
+    <string name="zone_doors">문</string>
+    <string name="zone_windows">창문</string>
+    <string name="zone_baseboard">걸레받이</string>
+    <string name="zone_siding">사이딩 표면</string>
+    <string name="zone_fascia">처마 및 트림</string>
+    <string name="canvas_tap_hint">벽, 천장, 문, 트림을 탭하여 도색 횟수를 변경하세요</string>
+    <string name="canvas_coats_short" formatted="false">%1$d회</string>
+
+    <string name="label_project_name">프로젝트 이름</string>
+    <string name="label_client_name">클라이언트 이름</string>
+    <string name="label_surface_name">표면 / 공간 이름</string>
+    <string name="label_length_ft">길이 (ft)</string>
+    <string name="label_width_ft">너비 (ft)</string>
+    <string name="label_height_ft">높이 (ft)</string>
+    <string name="label_gable_ft">박배 피크 (ft)</string>
+    <string name="label_doors">문</string>
+    <string name="label_windows">창문</string>
+    <string name="label_substrate">배경면 및 다공성</string>
+    <string name="label_application">도장 방식</string>
+    <string name="label_prep_tier">밑작업 등급</string>
+    <string name="label_sheen">마감 광도</string>
+    <string name="label_primer_coat">프라이머 (초벌) 포함</string>
+    <string name="label_sku_preset">페인트 제품 프리셋</string>
+
+    <string name="substrate_drywall_primed">프라이머 처리된 석고보드 (1.00x)</string>
+    <string name="substrate_drywall_raw">원석고보드 (1.22x)</string>
+    <string name="substrate_textured_plaster">텍스처 미장 (1.18x)</string>
+    <string name="substrate_raw_wood">원목 (1.28x)</string>
+    <string name="substrate_clapboard">클랩보드 사이딩 (1.15x)</string>
+    <string name="substrate_stucco">스투코 (1.40x)</string>
+    <string name="substrate_brick">벽돌 및 모르타르 (1.48x)</string>
+
+    <string name="app_method_brush_roll" formatted="false">붓 및 롤러 (+5%)</string>
+    <string name="app_method_airless_spray" formatted="false">에어리스 스프레이 (+18%)</string>
+
+    <string name="prep_light_sand">경미한 사포질</string>
+    <string name="prep_scrape_caulk">스크레이프 및 코킹</string>
+    <string name="prep_full_prime">전체 프라이머 및 퍼티</string>
+
+    <string name="sheen_flat">플랫 (무광)</string>
+    <string name="sheen_matte">매트</string>
+    <string name="sheen_eggshell">에그쉘</string>
+    <string name="sheen_satin">새틴</string>
+    <string name="sheen_semi_gloss">세미글로스 (반광)</string>
+
+    <string name="metric_primer_gal">프라이머 (gal)</string>
+    <string name="metric_finish_gal">마감 (gal)</string>
+    <string name="metric_crew_hours">작업 시간</string>
+    <string name="metric_bid_total">견적 총액</string>
+    <string name="metric_net_sqft">순 면적</string>
+    <string name="metric_pails_format">%1$d×5gal + %2$d×1gal</string>
+    <string name="metric_gal_format">%.1f gal</string>
+    <string name="metric_hours_format">%.1f 시간</string>
+    <string name="metric_sqft_format">%.0f sq ft</string>
+
+    <string name="dock_title">실시간 견적 독</string>
+    <string name="dock_tap_expand">탭하여 견적서, PDF 및 CSV 확인</string>
+
+    <string name="bid_sheet_title">견적 내역 및 마진 시트</string>
+    <string name="bid_pricing_section">인건비 단가 및 마진 제어</string>
+    <string name="bid_hourly_rate">시간당 단가 ($/hr)</string>
+    <string name="bid_overhead_pct" formatted="false">간접비 (%)</string>
+    <string name="bid_margin_pct" formatted="false">총 마진 (%)</string>
+    <string name="bid_material_cost">재료비</string>
+    <string name="bid_labor_cost">인건비</string>
+    <string name="bid_overhead_cost">간접비</string>
+    <string name="bid_profit_amount">순이익</string>
+    <string name="bid_sheen_schedule">공간별 광도 스케줄</string>
+
+    <string name="timer_title">크루 작업 타이머 및 캘리브레이터</string>
+    <string name="timer_phase_prep">밑작업 단계</string>
+    <string name="timer_phase_spray">도장 및 스프레이 단계</string>
+    <string name="timer_start">타이머 시작</string>
+    <string name="timer_pause">타이머 일시정지</string>
+    <string name="timer_switch_phase">단계 전환</string>
+    <string name="timer_apply_calibration">견적에 단가 적용</string>
+    <string name="timer_calibrated_rate">보정된 속도: %.0f sq ft/hr</string>
+    <string name="timer_notification_channel">크루 작업 타이머</string>
+    <string name="timer_notification_channel_desc">밑작업 및 스프레이 보정을 위한 잠금화면 타이머 제어.</string>
+
+    <string name="ai_title">AI 실내 및 외벽 밑작업 진단</string>
+    <string name="ai_subtitle">방 또는 외관 사진을 선택하여 트림 밀도, 높은 천장, 밑작업 심각도를 감지합니다.</string>
+    <string name="ai_pick_photo">방 / 파사드 사진 선택</string>
+    <string name="ai_analyze_sample">데모 외관 분석 실행</string>
+    <string name="ai_apply_to_surface">AI 산정 결과를 표면에 적용</string>
+    <string name="ai_analyzing">표면 밑작업 및 개구부 분석 중…</string>
+
+    <string name="paywall_title">CoatCrew Pro 스튜디오</string>
+    <string name="paywall_subtitle">AI 사진 물량 산정, 브랜드 고객용 PDF 제안서, 멀티 디바이스 클라우드 동기화, 커스텀 페인트 SKU 잠금 해제.</string>
+    <string name="paywall_plan_monthly">월간 Pro — $4.99/월</string>
+    <string name="paywall_plan_yearly">연간 Pro — $34.99/년 (최고 가성비)</string>
+    <string name="paywall_plan_lifetime">평생 이용권 — $59.99</string>
+    <string name="paywall_restore">구매 복원</string>
+    <string name="paywall_pro_badge">PRO</string>
+
+    <string name="settings_title">설정, 클라우드 동기화 및 진단</string>
+    <string name="settings_dynamic_color">Material You 다이나믹 컬러</string>
+    <string name="settings_pro_preview">Pro 미리보기 디버그/테스트</string>
+    <string name="settings_pro_preview_desc">플레이 결제 전, 오프라인에서 Pro PDF 제안서, AI 산정 및 SKU 프리셋을 테스트하세요.</string>
+    <string name="settings_cloud_sync">멀티 디바이스 클라우드 동기화</string>
+    <string name="settings_sign_in_google">Google로 로그인</string>
+    <string name="settings_sign_out">로그아웃</string>
+    <string name="settings_sync_now">지금 견적 동기화</string>
+    <string name="settings_signed_in_as">%1$s (으)로 로그인됨</string>
+    <string name="settings_offline_mode">로컬 오프라인 모드 (로그인 불필요)</string>
+
+    <string name="saved_bids_title">저장된 견적 및 마진 분석</string>
+    <string name="saved_bids_empty">저장된 견적이 없습니다. 활성 산정 내용을 저장하여 공사 마진을 추적하세요.</string>
+    <string name="confirm_delete_title">저장된 견적을 삭제하시겠습니까?</string>
+    <string name="confirm_delete_body">\"%1$s\" 을(를) 로컬 저장소에서 영구적으로 삭제하시겠습니까?</string>
+
+    <string name="msg_bid_saved">견적이 로컬에 저장되었습니다</string>
+    <string name="msg_csv_ready">조색 리스트 CSV 준비 완료</string>
+    <string name="msg_pdf_ready">고객용 PDF 제안서 생성 완료</string>
+    <string name="msg_sync_complete">클라우드 동기화 완료</string>
+    <string name="msg_sync_local_fallback">오프라인 미리보기: 로컬에 저장됨</string>
+    <string name="msg_billing_pending">Google Play에서 구매 확인 대기 중</string>
+    <string name="msg_billing_unavailable">이 기기에서는 Google Play 결제를 사용할 수 없습니다</string>
+</resources>

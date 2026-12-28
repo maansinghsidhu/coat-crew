@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/ic_coatcrew_notify"
+        android:shortcutId="new_interior_room"
+        android:shortcutLongLabel="@string/shortcut_new_interior_long"
+        android:shortcutShortLabel="@string/shortcut_new_interior_short">
+        <intent
+            android:action="com.northfield.coatcrew.SHORTCUT_NEW_INTERIOR"
+            android:targetClass="com.northfield.coatcrew.MainActivity"
+            android:targetPackage="com.northfield.coatcrew" />
+    </shortcut>
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/ic_coatcrew_notify"
+        android:shortcutId="new_exterior_facade"
+        android:shortcutLongLabel="@string/shortcut_new_exterior_long"
+        android:shortcutShortLabel="@string/shortcut_new_exterior_short">
+        <intent
+            android:action="com.northfield.coatcrew.SHORTCUT_NEW_EXTERIOR"
+            android:targetClass="com.northfield.coatcrew.MainActivity"
+            android:targetPackage="com.northfield.coatcrew" />
+    </shortcut>
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/ic_coatcrew_notify"
+        android:shortcutId="crew_job_timer"
+        android:shortcutLongLabel="@string/shortcut_crew_timer_long"
+        android:shortcutShortLabel="@string/shortcut_crew_timer_short">
+        <intent
+            android:action="com.northfield.coatcrew.SHORTCUT_CREW_TIMER"
+            android:targetClass="com.northfield.coatcrew.MainActivity"
+            android:targetPackage="com.northfield.coatcrew" />
+    </shortcut>
+</shortcuts>
