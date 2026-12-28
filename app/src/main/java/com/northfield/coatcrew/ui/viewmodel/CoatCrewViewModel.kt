@@ -30,8 +30,6 @@ import com.northfield.coatcrew.domain.model.SubstrateType
 import com.northfield.coatcrew.domain.model.SurfaceMode
 import com.northfield.coatcrew.widget.WidgetBidSnapshot
 import com.northfield.coatcrew.widget.WidgetSnapshotStore
-import java.io.File
-import java.util.UUID
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -41,6 +39,8 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import java.io.File
+import java.util.UUID
 
 sealed interface ActiveSheet {
     data object None : ActiveSheet

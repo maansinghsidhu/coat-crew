@@ -12,7 +12,6 @@ import com.northfield.coatcrew.MainActivity
 import com.northfield.coatcrew.R
 import com.northfield.coatcrew.domain.model.JobTimerState
 import com.northfield.coatcrew.domain.model.TimerPhase
-import java.util.Locale
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -23,6 +22,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import java.util.Locale
 
 class JobTimerCoordinator(private val context: Context) {
 

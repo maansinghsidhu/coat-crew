@@ -1,7 +1,7 @@
 package com.northfield.coatcrew.domain.model
 
-import java.util.UUID
 import kotlinx.serialization.Serializable
+import java.util.UUID
 
 @Serializable
 enum class SurfaceMode {

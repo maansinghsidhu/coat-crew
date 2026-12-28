@@ -69,8 +69,8 @@ import com.northfield.coatcrew.ui.theme.CoatGoldAccent
 import com.northfield.coatcrew.ui.viewmodel.ActiveSheet
 import com.northfield.coatcrew.ui.viewmodel.CoatCrewUiState
 import com.northfield.coatcrew.ui.viewmodel.CoatCrewViewModel
-import java.util.Locale
 import kotlinx.coroutines.launch
+import java.util.Locale
 
 @OptIn(ExperimentalComposeUiApi::class)
 @Composable

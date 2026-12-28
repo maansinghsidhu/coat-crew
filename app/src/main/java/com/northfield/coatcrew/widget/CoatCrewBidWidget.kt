@@ -29,10 +29,10 @@ import androidx.glance.text.TextStyle
 import androidx.glance.unit.ColorProvider
 import com.northfield.coatcrew.MainActivity
 import com.northfield.coatcrew.R
-import java.util.Locale
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import java.util.Locale
 
 data class WidgetBidSnapshot(
     val projectName: String,

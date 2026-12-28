@@ -20,8 +20,8 @@ import com.northfield.coatcrew.ui.CoatCrewApp
 import com.northfield.coatcrew.ui.theme.CoatCrewTheme
 import com.northfield.coatcrew.ui.viewmodel.ActiveSheet
 import com.northfield.coatcrew.ui.viewmodel.CoatCrewViewModel
-import java.io.File
 import kotlinx.coroutines.launch
+import java.io.File
 
 class MainActivity : ComponentActivity() {
 
@@ -106,7 +106,7 @@ class MainActivity : ComponentActivity() {
     private fun shareExportFile(file: File, mimeType: String, toastMessage: String) {
         Toast.makeText(this, toastMessage, Toast.LENGTH_SHORT).show()
         runCatching {
-            val uri = FileProvider.getUriForFile(this, "${packageName}.fileprovider", file)
+            val uri = FileProvider.getUriForFile(this, "$packageName.fileprovider", file)
             val shareIntent = Intent(Intent.ACTION_SEND).apply {
                 type = mimeType
                 putExtra(Intent.EXTRA_STREAM, uri)
