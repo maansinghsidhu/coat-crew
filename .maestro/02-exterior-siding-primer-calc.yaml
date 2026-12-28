@@ -32,4 +32,12 @@ appId: com.northfield.coatcrew
 - tapOn:
     id: "btn_timer_apply"
 - assertVisible:
+    id: "chip_substrate_stucco"
+- swipe:
+    start: "8%, 32%"
+    end: "8%, 78%"
+- swipe:
+    start: "8%, 32%"
+    end: "8%, 78%"
+- assertVisible:
     id: "canvas_room_unfold"

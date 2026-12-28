@@ -28,10 +28,15 @@ appId: com.northfield.coatcrew
 - tapOn:
     id: "btn_open_bid_sheet"
 - assertVisible:
+    id: "txt_bid_sheet_title"
+- swipe:
+    start: "50%, 76%"
+    end: "50%, 24%"
+- assertVisible:
     id: "txt_sheet_bid_total"
 - swipe:
-    start: "8%, 78%"
-    end: "8%, 26%"
+    start: "50%, 76%"
+    end: "50%, 24%"
 - assertVisible:
     id: "btn_save_bid"
 - tapOn:
