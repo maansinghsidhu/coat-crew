@@ -157,10 +157,10 @@ class BillingRepository(context: Context) : PurchasesUpdatedListener {
         val params = QueryProductDetailsParams.newBuilder()
             .setProductList(products)
             .build()
-        billingClient.queryProductDetailsAsync(params) { result, detailsList ->
+        billingClient.queryProductDetailsAsync(params) { result, detailsResult ->
             if (result.responseCode == BillingClient.BillingResponseCode.OK) {
                 val updatedPrices = _billingState.value.formattedPrices.toMutableMap()
-                detailsList.forEach { detail ->
+                detailsResult.productDetailsList.forEach { detail ->
                     productDetailsMap[detail.productId] = detail
                     val price = if (detail.productType == BillingClient.ProductType.SUBS) {
                         detail.subscriptionOfferDetails
